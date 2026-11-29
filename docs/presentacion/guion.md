@@ -500,6 +500,36 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 - *¿Cómo se arreglaría?* Quitando la rotación libre y dejando volteos y giros de 90°, que mantienen las cajas exactas, o rotando el contorno del huevo en lugar de las esquinas de la caja. Para H2, rellenar los bordes con un color constante.
 - *¿Y si aug_v2 no empeora?* Entonces H1 pierde fuerza y habría que mirar las otras; por eso la planteamos como predicción antes de ver el resultado.
 
+### Por qué la aumentación empeora el mAP, y cada vez más (explicación para las preguntas)
+
+**La idea en una frase:** la aumentación no ha hecho que el modelo detecte peor los huevos; le ha enseñado a dibujar peor las cajas.
+
+> La aumentación solo funciona si las etiquetas siguen siendo correctas, porque el modelo aprende a imitar las cajas del train. Al rotar, nuestro script toma el rectángulo que envuelve las esquinas rotadas de la caja original, que es bastante más grande que el huevo: IoU mediana de 0,60 con la caja buena. Si una parte del train tiene cajas holgadas, el modelo aprende a dibujar cajas holgadas. A IoU 0,5 una caja algo holgada sigue contando como acierto, por eso el mAP@0.5 no cambia: el modelo encuentra los mismos huevos. Con umbrales de 0,75 a 0,95 ya no cuenta, y como el mAP@[.5:.95] promedia todos los umbrales, baja. aug_v2 empeora más porque, además de la rotación, activa cizalla, perspectiva, deformación elástica y recorte: más transformaciones que deforman la imagen sin mantener las cajas ajustadas, más cajas holgadas en el train y más holgadas en las predicciones.
+
+**Prueba con aug_v2** (todas las transformaciones activas, `configs/augmentation_v2.json`). La predicción de H1 se cumple, medida de tres formas independientes con las predicciones guardadas:
+
+| | val mAP@[.5:.95] | val mAP@0.5 | test mAP@[.5:.95] | test mAP@0.5 | test mAP@0.75 |
+|---|---|---|---|---|---|
+| Faster baseline | 0,663 | 0,809 | 0,623 | 0,784 | 0,745 |
+| Faster `aug_v1` | 0,641 | 0,808 | — | — | — |
+| Faster `aug_v2` | 0,623 | 0,809 | 0,584 | 0,782 | 0,696 |
+| YOLO baseline | 0,613 | 0,764 | 0,537 | 0,683 | 0,638 |
+| YOLO `aug_v1` | 0,590 | 0,764 | — | — | — |
+| YOLO `aug_v2` | 0,571 | 0,737 | 0,508 | 0,679 | 0,592 |
+
+1. **El AP solo cae con IoU exigente.** En Faster (val), el AP es idéntico al del baseline entre IoU 0,50 y 0,60 y la diferencia crece con el umbral: −0,039 a 0,75, −0,142 a 0,85 y −0,132 a 0,90. En test, el mismo patrón (−0,103 a 0,85).
+2. **Las cajas predichas son más grandes.** Emparejando cada huevo con su predicción de la misma especie (IoU ≥ 0,5, confianza ≥ 0,3), el área mediana predicha/real pasa de 1,00× a 1,05× en los dos modelos, y las cajas con más de un 20 % de área de sobra pasan del 2–5 % al 11–14 %.
+3. **El error de localización se duplica y el de clasificación no.** Desglose TIDE a IoU 0,75: Faster 0,037 → 0,075 en val y 0,047 → 0,103 en test; YOLO 0,064 → 0,112 en test. El de clasificación se queda en el mismo orden (Faster 0,098 → 0,091 en val).
+
+**Matiz:** YOLO en val cae también a IoU 0,5 (0,764 → 0,737), así que en YOLO hay algo más además de las cajas (posiblemente H3 o H4). En test sigue el patrón de Faster (mAP@0.5 0,683 → 0,679).
+
+**Qué transformaciones mantienen las cajas exactas:** las que dejan los bordes del huevo alineados con los ejes, es decir, volteos, giros de 90°, escala y todas las de color (brillo, contraste, tono, desenfoque). Las que las estropean son las que giran o deforman: rotación libre, cizalla, perspectiva y deformación elástica.
+
+**La corrección: aug_v3** (`configs/augmentation_v3.json`, `box-preserving-v3`). Es aug_v1 sin rotación libre y con la escala solo de acercamiento (1,0× a 1,2×), para que no queden bordes rellenados por reflejo (H2). Mismas probabilidades, semilla y ×4 que aug_v1: la diferencia con aug_v1 mide justo el efecto de las cajas. En el dataset generado (4628 imágenes, 12 044 objetos), el 100 % de las 7879 cajas de variantes que no tocan el borde conservan exactamente la forma de su caja original; las otras 1150 son huevos recortados por el zoom. Lo esperable es recuperar al menos el mAP@[.5:.95] del baseline; si la variedad de orientación y color ayuda a generalizar, superarlo. No está garantizado.
+
+- *¿Entonces la aumentación no sirve?* Sirve si conserva las etiquetas. Lo que no sirve es aplicar transformaciones geométricas sin recalcular bien las cajas. Por eso aug_v3 solo usa transformaciones que las conservan.
+- *¿Por qué no recalcular bien la caja en lugar de quitar la rotación?* Haría falta el contorno del huevo, y solo tenemos la caja. Se podría aproximar con la elipse inscrita, pero quitarla es la prueba más limpia de la hipótesis.
+
 ---
 
 ## Chuleta de cifras
