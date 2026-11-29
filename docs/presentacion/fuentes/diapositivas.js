@@ -1,5 +1,5 @@
 // diapositivas de las secciones 1 y 2 de la presentación (dataset y modelos; metodología y baseline)
-// y de la mejora del ensemble en la sección 3 (faltan las de aumentación y copy-paste)
+// y de las mejoras de la sección 3: ensemble y aumentación aug_v1 (falta copy-paste)
 // uso, desde la raíz del repo: node docs/presentacion/fuentes/diapositivas.js <carpeta_recursos> <salida.pptx>
 // los recursos salen de generar_recursos.py; las cifras se leen de results/ siempre que hay un archivo con ellas
 
@@ -412,6 +412,90 @@ const kicker = (s, t, x, y, w) => text(s, t.toUpperCase(), { x, y, w, h: 0.3, fo
     border: { type: "solid", pt: 0.75, color: "D5DEDC" }, fill: { color: HEX.lt1 }, margin: [0, 0.08, 0, 0.08], objectName: "hipótesis contrastadas" });
   card(s, RX, 6.05, RW, 0.77, "conclusión");
   text(s, "Medir de dónde viene la mejora desmontó nuestra explicación inicial", { x: RX + 0.2, y: 6.05, w: RW - 0.4, h: 0.77, fontSize: 15, bold: true, color: C.text2, valign: "middle" });
+}
+
+// --- sección 3: aumentación de datos (Rodrigo) -------------------------------------------------------
+// configuración en configs/augmentation.json; métricas de las ejecuciones aug_v1 en results/parasites-runs-augmentation-001/
+const AUG_M = "results/parasites-runs-augmentation-001/metrics";
+const histOf = (file) => readCsv(file).map((r) => ({ epoch: +r.epoch, map: +r.map, map50: +r.map50 }));
+const augRuns = {
+  faster: { base: histOf(`${M}/fasterrcnn_v2/baseline/training.csv`), aug: histOf(`${AUG_M}/fasterrcnn_v2/aug_v1/training.csv`) },
+  yolo: { base: histOf(`${M}/yolov10s/baseline/training.csv`), aug: histOf(`${AUG_M}/yolov10s/aug_v1/training.csv`) },
+};
+const best = (h) => h.reduce((a, b) => (b.map > a.map ? b : a));
+const signed = (x) => (Math.abs(x) < 0.0005 ? "" : x > 0 ? "+" : "−") + comma(Math.abs(x));
+const augCfg = readJson("configs/augmentation.json");
+const SECTION_A = `${SECTIONS.s3} · A. Aumentación de datos`;
+
+{
+  const s = content("s3", SECTION_A, "Aumentación offline: cada imagen de train, cuatro veces",
+    "Generamos el dataset aumentado antes de entrenar: cada una de las 1157 imágenes del train deduplicado se guarda tal cual y con tres variantes, 4628 imágenes en total. Usamos siete transformaciones del artículo de referencia, con rangos conservadores: volteos, rotación de hasta 45 grados, escala, brillo, contraste y desenfoque gaussiano. Las cajas se transforman con la imagen y se descartan si queda visible menos de un 25 %. Todo lo demás es igual que en el baseline: mismos hiperparámetros, semilla 42, aumentos online de Ultralytics desactivados, y val y test sin tocar. La hipótesis: los huevos no tienen una orientación ni una iluminación fijas, así que más variedad en el train debería ayudar a generalizar, sobre todo a Faster R-CNN, que memoriza el train.");
+  const side = 2.3, gap = 0.17;
+  ["Original", "Variante 1", "Variante 2", "Variante 3"].forEach((label, i) => {
+    const x = X0 + i * (side + gap);
+    s.addImage({ path: img(`aug_v1_${i}.jpg`), x, y: 1.5, w: side, h: side, altText: `${label} de la imagen 001342 con sus cajas`, objectName: `aumentación ${label}` });
+    text(s, label, { x, y: 1.5 + side + 0.05, w: side, h: 0.3, fontSize: 13, color: C.accent5, align: "center" });
+  });
+  const RX = X0 + 4 * (side + gap) + 0.15, RW = W - X0 - RX;
+  stat(s, "× 4", "1157 → 4628 imágenes de train", RX, 1.55, RW, C.text2, 40);
+  const enabled = Object.values(augCfg.transformations).filter((t) => t.enabled).length;
+  stat(s, `${enabled} de ${Object.keys(augCfg.transformations).length}`, "transformaciones activas", RX, 3.0, RW, C.text2, 40);
+
+  const pct = (p) => `${Math.round(p * 100)} %`;
+  const range = (a, unit = "") => `${comma(a[0], 1)}${unit} a ${comma(a[1], 1)}${unit}`;
+  const T = augCfg.transformations;
+  const head = (t2) => ({ text: t2, options: { bold: true, color: C.background1, fill: { color: C.text2 } } });
+  const rows = [
+    [head("Transformación"), head("Prob."), head("Rango")],
+    ["Volteo horizontal y vertical", pct(T.horizontal_flip.probability), "—"],
+    ["Rotación", pct(T.rotation.probability), `${T.rotation.degrees[0]}° a +${T.rotation.degrees[1]}°`],
+    ["Escala", pct(T.scale.probability), range(T.scale.factor, "×")],
+    ["Brillo", pct(T.brightness.probability), range(T.brightness.factor, "×")],
+    ["Contraste", pct(T.contrast.probability), range(T.contrast.factor, "×")],
+    ["Desenfoque gaussiano", pct(T.gaussian_blur.probability), `σ ${range(T.gaussian_blur.sigma)}`],
+  ];
+  s.addTable(rows, { x: X0, y: 4.3, w: 6.2, colW: [3.1, 0.9, 2.2], rowH: 0.36, fontSize: 13, fontFace: "Calibri", color: HEX.dk1, valign: "middle",
+    border: { type: "solid", pt: 0.75, color: "D5DEDC" }, fill: { color: HEX.lt1 }, margin: [0, 0.08, 0, 0.08], objectName: "tabla de transformaciones aug_v1" });
+
+  const how = [
+    ["Offline, con OpenCV y semilla 42. ", "Las cajas se transforman con la imagen; se descartan si queda visible menos de un 25 %."],
+    ["Solo cambia el train. ", "Mismos hiperparámetros que el baseline, aumentos de Ultralytics desactivados y val y test intactos."],
+    ["Hipótesis. ", "Los huevos no tienen orientación ni iluminación fijas: más variedad debería reducir el sobreajuste."],
+  ];
+  const HX = X0 + 6.5, HW = W - X0 - HX;
+  card(s, HX, 4.3, HW, 2.5, "tarjeta de método aug_v1");
+  text(s, how.flatMap(([h, b], i) => [
+    { text: h, options: { bold: true, color: C.text2 } },
+    { text: b, options: { breakLine: i < how.length - 1, paraSpaceAfter: 8 } },
+  ]), { x: HX + 0.25, y: 4.45, w: HW - 0.5, h: 2.25, fontSize: 14 });
+}
+
+{
+  const f = { base: best(augRuns.faster.base), aug: best(augRuns.faster.aug) };
+  const y = { base: best(augRuns.yolo.base), aug: best(augRuns.yolo.aug) };
+  const s = content("s3", SECTION_A, "aug_v1 mantiene el mAP@0.5 y baja el mAP@[.5:.95]",
+    `Comparamos en validación cada modelo con su baseline, con la mejor época por mAP@[.5:.95]. En Faster R-CNN el mAP@[.5:.95] pasa de ${comma(f.base.map)} a ${comma(f.aug.map)} y en YOLO de ${comma(y.base.map)} a ${comma(y.aug.map)}, unas dos centésimas menos en los dos. En cambio, el mAP@0.5 queda prácticamente igual: ${comma(f.base.map50)} frente a ${comma(f.aug.map50)} en Faster y ${comma(y.base.map50)} frente a ${comma(y.aug.map50)} en YOLO. Hay que tener en cuenta que, con el train multiplicado por cuatro, cada época tiene cuatro veces más iteraciones. El test de aug_v1 todavía no está evaluado.`);
+  const lineOpts = { ...chartBase(), lineSize: 2, lineDataSymbol: "none", valAxisLabelFormatCode: "0.0#", legendPos: "b", showLegend: true, displayBlanksAs: "gap", valAxisMinVal: 0, valAxisMaxVal: 0.8 };
+  const series = (runs) => {
+    const n = Math.max(runs.base.length, runs.aug.length), labels = Array.from({ length: n }, (_, i) => String(i + 1));
+    const pad = (h) => labels.map((_, i) => (i < h.length ? h[i].map : null));
+    return [{ name: "Baseline", labels, values: pad(runs.base) }, { name: "aug_v1", labels, values: pad(runs.aug) }];
+  };
+  s.addChart(pres.charts.LINE, series(augRuns.faster), { ...lineOpts, x: X0, y: 1.5, w: 5.95, h: 3.6, title: "Faster R-CNN v2 · mAP@[.5:.95] en val por época",
+    chartColors: [HEX.accent5, FASTER], objectName: "Faster baseline frente a aug_v1" });
+  s.addChart(pres.charts.LINE, series(augRuns.yolo), { ...lineOpts, x: X0 + 6.18, y: 1.5, w: 5.95, h: 3.6, title: "YOLOv10-S · mAP@[.5:.95] en val por época",
+    chartColors: [HEX.accent5, YOLO], catAxisLabelFrequency: 10, objectName: "YOLO baseline frente a aug_v1" });
+
+  const head = (t2) => ({ text: t2, options: { bold: true, color: C.background1, fill: { color: C.text2 } } });
+  const delta = (a, b, k) => `${comma(a[k])} → ${comma(b[k])}  (${signed(b[k] - a[k])})`;
+  const rows = [
+    [head("Val, mejor época"), head("mAP@[.5:.95]"), head("mAP@0.5"), head("Mejor época (baseline · aug_v1)")],
+    ["Faster R-CNN v2", delta(f.base, f.aug, "map"), delta(f.base, f.aug, "map50"), `${f.base.epoch} de ${augRuns.faster.base.length} · ${f.aug.epoch} de ${augRuns.faster.aug.length}`],
+    ["YOLOv10-S", delta(y.base, y.aug, "map"), delta(y.base, y.aug, "map50"), `${y.base.epoch} de ${augRuns.yolo.base.length} · ${y.aug.epoch} de ${augRuns.yolo.aug.length} (parada temprana)`],
+  ];
+  s.addTable(rows, { x: X0, y: 5.3, w: CW, colW: [2.33, 3.1, 3.1, 3.6], rowH: 0.42, fontSize: 14, fontFace: "Calibri", color: HEX.dk1, valign: "middle",
+    border: { type: "solid", pt: 0.75, color: "D5DEDC" }, fill: { color: HEX.lt1 }, margin: [0, 0.1, 0, 0.1], objectName: "tabla aug_v1 frente a baseline" });
+  text(s, "Con el train ×4, cada época tiene 4 veces más iteraciones. Test de aug_v1: pendiente de evaluar.", { x: X0, y: 6.6, w: CW, h: 0.3, fontSize: 12, color: C.accent5 });
 }
 
 pres.writeFile({ fileName: OUTPUT }).then(async () => {

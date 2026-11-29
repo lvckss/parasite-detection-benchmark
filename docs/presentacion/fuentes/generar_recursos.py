@@ -1,4 +1,5 @@
-"""recursos de las diapositivas: recortes de especies, tipos de imagen, parejas duplicadas y curvas PR comparadas"""
+"""recursos de las diapositivas: recortes de especies, tipos de imagen, parejas duplicadas, curvas PR comparadas
+y ejemplos de la aumentación aug_v1 (necesita el dataset aumentado generado con configs/augmentation.json)"""
 import json, sys
 from pathlib import Path
 import matplotlib.pyplot as plt
@@ -47,4 +48,23 @@ for ax, name in zip(axes.flat, order):
 for ax in axes[1]: ax.set_xlabel("Recall")
 for ax in axes[:, 0]: ax.set_ylabel("Precisión")
 axes[0, 0].legend(loc="lower left", frameon=False, fontsize=9.5)
-fig.tight_layout(); fig.savefig(OUT / "pr_test_compare.png", dpi=200, facecolor="white"); print("ok")
+fig.tight_layout(); fig.savefig(OUT / "pr_test_compare.png", dpi=200, facecolor="white")
+
+# aumentación aug_v1 (configs/augmentation.json): una imagen de train y sus tres variantes, con las cajas que se entrenan
+from PIL import ImageDraw
+AUG = next((p for p in (Path("data/preprocessed/parasites-1s07h-augmented-v1"), Path("data/preprocessed/parasites-1s07h-augmented"))
+            if (p / "augmentation_config.json").is_file()), None)
+if AUG is None or json.loads((AUG / "augmentation_config.json").read_text(encoding="utf-8"))["name"] != "paper-inspired-conservative-v1":
+    raise SystemExit("Falta el dataset aumentado aug_v1: scripts/create_augmented_dataset.py con configs/augmentation.json")
+aug = json.loads((AUG / "annotations/instances_train.json").read_text(encoding="utf-8"))
+aug_id = {i["file_name"]: i["id"] for i in aug["images"]}
+aug_boxes = {}
+for a in aug["annotations"]:
+    aug_boxes.setdefault(a["image_id"], []).append(a["bbox"])
+for k, suffix in enumerate(["", "_aug01", "_aug02", "_aug03"]):
+    name = f"001342{suffix}.jpg"
+    im = Image.open(AUG / "images/train" / name).convert("RGB"); draw = ImageDraw.Draw(im)
+    for x, y, w, h in aug_boxes[aug_id[name]]:
+        draw.rectangle([x, y, x + w, y + h], outline=(235, 104, 52), width=5)
+    im.resize((420, 420), Image.LANCZOS).save(OUT / f"aug_v1_{k}.jpg", quality=92)
+print("ok")
