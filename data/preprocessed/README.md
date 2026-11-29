@@ -2,13 +2,39 @@
 
 Aquí irán las variantes de preprocesamiento que probemos a partir de [`converted/`](../converted/README.md).
 
+## `parasites-1s07h-copy-paste/` · Copy-Paste preliminar
+
+Usa los 207 recortes aprobados manualmente y las 273 imágenes destino seleccionadas del train deduplicado. Intenta cinco variantes por destino, con dos recortes distintos y giros aleatorios entre 0 y 360 grados. Aplica ajuste local de color y Poisson. Conserva las variantes donde solo ha podido colocar un recorte y registra las que no obtuvieron ninguna colocación.
+
+Incluye los originales de train y las nuevas composiciones, con anotaciones COCO y YOLO. Val y test se conservan. Los parámetros, las procedencias y los resultados están en `copy_paste.json` dentro del dataset.
+
+La generación actual contiene **1.293 composiciones nuevas** con **2.471 recortes pegados**. En 1.178 composiciones se colocaron dos recortes y en 115 se colocó uno. Se omitieron 72 intentos sin colocación. Train tiene 2.450 imágenes en total, con 7.802 objetos anotados; val conserva 215 imágenes y test 411. La verificación está en `results/copy-paste/dataset.json`.
+
+```bash
+python scripts/data/copy_paste.py generate
+```
+
+Los recortes de trabajo se conservan en `.cache/copy-paste/donors/` y las decisiones manuales en `results/copy-paste/`, fuera de esta carpeta. Los pilotos y bancos intermedios de Copy-Paste se retiraron tras verificar el dataset final. Las variantes `dedup` y `augmented` corresponden a otros pasos del proyecto y se conservan.
+
+## `parasites-1s07h-copy-paste-clean/` · Fondos limpios con escala y detalle ajustados
+
+Usa los 247 fondos aprobados después de eliminar sus parásitos con Big-LaMa y los 207 recortes donantes revisados. Intenta cinco variantes por fondo y dos recortes por composición. Mantiene las clases que aparecían en el original, ajusta la escala a sus cajas con una variación de ±10 % y aproxima el detalle del recorte al de los parásitos anteriores al borrado. Aplica transferencia local de color y Poisson.
+
+Incluye el train original y las nuevas composiciones. Los objetos borrados no se etiquetan en las composiciones; solo sirven como referencia de tamaño y detalle. Val y test se conservan. La configuración es `configs/copy_paste_clean.json`, y la ruta compartida es `COPY_PASTE_CLEAN_DATA`.
+
+La generación contiene **1.235 composiciones nuevas**, con **2.446 recortes**. Hay 1.211 composiciones con dos recortes y 24 con uno. Train tiene **2.392 imágenes y 5.461 anotaciones**; val y test conservan 215 y 411 imágenes. El ajuste de detalle se aplicó a 2.160 recortes; los demás conservaron la opción más cercana a la referencia. La verificación completa está en `results/copy-paste/clean_dataset.json`.
+
+```bash
+python scripts/data/copy_paste.py --config configs/copy_paste_clean.json generate
+```
+
 > [!NOTE]
 > Los experimentos de aumentación offline se generan en `parasites-1s07h-augmented/`.
 
 Para generar el dataset de augmentación:
 
 ```bash
-python scripts/prepare_dataset.py
+python scripts/data/prepare_dataset.py
 python scripts/create_augmented_dataset.py
 ```
 

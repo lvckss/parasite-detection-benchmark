@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selección de fondos · Parasites</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div><span class="eyebrow">PARASITES · COPY PASTE</span><h1>Imágenes destino</h1></div>
+    <span id="saveStatus" role="status">Sin cambios</span>
+  </header>
+  <main>
+    <p class="intro">Microscopía del train deduplicado, ordenada de mayor a menor superficie libre de cajas</p>
+    <div id="summary" class="summary" aria-live="polite">Cargando candidatas…</div>
+    <section class="toolbar" aria-label="Filtros de candidatas">
+      <label>Revisión<select id="filter"><option value="all">Todas</option><option value="pending">Pendientes</option><option value="accepted">Válidas</option><option value="rejected">Descartadas</option></select></label>
+      <label>Superficie libre mínima <span id="minimumValue">0 %</span><input id="minimum" type="range" min="0" max="100" value="0"></label>
+      <label>Buscar imagen<input id="search" type="search" placeholder="Identificador"></label>
+      <label class="toggle"><input id="showBoxes" type="checkbox" checked> Mostrar cajas</label>
+    </section>
+    <p class="hint">La superficie libre incluye todo lo que queda fuera de las cajas, también bordes negros o texto<br>Revisa que haya huecos útiles y que no contengan parásitos sin anotar antes de marcar una imagen como válida</p>
+    <p id="error" class="error" role="alert" hidden></p>
+    <div class="workspace">
+      <section class="review" aria-label="Revisión de imagen">
+        <div class="review-heading"><h2 id="imageTitle">Selecciona una candidata</h2><span id="position"></span></div>
+        <div id="imageStage" class="image-stage"></div>
+        <p id="imageDetails" class="details"></p>
+        <div class="decisions">
+          <button id="accept" class="accept" disabled>1 · Válida</button>
+          <button id="reject" disabled>2 · Descartar</button>
+          <button id="reset" disabled>3 · Pendiente</button>
+        </div>
+        <div class="navigation"><button id="previous" disabled>← Anterior</button><span>Teclas 1–3 para revisar · ← → para navegar</span><button id="next" disabled>Siguiente →</button></div>
+      </section>
+      <aside><h2 id="visibleCount">Candidatas</h2><div id="candidates" class="candidates"></div></aside>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

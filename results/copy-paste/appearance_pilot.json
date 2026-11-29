@@ -1,0 +1,106 @@
+{
+  "recorded_at": "2026-11-28T13:35:47.711693+00:00",
+  "status": "appearance_pilot_completed",
+  "output_dataset": "data/preprocessed/parasites-1s07h-copy-paste-pilot-appearance",
+  "settings": {
+    "name": "sam21-copy-paste-color-poisson-v2",
+    "source_dataset": "data/preprocessed/parasites-1s07h-dedup",
+    "source_labels": "results/visual-labels/train_dedup_labels.json",
+    "destination_selection": "results/copy-paste/background_selection.json",
+    "donor_bank": "data/preprocessed/copy-paste/donors",
+    "output_dataset": "data/preprocessed/parasites-1s07h-copy-paste",
+    "seed": 42,
+    "sam": {
+      "model_config": "configs/sam2.1/sam2.1_hiera_l.yaml",
+      "checkpoint": "models/pretrained/sam2/sam2.1_hiera_large.pt",
+      "min_score": 0.8,
+      "min_mask_pixels": 32,
+      "min_box_fill": 0.1,
+      "max_box_fill": 0.98,
+      "max_outside_fraction": 0.1,
+      "min_largest_component_fraction": 0.9,
+      "max_other_box_fraction": 0.05
+    },
+    "composition": {
+      "variants_per_destination": 1,
+      "objects_per_image": [
+        1,
+        2
+      ],
+      "sampling": "uniform_class",
+      "scale": [
+        0.8,
+        1.2
+      ],
+      "size_reference": "destination_boxes",
+      "max_upscale": 2.0,
+      "min_cutout_side": 8,
+      "fallback_size_fraction": 0.15,
+      "horizontal_flip_probability": 0.5,
+      "vertical_flip_probability": 0.5,
+      "rotations": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "box_margin_pixels": 4,
+      "min_background_gray": 20,
+      "field_margin_pixels": 4,
+      "donor_attempts_per_object": 30,
+      "position_attempts_per_donor": 200,
+      "color_match": {
+        "enabled": true,
+        "strength": 0.8,
+        "luminance_strength": 0.5,
+        "std_scale_limits": [
+          0.75,
+          1.25
+        ],
+        "context_fraction": 0.25,
+        "min_context_pixels": 32
+      },
+      "quality": {
+        "enabled": false,
+        "downscale_factor": 0.65,
+        "blur_sigma": 0.5,
+        "destinations": {}
+      },
+      "poisson": {
+        "enabled": true,
+        "mode": "normal",
+        "strength": 0.4
+      }
+    }
+  },
+  "fingerprints": {
+    "train_annotations": "e8a938ce179eed16e81e405b028344fd3bb09fb58ee379f7575d9c0fd8e7ed3a",
+    "manual_labels": "e254a281526ca5e7b38e48440dcd386ac2ebb0613687a849982a2dae82fd2bfc",
+    "destination_selection": "33f0ceb577ef6424d5bb346f3086e30ef1f000fccb83b2fa608066a7023c70b4"
+  },
+  "bank_sha256": "4d19d935b5fdf1f27d79c22dc1c4f5af4b7c8b2512454b028b2e14493aeda2b4",
+  "generated_images": 5,
+  "pasted_objects": 8,
+  "skipped_variants": 3,
+  "color_matches_applied": 8,
+  "poisson_applied": 8,
+  "quality_degradation_applied": 0,
+  "source_color_references": {
+    "local_background": 8
+  },
+  "same_donors_and_positions_as_previous_pilot": true,
+  "evaluation_files_verified_unchanged": 1254,
+  "validation": "29 tests passed and 2 optional tests skipped",
+  "comparison_columns": [
+    "direct paste",
+    "color match",
+    "color and poisson",
+    "color with downscale 0.5 and blur sigma 0.5 before poisson"
+  ],
+  "comparison_quality_is_demo_only": true,
+  "quality_estimation": "manual destination profiles only",
+  "notes": [
+    "poisson strength 0.7 visibly reduced contrast in some pilot cutouts and the final default is 0.4",
+    "no detector training or full dataset generation has been run"
+  ]
+}

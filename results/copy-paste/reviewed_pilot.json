@@ -1,0 +1,217 @@
+{
+  "recorded_at": "2026-11-28T14:09:20.927636+00:00",
+  "status": "reviewed_donor_pilot_completed",
+  "output_dataset": "data/preprocessed/parasites-1s07h-copy-paste-reviewed-pilot",
+  "approved_donors": 207,
+  "approved_per_class": {
+    "1": 18,
+    "2": 26,
+    "3": 22,
+    "4": 29,
+    "5": 28,
+    "6": 24,
+    "7": 29,
+    "8": 31
+  },
+  "summary": {
+    "settings": {
+      "name": "sam21-copy-paste-color-poisson-v2",
+      "source_dataset": "data/preprocessed/parasites-1s07h-dedup",
+      "source_labels": "results/visual-labels/train_dedup_labels.json",
+      "destination_selection": "results/copy-paste/background_selection.json",
+      "donor_bank": "data/preprocessed/copy-paste/donors-review-enterobius-plus20-diverse",
+      "donor_selection": "results/copy-paste/donor_selection_enterobius_plus20_diverse.json",
+      "output_dataset": "data/preprocessed/parasites-1s07h-copy-paste",
+      "seed": 42,
+      "sam": {
+        "model_config": "configs/sam2.1/sam2.1_hiera_l.yaml",
+        "checkpoint": "models/pretrained/sam2/sam2.1_hiera_large.pt",
+        "min_score": 0.8,
+        "min_mask_pixels": 32,
+        "min_box_fill": 0.1,
+        "max_box_fill": 0.98,
+        "max_outside_fraction": 0.1,
+        "min_largest_component_fraction": 0.9,
+        "max_other_box_fraction": 0.05
+      },
+      "composition": {
+        "variants_per_destination": 1,
+        "objects_per_image": [
+          1,
+          2
+        ],
+        "sampling": "uniform_class",
+        "scale": [
+          0.8,
+          1.2
+        ],
+        "size_reference": "destination_boxes",
+        "max_upscale": 2.0,
+        "min_cutout_side": 8,
+        "fallback_size_fraction": 0.15,
+        "horizontal_flip_probability": 0.5,
+        "vertical_flip_probability": 0.5,
+        "rotations": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "box_margin_pixels": 4,
+        "min_background_gray": 20,
+        "field_margin_pixels": 4,
+        "donor_attempts_per_object": 30,
+        "position_attempts_per_donor": 200,
+        "color_match": {
+          "enabled": true,
+          "strength": 0.8,
+          "luminance_strength": 0.5,
+          "std_scale_limits": [
+            0.75,
+            1.25
+          ],
+          "context_fraction": 0.25,
+          "min_context_pixels": 32
+        },
+        "quality": {
+          "enabled": false,
+          "downscale_factor": 0.65,
+          "blur_sigma": 0.5,
+          "destinations": {}
+        },
+        "poisson": {
+          "enabled": true,
+          "mode": "normal",
+          "strength": 0.4
+        }
+      }
+    },
+    "fingerprints": {
+      "train_annotations": "e8a938ce179eed16e81e405b028344fd3bb09fb58ee379f7575d9c0fd8e7ed3a",
+      "manual_labels": "e254a281526ca5e7b38e48440dcd386ac2ebb0613687a849982a2dae82fd2bfc",
+      "destination_selection": "33f0ceb577ef6424d5bb346f3086e30ef1f000fccb83b2fa608066a7023c70b4"
+    },
+    "bank_sha256": "38ed62fa7f3e33fba81c92fc385f9909951ee1fbbe23dbd71b0ec28f593fd3b1",
+    "donor_selection": "/home/lvcks/Documents/CUARTO/VISION1/PRACTICAS/P5/parasite-detection-benchmark/results/copy-paste/donor_selection_enterobius_plus20_diverse.json",
+    "donor_selection_sha256": "1d98216f5e60f46a1ede802795fbe1a229fa84aeaf7f7962367abe045e7ac655",
+    "bank_directory": "/home/lvcks/Documents/CUARTO/VISION1/PRACTICAS/P5/parasite-detection-benchmark/data/preprocessed/copy-paste/donors-review-enterobius-plus20-diverse",
+    "output_dataset": "/home/lvcks/Documents/CUARTO/VISION1/PRACTICAS/P5/parasite-detection-benchmark/data/preprocessed/parasites-1s07h-copy-paste-reviewed-pilot",
+    "target_limit": 12,
+    "donors_per_class": {
+      "1": 18,
+      "2": 26,
+      "3": 22,
+      "4": 29,
+      "5": 28,
+      "6": 24,
+      "7": 29,
+      "8": 31
+    },
+    "generated_images": 10,
+    "pasted_objects": 15,
+    "pasted_per_class": {
+      "1": 3,
+      "2": 2,
+      "3": 1,
+      "5": 2,
+      "6": 4,
+      "7": 2,
+      "8": 1
+    },
+    "skipped_variants": 2,
+    "attempts": [
+      {
+        "target_image_id": 14,
+        "variant": 1,
+        "seed": 14169,
+        "requested": 2,
+        "pasted": 2
+      },
+      {
+        "target_image_id": 20,
+        "variant": 1,
+        "seed": 20223,
+        "requested": 2,
+        "pasted": 0
+      },
+      {
+        "target_image_id": 24,
+        "variant": 1,
+        "seed": 24259,
+        "requested": 2,
+        "pasted": 0
+      },
+      {
+        "target_image_id": 28,
+        "variant": 1,
+        "seed": 28295,
+        "requested": 1,
+        "pasted": 1
+      },
+      {
+        "target_image_id": 33,
+        "variant": 1,
+        "seed": 33340,
+        "requested": 2,
+        "pasted": 2
+      },
+      {
+        "target_image_id": 38,
+        "variant": 1,
+        "seed": 38385,
+        "requested": 1,
+        "pasted": 1
+      },
+      {
+        "target_image_id": 68,
+        "variant": 1,
+        "seed": 68655,
+        "requested": 2,
+        "pasted": 2
+      },
+      {
+        "target_image_id": 72,
+        "variant": 1,
+        "seed": 72691,
+        "requested": 1,
+        "pasted": 1
+      },
+      {
+        "target_image_id": 75,
+        "variant": 1,
+        "seed": 75718,
+        "requested": 2,
+        "pasted": 2
+      },
+      {
+        "target_image_id": 80,
+        "variant": 1,
+        "seed": 80763,
+        "requested": 1,
+        "pasted": 1
+      },
+      {
+        "target_image_id": 84,
+        "variant": 1,
+        "seed": 84799,
+        "requested": 1,
+        "pasted": 1
+      },
+      {
+        "target_image_id": 87,
+        "variant": 1,
+        "seed": 87826,
+        "requested": 2,
+        "pasted": 2
+      }
+    ]
+  },
+  "only_manually_accepted_donors_verified": true,
+  "evaluation_files_verified_unchanged": 1254,
+  "pixels_outside_pasted_boxes_verified_unchanged": true,
+  "notes": [
+    "12 destinations attempted and 2 variants omitted when no placement was found",
+    "quality degradation is disabled in the exported pilot and demonstrated only in the comparison preview",
+    "no detector training has been run"
+  ]
+}

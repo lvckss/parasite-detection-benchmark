@@ -1,0 +1,67 @@
+{
+  "name": "sam21-copy-paste-color-poisson-v2",
+  "source_dataset": "data/preprocessed/parasites-1s07h-dedup",
+  "source_labels": "results/visual-labels/train_dedup_labels.json",
+  "destination_selection": "results/copy-paste/background_selection.json",
+  "donor_bank": ".cache/copy-paste/donors",
+  "donor_selection": "results/copy-paste/donor_selection.json",
+  "output_dataset": "data/preprocessed/parasites-1s07h-copy-paste",
+  "seed": 42,
+  "background_inpainting": {
+    "checkpoint": "models/pretrained/lama/big-lama.pt",
+    "output": ".cache/copy-paste/backgrounds-big-lama",
+    "bank": ".cache/copy-paste/backgrounds",
+    "selection": "results/copy-paste/clean_background_selection.json",
+    "previews": "results/copy-paste/inpainting",
+    "dilation_pixels": 8,
+    "box_margin_pixels": 8
+  },
+  "sam": {
+    "model_config": "configs/sam2.1/sam2.1_hiera_l.yaml",
+    "checkpoint": "models/pretrained/sam2/sam2.1_hiera_large.pt",
+    "min_score": 0.8,
+    "min_mask_pixels": 32,
+    "min_box_fill": 0.1,
+    "max_box_fill": 0.98,
+    "max_outside_fraction": 0.1,
+    "min_largest_component_fraction": 0.9,
+    "max_other_box_fraction": 0.05
+  },
+  "composition": {
+    "variants_per_destination": 5,
+    "objects_per_image": [2, 2],
+    "sampling": "uniform_class",
+    "scale": [0.8, 1.2],
+    "size_reference": "destination_boxes",
+    "max_upscale": 2.0,
+    "min_cutout_side": 8,
+    "fallback_size_fraction": 0.15,
+    "horizontal_flip_probability": 0.5,
+    "vertical_flip_probability": 0.5,
+    "rotation_degrees": [0, 360],
+    "box_margin_pixels": 4,
+    "min_background_gray": 20,
+    "field_margin_pixels": 4,
+    "donor_attempts_per_object": 30,
+    "position_attempts_per_donor": 200,
+    "color_match": {
+      "enabled": true,
+      "strength": 0.8,
+      "luminance_strength": 0.5,
+      "std_scale_limits": [0.75, 1.25],
+      "context_fraction": 0.25,
+      "min_context_pixels": 32
+    },
+    "quality": {
+      "enabled": false,
+      "downscale_factor": 0.65,
+      "blur_sigma": 0.5,
+      "destinations": {}
+    },
+    "poisson": {
+      "enabled": true,
+      "mode": "normal",
+      "strength": 0.4
+    }
+  }
+}
