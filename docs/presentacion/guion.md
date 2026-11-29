@@ -1,0 +1,478 @@
+# Guion de la presentación · Secciones 1, 2 y 3 (ensemble)
+
+Diapositivas: [`presentacion.pptx`](presentacion.pptx) (editable) y [`presentacion.pdf`](presentacion.pdf) (formato de entrega). Este guion cubre las secciones **1. Descripción del dataset y modelos** y **2. Metodología y resultados del baseline** del guion de la práctica y, de la sección **3. Estrategias de mejora**, las diapositivas del ensemble (Alejandro). Faltan las de aumentación (Rodrigo) y copy-paste (Lucas), y la sección 4 (evolución y comparativa).
+
+Para cada diapositiva hay cinco partes:
+
+- **Mensaje**: la idea que tiene que quedar si el público solo recuerda una cosa.
+- **Qué decir**: el texto hablado, pensado para el tiempo indicado. No hay que leerlo; sirve para ensayar.
+- **Versión corta**: lo mínimo, por si vamos justos de tiempo.
+- **Qué se hizo exactamente**: el detalle técnico y dónde está en el repositorio, para estudiarlo.
+- **Preguntas posibles**: con la respuesta y el dato que la apoya.
+
+Las notas del orador del `.pptx` son un resumen de «Qué decir».
+
+---
+
+## Tiempo y reparto
+
+La defensa dura 15 minutos: **11–12 de exposición y 3–4 de preguntas**. Intervienen los tres, de forma equilibrada, y la nota individual (35 %) depende de la exposición (20 %) y de las preguntas (15 %). Las preguntas son individuales, así que **cada uno debe poder defender todo el baseline**, no solo su parte.
+
+Las mejoras pesan más en la nota (30 %) que la metodología y el baseline (15 %), así que las secciones 1 y 2 no deberían pasar de unos 5 minutos:
+
+| Sección | Diapositivas | Tiempo objetivo |
+|---|---|---|
+| Portada | 1 | 0:10 |
+| 1. Dataset y modelos | 2–5 | 2:15 |
+| 2. Metodología y baseline | 6–10 | 2:30 |
+| 3. Estrategias de mejora | 11–12 (ensemble); faltan A y B | ≈ 3:45 (ensemble 1:20) |
+| 4. Evolución y comparativa | por hacer | ≈ 2:45 |
+| **Total** | | **≈ 11:30** |
+
+Si vamos justos, la diapositiva 7 (curvas de entrenamiento) puede pasar a un anexo después de las conclusiones: ahorra 25 s y sigue disponible si preguntan por el sobreajuste.
+
+**Propuesta de reparto (a decidir entre los tres):** una persona presenta la sección 1, otra la 2 y la tercera la 4, y cada uno presenta su propia mejora en la sección 3. Así cada persona habla unos 4 minutos. Encaja que la sección 1 la presente quien hizo el EDA, y la 2, quien conozca mejor los entrenamientos y la evaluación.
+
+---
+
+## Diapositiva 1 · Portada (0:10)
+
+**Qué decir:** «Somos Rodrigo, Alejandro y Lucas. Nuestro trabajo compara dos detectores, Faster R-CNN v2 y YOLOv10-S, para detectar y clasificar huevos de ocho especies de parásitos en imágenes de microscopía».
+
+Los ocho círculos son huevos reales del train, uno por especie y en el mismo orden que en la diapositiva 2.
+
+---
+
+# Sección 1 · Dataset y modelos
+
+## Diapositiva 2 · Ocho especies de huevos y clases equilibradas (0:30)
+
+**Mensaje:** un dataset pequeño y equilibrado de imágenes de 640 × 640.
+
+**Qué decir:**
+> El dataset es parasites-1s07h, de Roboflow-100: 2110 imágenes de huevos de ocho especies, todas ya redimensionadas a 640 × 640 píxeles. Usamos los splits originales de Hugging Face, 1484 de train, 215 de validación y 411 de test, con 5090 cajas anotadas, unas 2,4 por imagen. Las clases están bastante equilibradas: en el train con el que entrenamos, la especie más frecuente tiene 542 objetos y la menos frecuente 289, menos del doble. Por eso no hemos necesitado pesos por clase ni muestreo balanceado.
+
+**Versión corta:** 2110 imágenes de 640 px, ocho especies, splits originales y clases equilibradas.
+
+**Qué se hizo exactamente:**
+- Descarga desde Hugging Face con revisión y checksums fijados en `configs/dataset.json` (`scripts/data/download_dataset.py`). La conversión (`scripts/data/prepare_dataset.py`) extrae las imágenes sin modificarlas y genera las anotaciones en COCO y en YOLO.
+- Las cifras de la diapositiva son del dataset completo; el gráfico es del **train deduplicado** (1157 imágenes, 3015 objetos), que es con el que se entrena (diapositiva 4).
+- Objetos por especie en el train deduplicado: Enterobius 542, Ascaris 425, Ancylostoma 402, Taenia 362, Fasciola 342, Schistosoma 329, Trichuris 324 e Hymenolepis 289. 542 / 289 = 1,9.
+- En test (963 objetos) el reparto cambia: Taenia es la especie con más objetos (168) y Fasciola la que menos (76).
+- Identificadores de clase: COCO y torchvision usan 1–8 (el 0 es el fondo) y YOLO usa 0–7. `class_mapping.json` guarda la correspondencia.
+- EDA completo en [`notebooks/eda_preliminar.ipynb`](../../notebooks/eda_preliminar.ipynb).
+
+**Preguntas posibles:**
+- *¿Por qué no reequilibrasteis las clases?* La razón máximo/mínimo es 1,9. Con un desequilibrio tan pequeño, reponderar la pérdida apenas cambia algo, y el AP por especie no sigue el número de objetos: Hymenolepis, la menos frecuente, tiene el tercer mejor AP en test con Faster (0,686).
+- *¿Por qué 640 px?* Todas las imágenes vienen ya a 640 × 640 (Roboflow las redimensionó). Entrenar a otra resolución no recupera información y cambia el coste.
+- *¿Cuántas imágenes tienen varias especies?* Solo un 5–6 %.
+
+---
+
+## Diapositiva 3 · Imágenes heterogéneas y especies parecidas (0:35)
+
+**Mensaje:** el reto no es encontrar objetos pequeños, sino distinguir especies parecidas en imágenes muy distintas entre sí.
+
+**Qué decir:**
+> Del análisis sacamos tres particularidades. Primera: los objetos son grandes. El 73 % de las cajas son *large* según COCO y en train casi no hay pequeñas, así que el AP de objetos pequeños no es fiable. Segunda: la densidad varía mucho. El 61 % de las imágenes tiene un solo huevo, pero alguna tiene 57. Y tercera, el reto principal: hay especies que se parecen mucho, como Ascaris, Taenia e Hymenolepis, redondas y marrones, y las imágenes son muy heterogéneas. Lo comprobamos etiquetando a mano el tipo de cada imagen del train: solo el 63 % es microscopía; el resto son diapositivas con texto, collages e ilustraciones.
+
+**Versión corta:** objetos grandes, densidad variable, especies parecidas y solo un 63 % de microscopía.
+
+**Qué se hizo exactamente:**
+- **Tamaños** (EDA, sección «Tamaño y forma de las cajas»): small < 32² px², medium < 96², large ≥ 96². En train, 0,8 % small, 26,2 % medium y 73,0 % large. En test, 3,7 % small (36 objetos, casi todos de Taenia). En val solo hay 1 objeto small, por eso el AP small de val no significa nada (Faster da 0,000 y YOLO 0,350).
+- Lado mediano relativo de la caja (√(área caja / área imagen)): Enterobius es la especie más pequeña (0,14) y Schistosoma la más grande (0,33).
+- **Densidad:** media de 2,47 objetos por imagen en train y mediana de 1; el 13 % de las imágenes tiene 5 o más objetos; máximo 57. El 74 % de las cajas de Enterobius está en imágenes con 5 o más objetos.
+- **Tipos de imagen:** etiquetado manual del equipo con la web `just label` (`scripts/labeling/classify_train_images.py`), con las imágenes ordenadas por similitud DINOv2 para etiquetar más rápido. Son 1155 imágenes etiquetadas del train deduplicado: microscopía 731 (63 %), diapositiva 275 (24 %), collage 113 (10 %) e ilustración 36 (3 %). Las imágenes marcadas como dudosas no cuentan. Las etiquetas están en `results/visual-labels/`.
+- **Color:** en una muestra de 100 imágenes por split, el brillo medio es de ≈ 175 y el contraste de ≈ 42, con desviaciones altas entre imágenes (tinciones distintas). Hay marcas de agua de bancos de imágenes (iStock, Shutterstock) y recortes pixelados.
+
+**Preguntas posibles:**
+- *¿Para qué sirve el etiquetado por tipo?* Para medir la heterogeneidad y analizar el error por tipo de imagen: varias de las peores imágenes de test son collages o diapositivas. Además, es la base de nuestra mejora del ensemble (sección 3).
+- *¿Por qué decís que el AP small no es fiable?* Porque en val hay 1 objeto pequeño y en test 36. Un AP calculado sobre tan pocos objetos varía muchísimo con pocos aciertos.
+- *¿Hay sesgo hacia objetos grandes en las métricas?* El mAP global lo dominan los objetos large. En test, Faster tiene un AP large de 0,691 y un AP medium de 0,428.
+
+---
+
+## Diapositiva 4 · Un 38 % del test estaba repetido en el train (0:40)
+
+**Mensaje:** detectamos fuga de datos entre particiones y la corregimos sin tocar val ni test. Es una de nuestras aportaciones de rigor; conviene contarla con calma.
+
+**Qué decir:**
+> Antes de entrenar comparamos cada imagen de validación y de test con todas las de train, y encontramos que el 38 % del test y el 35 % de validación son casi duplicados de alguna imagen de train: la misma foto, a veces con otro color, recorte o marca de agua. Aquí veis dos ejemplos con correlación 1. Con estas imágenes, el mAP de test mediría en parte memoria y no generalización. La práctica pide mantener los splits, así que no tocamos ni val ni test: quitamos del train las 327 imágenes afectadas y entrenamos los dos modelos con ese train de 1157 imágenes.
+
+**Versión corta:** el 38 % del test estaba repetido en train; quitamos esas imágenes del train y dejamos val y test intactos.
+
+**Qué se hizo exactamente:**
+- **Huella de cada imagen:** se reduce a 32 × 32 en escala de grises y se normaliza (media 0, desviación 1). La similitud entre dos imágenes es la correlación entre sus huellas. Es robusta a cambios de brillo y contraste y a recompresiones JPEG.
+- **Umbral 0,90:** por encima de 0,99 son copias exactas o recomprimidas. Las parejas entre 0,90 y 0,98 se revisaron a mano: muchas son la misma foto con otro color, recorte, flecha o marca de agua. Algunas son fotos distintas que comparten el círculo negro del microscopio; preferimos perder alguna imagen de train de más que dejar duplicados.
+- Cuántas imágenes de evaluación tienen un casi duplicado, según el umbral:
+
+  | Umbral | 0,90 | 0,95 | 0,98 | 0,99 |
+  |---|---|---|---|---|
+  | Test (de 411) | 157 | 140 | 123 | 122 |
+  | Val (de 215) | 76 | 68 | 64 | 63 |
+
+  Es decir, 122 imágenes de test son prácticamente idénticas a una de train.
+- `scripts/data/deduplicate_train.py` compara cada imagen de train con **todas** las de val y test y quita las que superan 0,90: 327 imágenes, más que las 233 de evaluación afectadas, porque una imagen de evaluación puede tener varias copias en train. Queda un train de 1157 imágenes y 3015 objetos. La lista de imágenes quitadas está en `results/metrics/deduplication/train_removed_near_duplicates.csv`.
+- Los dos baselines (y todas las mejoras) se entrenan con `data/preprocessed/parasites-1s07h-dedup/`.
+
+**Preguntas posibles:**
+- *¿No dice la práctica que hay que usar los splits proporcionados?* Sí, y lo cumplimos: val y test son exactamente los originales. Solo reducimos el train, y quitar datos de entrenamiento nunca favorece al modelo. Además, los profesores nos insistieron en no tocar test.
+- *¿No habéis perdido un 22 % del train?* Sí, pero eran imágenes que ya estaban (casi idénticas) en val o test. Con ellas, el test habría premiado memorizar. Preferimos métricas más bajas pero honestas.
+- *¿Por qué no usar un hash perceptual o embeddings?* La correlación de miniaturas es sencilla, interpretable y suficiente para copias. La revisión manual entre 0,90 y 0,98 comprobó que el umbral funciona. DINOv2 sí lo usamos después, para ordenar las imágenes al etiquetar el tipo.
+- *¿Cuánto cambia el mAP por la fuga?* No lo hemos medido con un modelo entrenado sobre el train completo, así que no lo afirmamos. Lo que sí sabemos es que nuestras métricas de test se calculan sobre imágenes que el modelo no ha visto.
+
+---
+
+## Diapositiva 5 · Dos detectores preentrenados en COCO con filosofías opuestas (0:30)
+
+**Mensaje:** igual punto de partida en COCO (≈ 46,5 AP), arquitecturas opuestas: dos etapas frente a una sola pasada sin NMS.
+
+**Qué decir:**
+> Los dos detectores que nos asignaron parten de pesos preentrenados en COCO con un AP casi igual, 46,7 y 46,3, así que las diferencias que veamos se deben a la arquitectura y a cómo se adapta a nuestro problema. Faster R-CNN v2 es un detector de dos etapas: una red de propuestas sugiere regiones y una segunda cabeza clasifica y ajusta cada una, con NMS al final. YOLOv10-S hace todo en una pasada y su cabeza one-to-one devuelve una caja por objeto sin necesidad de NMS. Además, Faster tiene unas cinco veces más parámetros. En los dos sustituimos la cabeza de clasificación por nuestras ocho especies.
+
+**Versión corta:** mismo AP en COCO; two-stage con 43 M de parámetros frente a one-stage sin NMS con 8 M.
+
+**Qué se hizo exactamente:**
+- **Faster R-CNN v2** (`torchvision.models.detection.fasterrcnn_resnet50_fpn_v2`, pesos `COCO_V1`): es la versión mejorada de torchvision, basada en el artículo *Benchmarking Detection Transfer Learning with Vision Transformers* (Li et al., 2021). Sube de 37,0 AP en COCO (v1) a 46,7.
+  - Backbone ResNet-50 con FPN (pirámide de características a varias escalas).
+  - La RPN propone regiones a partir de anclas.
+  - La cabeza RoI recorta las características de cada propuesta (RoIAlign), clasifica y refina la caja.
+  - Al final, NMS por clase (umbral 0,5).
+  - Adaptación (`src/parasite_detection/faster_rcnn.py`, `build_model`): cargamos los pesos de COCO (91 clases) y sustituimos `box_predictor` por un `FastRCNNPredictor` de 9 salidas (8 especies + fondo).
+- **YOLOv10-S** (`ultralytics.YOLO("yolov10s.pt")`, Ultralytics 8.4.215): artículo *YOLOv10: Real-Time End-to-End Object Detection* (Wang et al., 2024).
+  - Backbone tipo CSP con cuello PAN.
+  - La clave es la **asignación dual consistente**: durante el entrenamiento hay dos cabezas, una one-to-many (varias predicciones por objeto, que da una supervisión rica) y una one-to-one (una predicción por objeto). En inferencia se usa solo la one-to-one, así que no hace falta NMS.
+  - Ultralytics reinicia la capa de clasificación para nuestras 8 clases (0–7) y conserva el resto de pesos de COCO.
+- **Parámetros**, contados por nosotros con los modelos ya adaptados: Faster 43.292.028 y YOLOv10-S 8.072.544. Esta última cifra incluye las dos cabezas; en inferencia solo se usa la one-to-one.
+
+**Preguntas posibles:**
+- *¿Qué es NMS y por qué YOLOv10 no lo necesita?* Non-Maximum Suppression elimina cajas solapadas (IoU > umbral) y se queda con la de mayor confianza. YOLOv10 aprende a dar una sola caja por objeto gracias a la cabeza one-to-one. El precio lo vemos en la diapositiva 10: en test aún deja 384 duplicados.
+- *¿Por qué no hay NMS «entre clases» en Faster?* El NMS de torchvision es por clase: dos cajas de especies distintas sobre el mismo huevo sobreviven. Esto explica parte del error de clasificación (diapositiva 10).
+- *¿Qué es FPN?* Una pirámide de mapas de características a varias resoluciones que combina información semántica (capas profundas) con detalle espacial (capas superficiales). Ayuda a detectar objetos de tamaños distintos.
+
+---
+
+# Sección 2 · Metodología y resultados del baseline
+
+## Diapositiva 6 · Mismo protocolo para comparar de forma justa (0:30)
+
+**Mensaje:** lo único que cambia entre los dos baselines es el modelo y su receta estándar de entrenamiento.
+
+**Qué decir:**
+> Para que la comparación sea justa, los dos modelos siguen el mismo protocolo. Usan los mismos datos: el train deduplicado a 640 píxeles y semilla 42. Hacemos fine-tuning completo desde COCO, entrenando todas las capas y sin aumentos de datos; en YOLO los desactivamos expresamente, porque Ultralytics los trae activados por defecto y los aumentos son una de nuestras mejoras. La mejor época se elige en validación con mAP@[.5:.95], y el test se evalúa una sola vez con pycocotools y el mismo código para los dos. Cada modelo usa la receta habitual de su biblioteca; por eso cambian el lote y la tasa de aprendizaje.
+
+**Versión corta:** mismos datos, fine-tuning completo sin aumentos, época elegida en val y test medido una vez con el mismo evaluador.
+
+**Qué se hizo exactamente:**
+- **Faster R-CNN** (`scripts/training/train_faster_rcnn.py`; ajustes en `results/metrics/fasterrcnn_v2/baseline/settings.json`):
+  - Todas las capas entrenables. SGD con momento 0,9 y weight decay 5·10⁻⁴; lr 0,0025.
+  - Warmup lineal durante 1000 iteraciones (factor 0,001 → 1) y después coseno a lo largo de 20 épocas.
+  - Lote 2, AMP (precisión mixta) en GPU.
+  - En cada época se calculan la pérdida de validación y el mAP de validación. Se guarda la época con mayor mAP@[.5:.95] y hay parada temprana con paciencia de 10 épocas (no llegó a saltar: mejor época 16 de 20).
+- **YOLOv10-S** (`scripts/training/train_yolo.py`; ajustes en `results/metrics/yolov10s/baseline/settings.json`):
+  - Motor oficial de Ultralytics 8.4.215. SGD con lr 0,01, momento 0,9 y weight decay 5·10⁻⁴; warmup de 3 épocas y coseno (`cos_lr`).
+  - Lote 8 con tamaño nominal 64: Ultralytics acumula gradientes de 8 lotes antes de cada paso.
+  - Máximo de 100 épocas y paciencia de 20: paró en la 60 con la mejor en la 40.
+  - Aumentos desactivados uno a uno: `mosaic=0`, `mixup=0`, `hsv_*=0`, `fliplr=0`, etc. (`src/parasite_detection/yolo.py`).
+  - La época se elige por mAP COCO de validación con los pesos EMA, usando pycocotools igual que para Faster. Entrenado con AMP en una RTX 3080.
+- **Evaluación** (`scripts/evaluation/evaluate_faster_rcnn.py` y `evaluate_yolo.py`): las predicciones de los dos modelos se guardan en formato COCO y se puntúan con el mismo `COCOeval` (bbox, máximo 100 detecciones por imagen).
+  - Faster usa su configuración por defecto: confianza ≥ 0,05 y NMS 0,5.
+  - YOLO usa confianza ≥ 0,001 y su salida one-to-one sin NMS, la misma con la que se eligió `best.pt`.
+- **Reproducibilidad:** semilla 42, versiones fijadas en `uv.lock` y checkpoints en Git LFS. Al reevaluar, Faster da exactamente las mismas métricas, y YOLO da 0,612 en val frente a 0,613 al entrenar (CPU en FP32 frente a GPU con AMP).
+
+**Preguntas posibles:**
+- *¿Por qué lotes y tasas de aprendizaje distintos? ¿No es injusto?* Cada modelo usa la receta por defecto de su biblioteca; forzar la misma lr a dos arquitecturas y optimizadores tan distintos tampoco sería neutral. La lr de Faster, 0,0025 con lote 2, equivale a la regla de escalado lineal a partir de la receta de referencia de torchvision (0,02 con 16 imágenes por paso). YOLO usa los valores por defecto de Ultralytics (lr0 = 0,01, lote nominal 64).
+- *¿Por qué umbrales de confianza distintos en la evaluación?* Son los de cada modelo por defecto. Un umbral más bajo solo añade detecciones de muy baja confianza al final de la curva PR: no puede bajar la precisión de las detecciones con más confianza y, como mucho, añade algo de recall. Si acaso, favorece a YOLO, y aun así YOLO queda por debajo.
+- *¿Por qué elegir la época con mAP@[.5:.95] y no con la pérdida?* Porque es la métrica principal de COCO y la que reportamos. Además, la pérdida de validación de Faster se estanca desde la época 3 mientras el mAP sigue subiendo poco a poco (diapositiva 7).
+- *¿Qué es AMP?* Automatic Mixed Precision: cálculos en float16 donde es seguro, para entrenar más rápido y con menos memoria en GPU.
+- *¿Por qué fine-tuning completo y no congelar el backbone?* Nuestras imágenes (microscopía, tinciones) están lejos de COCO, y entrenarlo todo era la recomendación de los profesores. Congelar capas sería una posible mejora, no el baseline.
+
+---
+
+## Diapositiva 7 · Faster R-CNN memoriza el train y el mAP se estanca (0:25)
+
+**Mensaje:** hay sobreajuste, pero el mAP de validación no empeora; por eso elegimos la mejor época y no la última. *Candidata a pasar al anexo si falta tiempo.*
+
+**Qué decir:**
+> A la izquierda, la pérdida de Faster R-CNN: la de train baja de 0,56 a 0,04, mientras que la de validación se queda en torno a 0,16 desde la tercera época. El modelo casi memoriza el train, pero el mAP de validación no cae, solo se estanca; por eso guardamos la mejor época, la 16, y no la última. A la derecha, el mAP de validación de los dos modelos: YOLO arranca más despacio y con más altibajos, llega a su máximo en la época 40 y la parada temprana lo corta en la 60.
+
+**Versión corta:** Faster sobreajusta, pero el mAP de val se mantiene; elegimos la mejor época de cada modelo (16 y 40).
+
+**Qué se hizo exactamente:**
+- Datos de `results/metrics/{fasterrcnn_v2,yolov10s}/baseline/training.csv`. Las figuras con la época elegida marcada están en `results/figures/<modelo>/baseline/training_curves.png`, y los informes interactivos del dashboard en `report.html`.
+- Las pérdidas de los dos modelos no son comparables entre sí (son sumas de componentes distintas), por eso solo se muestra la de Faster. La de YOLO también tiene train y validación en su `training.csv`.
+- Faster: mejor época 16, con mAP de val 0,663 y mAP@0.5 de 0,809. En la época 20 da 0,653. YOLO: mejor época 40, con mAP de val 0,613.
+- Seguimos las notas de los profesores: pérdida de validación en paralelo a la de train y parada temprana.
+
+**Preguntas posibles:**
+- *Si hay sobreajuste, ¿por qué no regularizar más o parar antes?* La selección por mAP de validación ya evita usar un modelo sobreajustado en exceso. Regularizar con aumentos de datos es justo una de nuestras mejoras.
+- *¿Por qué la pérdida de validación no sube aunque haya sobreajuste?* Se mantiene casi plana (0,155–0,175). El modelo se vuelve muy seguro en train sin empeorar de forma clara en validación; el mAP sigue subiendo ligeramente hasta la época 16.
+- *¿Por qué YOLO necesita más épocas?* No lo hemos medido. Lo razonable es que influya el lote nominal de 64: con 1157 imágenes da unos 18 pasos de optimización por época, frente a unos 580 de Faster con lote 2. Además, su cabeza de clasificación empieza desde cero.
+- *¿Es fiable una diferencia de 0,01 entre experimentos?* Repetimos el entrenamiento de Faster con la misma configuración y semilla en otra GPU y dio 0,657 en vez de 0,663: unas 0,006 de ruido. Diferencias menores de ~0,01 no son concluyentes (`results/metrics/fasterrcnn_v2/baseline_rerun_lucas/`).
+
+---
+
+## Diapositiva 8 · Faster R-CNN es más preciso; YOLOv10-S, 12 veces más rápido (0:35)
+
+**Mensaje:** es el compromiso clásico entre precisión y velocidad. Faster gana en todas las métricas y YOLO es un orden de magnitud más rápido.
+
+**Qué decir:**
+> En test, Faster R-CNN gana en todas las métricas: 0,623 de mAP@[.5:.95] frente a 0,537, y 0,784 frente a 0,683 de mAP@0.5. A cambio es mucho más lento: en CPU tarda 3,2 segundos por imagen y YOLO 0,27. Midiendo los dos sobre la misma imagen, YOLO es unas 12,6 veces más rápido. Otro dato: de validación a test, Faster pierde 0,04 de mAP y YOLO casi el doble, 0,075. Nuestra hipótesis es que YOLO generaliza peor con un train tan pequeño y sin aumentos.
+
+**Versión corta:** 0,623 frente a 0,537 de mAP en test; 3,2 s frente a 0,27 s por imagen.
+
+**Qué se hizo exactamente:**
+- **Métricas completas** (`results/metrics/<modelo>/baseline/{val,test}_metrics.json`):
+
+  | Modelo | Split | mAP@[.5:.95] | mAP@0.5 | mAP@0.75 | AR@100 | AP medium | AP large |
+  |---|---|---|---|---|---|---|---|
+  | Faster R-CNN v2 | val | 0,663 | 0,809 | 0,791 | 0,766 | 0,425 | 0,722 |
+  | Faster R-CNN v2 | test | 0,623 | 0,784 | 0,745 | 0,749 | 0,428 | 0,691 |
+  | YOLOv10-S | val | 0,612 | 0,763 | 0,722 | 0,751 | 0,347 | 0,672 |
+  | YOLOv10-S | test | 0,537 | 0,683 | 0,638 | 0,699 | 0,286 | 0,616 |
+
+- **Latencia** (`scripts/evaluation/benchmark_latency.py`, `results/metrics/latency/test_cpu.json`):
+  - Las mismas 50 imágenes de test, con lote 1 y la imagen ya en memoria. Se mide preprocesado, red y postprocesado.
+  - CPU Intel con 10 hilos para los dos y 3 imágenes de calentamiento descartadas.
+  - Los modelos se **alternan imagen a imagen**, así que si el portátil se ralentiza (temperatura, energía) afecta a los dos por igual.
+  - Medianas: 3241 ms y 265 ms. El 12,6× es la mediana de la razón imagen a imagen; el cociente de las medianas da 12,2.
+  - Las cifras absolutas dependen de la máquina: con la CPU a pleno rendimiento fueron unos 2,3 s y 227 ms.
+- **Caída de val a test:** Faster −0,040 y YOLO −0,075.
+  - Parte de la caída es normal, porque la época se elige en val.
+  - Además, test tiene imágenes más difíciles: un 3,7 % de objetos pequeños frente a 1 objeto en val, y dos imágenes de Taenia muy problemáticas (diapositiva 9).
+
+**Preguntas posibles:**
+- *¿Por qué medís en CPU y no en GPU?* Para que los dos modelos se midan en el mismo hardware y en las mismas condiciones: todas las evaluaciones se hicieron en el mismo portátil. En GPU los dos serían mucho más rápidos y la razón entre ellos podría cambiar; lo que se mantiene es el orden.
+- *¿Por qué la mediana y no la media?* Las latencias tienen colas largas por ralentizaciones puntuales del portátil (el percentil 75 de Faster llega a 8,3 s). La mediana es robusta a esas colas.
+- *¿Por qué Faster es tan lento?* Tiene unas cinco veces más parámetros y procesa en dos etapas: la RPN genera cientos de propuestas y la cabeza RoI procesa cada una. YOLO hace una sola pasada y no necesita NMS.
+- *¿Qué es AR@100?* El recall medio con como máximo 100 detecciones por imagen, promediado sobre los umbrales de IoU 0,5–0,95. Mide qué fracción de los huevos se encuentra.
+- *¿Qué modelo elegiríais?* Depende del uso. Para un cribado diagnóstico donde un fallo es caro, Faster; para tiempo real o dispositivos sin GPU, YOLO. Nuestra mejora del ensemble explora combinar los dos.
+
+---
+
+## Diapositiva 9 · Faster R-CNN tiene mayor AP en las ocho especies (0:25)
+
+**Mensaje:** la ventaja de Faster es general, no de una especie concreta; Taenia y Fasciola son las difíciles para los dos.
+
+**Qué decir:**
+> Estas son las curvas precisión-recall de test a IoU 0,5, con los dos modelos superpuestos en cada especie; junto al nombre, el AP@0.5 de Faster y de YOLO. Faster queda por encima en las ocho especies. Las más difíciles para los dos son Taenia y Fasciola. En Taenia, buena parte de la caída se concentra en solo dos imágenes de test: una con 26 huevos muy pequeños y agrupados, y un collage de diapositiva.
+
+**Versión corta:** Faster por encima en todas las especies; Taenia y Fasciola son las difíciles.
+
+**Qué se hizo exactamente:**
+- Curvas con los 101 puntos de recall de COCO, guardadas en `test_pr_curves.csv`. Esta figura comparativa la genera `docs/presentacion/fuentes/generar_recursos.py`. Las de cada modelo a IoU 0,5 y 0,75 están en `results/figures/<modelo>/baseline/pr_curves_test.png`.
+- **AP@[.5:.95] por especie en test** (Faster / YOLO):
+
+  | Especie | Faster | YOLO |
+  |---|---|---|
+  | Ascaris | 0,733 | 0,667 |
+  | Trichuris | 0,732 | 0,679 |
+  | Hymenolepis | 0,686 | 0,611 |
+  | Ancylostoma | 0,673 | 0,527 |
+  | Schistosoma | 0,624 | 0,498 |
+  | Enterobius | 0,547 | 0,486 |
+  | Fasciola | 0,512 | 0,465 |
+  | Taenia | 0,478 | 0,364 |
+
+- **Taenia:**
+  - Faster deja 72 huevos de Taenia sin detección correcta y 38 están en dos imágenes. En la imagen 193 hay 26 huevos muy pequeños y agrupados y ninguno se detecta; la 126 es un collage de diapositiva con texto.
+  - YOLO falla en esas mismas dos imágenes y en la 73.
+  - No parece un problema general de la especie, sino de objetos pequeños y de imágenes que no son de microscopía.
+- **Ancylostoma en YOLO:** de 72 huevos sin detección correcta, 24 están en una sola imagen (la 47).
+- En la mayoría de especies, las curvas a IoU 0,75 casi coinciden con las de 0,5: las cajas están bien ajustadas.
+
+**Preguntas posibles:**
+- *¿Cómo se lee una curva PR?* Se ordenan las detecciones de mayor a menor confianza; cada punto es la precisión y el recall acumulados hasta ese umbral. El AP es el área bajo la curva (COCO la interpola en 101 puntos de recall).
+- *¿Por qué en Fasciola la curva de YOLO está por encima al principio?* A recall bajo, YOLO acierta algo más en las detecciones de mayor confianza, pero Faster llega a más recall y su AP es mayor (0,62 frente a 0,57 a IoU 0,5).
+- *¿Por qué en val Ancylostoma era mejor con YOLO y en test no?* Val tiene solo 43 Ancylostoma: con tan pocos objetos, el AP por especie de val es ruidoso. Por eso comparamos en test y con todas las especies.
+
+---
+
+## Diapositiva 10 · El error dominante es la especie, no la caja (0:35)
+
+**Mensaje:** el análisis de errores dice qué hay que mejorar: la clasificación de la especie y encontrar más huevos, no la localización. Es la transición a la sección 3.
+
+**Qué decir:**
+> Para saber dónde perdemos el mAP hicimos un desglose tipo TIDE: corregimos un tipo de error cada vez y medimos cuánto mAP@0.5 se recupera. En los dos modelos lo que más resta es la clasificación. El modelo casi siempre encuentra el huevo, pero añade cajas de baja confianza con otra especie. Después vienen los falsos positivos de fondo, y parte de ellos podrían ser huevos sin anotar. La localización casi no cuenta. YOLO además deja 384 cajas duplicadas porque no usa NMS. Esto es lo que guía nuestras mejoras, que os contamos ahora.
+
+**Versión corta:** el error principal es la especie; la caja está bien; YOLO deja duplicados. Por eso las mejoras se centran en la clasificación y en encontrar más huevos.
+
+**Qué se hizo exactamente:**
+- **TIDE simplificado** (`an.error_breakdown` en `src/parasite_detection/analysis.py`, basado en `mapviz`, sección 9 del notebook de la práctica; el método original es *TIDE*, de Bolya et al., ECCV 2020). Usa todas las detecciones a IoU 0,5 y clasifica cada detección errónea en uno de estos tipos:
+  - **clasificación**: IoU ≥ 0,5 con un huevo de otra especie;
+  - **localización**: IoU entre 0,1 y 0,5 con algún huevo;
+  - **duplicado**: IoU ≥ 0,5 con un huevo que ya tiene una detección de más confianza;
+  - **fondo**: IoU < 0,1 con todos los huevos;
+  - **no detectado**: un huevo sin ninguna detección que lo explique.
+
+  Un «oráculo» corrige solo ese tipo, se recalcula el mAP@0.5 y se anota la ganancia. Cuenta la ganancia y no el número de casos, porque un error de confianza 0,06 casi no resta AP.
+- **Resultados en test** (mAP@0.5 recuperado; número de detecciones entre paréntesis):
+
+  | Error | Faster | YOLO |
+  |---|---|---|
+  | Clasificación | 0,088 (721) | 0,119 (1136) |
+  | Fondo | 0,049 (598) | 0,051 (829) |
+  | No detectado | 0,020 (51) | 0,017 (72) |
+  | Duplicado | 0,000 (0) | 0,011 (384) |
+  | Localización | 0,004 (44) | 0,009 (77) |
+
+- **Errores de clasificación de poca confianza:** en val, de 388 errores de clasificación de Faster, solo unos 12 tienen confianza ≥ 0,9. Son sobre todo cajas secundarias con otra especie sobre un huevo que ya está bien detectado.
+- **Matriz de confusión** (en los notebooks 04 y 06; con el umbral de F1 máximo en val: 0,90 en Faster y 0,30 en YOLO). Con un umbral alto quedan pocas confusiones, lo que confirma que el error de clasificación del mAP viene de cajas de baja confianza.
+  - En Faster, las más frecuentes son Ancylostoma tomado por Fasciola (6), Trichuris por Enterobius (6), Schistosoma por Fasciola (5) y Taenia ↔ Hymenolepis (4 y 4).
+  - En YOLO, Taenia tomado por Hymenolepis (10) y Ascaris por Ancylostoma (8): justo las especies redondas y marrones de la diapositiva 3.
+- **Fondo:** hipótesis por comprobar. En imágenes muy pobladas (287, 141) hay detecciones de fondo con confianza ≥ 0,9 sobre lo que parecen huevos reales sin anotar.
+
+**Preguntas posibles:**
+- *¿Por qué hay error de clasificación si el modelo tiene NMS?* El NMS de torchvision es por clase: una caja de Ascaris y otra de Taenia sobre el mismo huevo sobreviven las dos. La segunda cuenta como error de clasificación.
+- *¿Por qué los umbrales de 0,90 y 0,30?* Son el máximo F1 en validación. Solo se usan para la matriz de confusión y los ejemplos visuales, no para el mAP. Faster da confianzas muy altas, también a muchos falsos positivos; YOLO da confianzas más bajas.
+- *¿Por qué YOLOv10 tiene duplicados si es «sin NMS»?* La cabeza one-to-one aprende a dar una sola caja por objeto, pero no es perfecta: sobre algunos huevos deja dos cajas.
+
+**Transición a la sección 3:** «De aquí salen nuestras tres propuestas de mejora…» (por completar con las mejoras A y B; el ensemble va en las diapositivas 11 y 12).
+
+---
+
+# Sección 3 · Estrategias de mejora
+
+Faltan las diapositivas de aumentación (A, Rodrigo) y copy-paste (B, Lucas). Las del ensemble son de momento la 11 y la 12, justo después del baseline; si las de A y B van antes, cambia la numeración. Todo el detalle del ensemble está en [`docs/decisiones-mejora-ensemble.md`](../decisiones-mejora-ensemble.md).
+
+## Diapositiva 11 · Ensemble: YOLO encuentra huevos que Faster R-CNN no ve (0:45)
+
+**Mensaje:** la propuesta sale de medir antes de implementar: los dos modelos se complementan y YOLO rinde peor fuera de microscopía, así que los combinamos con WBF y probamos a pesar a YOLO según el tipo de imagen.
+
+**Qué decir:**
+> Mi mejora es un ensemble de los dos detectores, y antes de implementarlo lo comprobamos en validación con las predicciones que ya teníamos. Primero, se complementan: de 460 huevos, YOLO encuentra 45, un 10 %, que Faster no detecta; uniendo los dos se encontraría el 81 % frente al 71 % de Faster solo. Segundo, YOLO se acerca a Faster en microscopía, donde Faster solo le saca 0,045 de mAP, pero se hunde fuera, con 0,129. De ahí la hipótesis: combinar los dos y dar a YOLO un peso distinto según el tipo de imagen. Para fusionar usamos Weighted Boxes Fusion: en lugar de quedarse con una caja como el NMS, promedia las cajas que se solapan ponderando por su confianza y baja la confianza de las que solo propone un modelo. El tipo de imagen lo predice un kNN sobre DINOv2 entrenado con las etiquetas manuales que hicimos del train. Todo se ajusta en validación y el test se mide una sola vez.
+
+**Versión corta:** YOLO ve un 10 % de huevos que Faster no ve y rinde peor fuera de microscopía; combinamos con WBF y probamos a pesar a YOLO según el tipo de imagen.
+
+**Qué se hizo exactamente:**
+- **Comprobación previa en val** (notebook [`07_ensemble_analysis.ipynb`](../../notebooks/07_ensemble_analysis.ipynb)). Un huevo cuenta como detectado si un modelo lo encuentra con su umbral de F1 máximo (Faster 0,90, YOLO 0,30):
+
+  | Grupo | Huevos | Los dos | Solo Faster | Solo YOLO | Ninguno |
+  |---|---|---|---|---|---|
+  | Todas | 460 | 277 | 50 | 45 | 88 |
+  | Microscopía | 311 | 199 | 29 | 33 | 50 |
+  | Otras | 149 | 78 | 21 | 12 | 38 |
+
+  En microscopía YOLO aporta más huevos propios que Faster (33 frente a 29); fuera, menos (12 frente a 21).
+- **mAP@[.5:.95] de val por tipo** (tipo predicho): microscopía (166 imágenes), Faster 0,700 y YOLO 0,655, ventaja +0,045 (IC 95 % [+0,004, +0,079]); otras (49), 0,611 y 0,482, ventaja +0,129 (IC [+0,028, +0,193]). La diferencia entre las dos ventajas (+0,084, IC [−0,021, +0,156]) es un indicio, no algo demostrado: por eso se plantea como hipótesis.
+- **WBF** (Solovyev et al., *Image and Vision Computing*, 2021), implementado en `src/parasite_detection/ensemble.py`:
+  - Se agrupan las cajas de la **misma especie** que se solapan (IoU ≥ umbral) entre los dos modelos.
+  - La caja fusionada es la media de las coordenadas ponderada por la confianza y el peso de cada modelo.
+  - La confianza final se reescala según cuántos modelos proponen la caja: si solo la ve uno, baja.
+  - Validada contra la librería de los autores (`ensemble-boxes` 1.0.9): idéntica en 212 de 215 imágenes de val; en las otras 3 solo cambia el orden de empates en la cuarta cifra decimal.
+- **Clasificador de tipo:** kNN con 7 vecinos y voto ponderado por similitud sobre embeddings DINOv2 (ViT-S/14), entrenado con las 1155 imágenes del train etiquetadas a mano. Acierto dejando cada imagen fuera: 86 % entre microscopía y resto, y 79 % con los cuatro tipos. Solo dos grupos, porque val tiene 49 imágenes que no son de microscopía.
+- **Selección en val** con mAP@[.5:.95]: peso de YOLO {0,25; 0,5; 0,75; 1} (Faster siempre 1), IoU de fusión {0,5; 0,55; 0,6; 0,7} y confianza mínima {0,001; 0,01; 0,05}: 48 combinaciones. La versión por tipo reutiliza el IoU y la confianza y ajusta los dos pesos (16 pares). Rejilla en `results/metrics/ensemble/faster_yolo_baseline/val_grid.csv`.
+- **Test una vez**, con IC 95 % por bootstrap pareado por imágenes: se remuestrean las 411 imágenes de test y se recalcula el mAP de los dos sistemas sobre la misma muestra.
+
+**Preguntas posibles:**
+- *¿Por qué WBF y no NMS para combinar?* El NMS se queda con la caja de más confianza y tira las demás: no aprovecha que los dos modelos coincidan. WBF promedia las cajas (mejor localización) y premia las que confirman los dos.
+- *¿Por qué fusionar por especie y no votar la especie?* Es la variante estándar de WBF. La idea era que la especie que confirman los dos modelos acabara con más confianza que la que propone uno solo, sin cambiar la clase de ninguna caja.
+- *¿Por qué no TTA o hard example mining?* El TTA usa las mismas rotaciones y volteos que la aumentación de Rodrigo, y su efecto se confundiría con el de A. El hard example mining solo era fácil de aplicar a Faster, necesitaba varios entrenamientos en GPU y Faster casi memoriza el train (pérdida 0,04), así que la dificultad medida con el modelo final sería casi cero. El ensemble sirve para los dos modelos y no reentrena.
+- *¿Por qué el tipo lo predice un clasificador y no la etiqueta manual?* En un uso real nadie etiquetaría cada imagen. Las etiquetas manuales sirven para entrenar el clasificador.
+- *¿Por qué DINOv2 y kNN?* Ya teníamos los embeddings (los usamos para ordenar el etiquetado) y no hay que entrenar nada.
+
+## Diapositiva 12 · El ensemble mejora a Faster R-CNN, pero no corrige la especie (0:35)
+
+**Mensaje:** mejora real pero pequeña (+0,012 de mAP, +8 % de latencia). El desglose de errores dice que viene de encontrar más huevos y ajustar mejor las cajas, no de la especie, y pesar por tipo no aporta. *Si la sección 4 recoge todas las mejoras en una tabla, esta diapositiva puede pasar allí.*
+
+**Qué decir:**
+> En test, el ensemble sube el mAP de Faster de 0,623 a 0,635: +0,012, con un intervalo de confianza del 95 % entre 0,000 y 0,026. Es el doble del ruido entre dos entrenamientos iguales, pero el intervalo roza el cero: es una mejora real pero pequeña, y cuesta un 8 % más de latencia. Lo interesante es de dónde viene. Con el mismo desglose TIDE del baseline vimos que encuentra más huevos, ajusta mejor las cajas, sobre todo con IoU exigente, y une los duplicados de YOLO. Pero el error de clasificación queda igual, y eso era justo lo que esperábamos corregir. Y pesar por tipo no aporta: en validación el mejor peso de YOLO es 0,75 dentro y fuera de microscopía, así que el ensemble por tipo es idéntico al fijo. La lección es que medir de dónde viene la mejora desmontó nuestra explicación inicial.
+
+**Versión corta:** +0,012 de mAP con IC [0,000; 0,026] y +8 % de latencia; encuentra más huevos y ajusta las cajas, pero no corrige la especie, y pesar por tipo no aporta.
+
+**Qué se hizo exactamente:**
+- **Parámetros elegidos en val:** peso de YOLO 0,75, IoU 0,7 y confianza mínima 0,05. La versión por tipo eligió 0,75 en los dos grupos.
+- **Métricas** (`results/metrics/ensemble/faster_yolo_baseline/`: `summary.json` y `ensemble_fijo/test_metrics.json`):
+
+  | Sistema | val mAP@[.5:.95] | test mAP@[.5:.95] | test mAP@0.5 | test mAP@0.75 | test AR@100 | Latencia CPU |
+  |---|---|---|---|---|---|---|
+  | Faster R-CNN v2 | 0,663 | 0,623 | 0,784 | 0,745 | 0,749 | 3241 ms |
+  | YOLOv10-S | 0,612 | 0,537 | 0,683 | 0,638 | 0,699 | 265 ms |
+  | WBF solo sobre YOLO | 0,607 | — | — | — | — | — |
+  | **Ensemble (fijo = por tipo)** | **0,686** | **0,635** | **0,789** | **0,756** | **0,767** | 3507 ms |
+
+- **Frente a Faster en test:** +0,012, IC 95 % [+0,000, +0,026], probabilidad de no mejorar 0,015. En val la ganancia era +0,022: más optimista, porque ahí se eligieron los parámetros.
+- **Desglose TIDE en test** (mAP@0.5 recuperado; menos es mejor):
+
+  | Error | Faster | YOLO | Ensemble |
+  |---|---|---|---|
+  | Clasificación | 0,088 | 0,119 | 0,089 |
+  | Fondo | 0,049 | 0,050 | 0,054 |
+  | No detectado | 0,020 | 0,017 | 0,014 |
+  | Duplicado | 0,000 | 0,011 | 0,000 |
+  | Localización | 0,004 | 0,009 | 0,006 |
+
+  Huevos sin ninguna detección: 51 → 42. Duplicados: de 384 en YOLO a 8. La mejora es mayor con IoU exigente (mAP@0.75 +0,012) que con IoU 0,5 (+0,004): las cajas promediadas ajustan mejor. (Calculado con las métricas sin redondear; el documento de decisiones da +0,011 y +0,005 restando las cifras ya redondeadas.)
+- **Por especie** (test): mejora en 6 de 8 (Fasciola +0,035, Enterobius +0,023, Hymenolepis +0,019) y empeora en Ancylostoma (−0,013) y Taenia (−0,007), justo donde YOLO es más flojo.
+- **Por tipo de imagen** (predicho, test): +0,029 fuera de microscopía (0,508 → 0,537, 90 imágenes) y +0,005 en microscopía (0,661 → 0,666, 321). Al revés de lo que sugería val, y sin intervalo por grupo: solo descriptivo.
+- **Latencia:** los dos detectores uno tras otro más la fusión (0,3 ms). El clasificador de tipo no hace falta en el sistema final, porque pesar por tipo no aportó.
+- Figuras en `results/figures/ensemble/faster_yolo_baseline/`.
+
+**Preguntas posibles:**
+- *¿Es significativa una mejora de 0,012?* El intervalo del 95 % va de 0,000 a 0,026 y la probabilidad de no mejorar es 0,015. Es el doble del ruido entre dos entrenamientos idénticos de Faster (0,006), pero el intervalo solo recoge la variación por imágenes de test, no la del entrenamiento. Por eso decimos «real pero pequeña».
+- *¿Por qué no se corrige la especie?* WBF fusiona por especie: si un modelo pone Taenia y el otro Hymenolepis sobre el mismo huevo, las dos cajas sobreviven. Además, la mayoría de errores de especie son cajas secundarias de baja confianza, que siguen ahí.
+- *¿Por qué empeora el fondo?* YOLO añade cajas que Faster no proponía. WBF les baja la confianza, pero siguen contando al final de la curva PR.
+- *Entonces, ¿para qué sirvió el etiquetado manual?* Para formular la hipótesis del peso por tipo y descartarla con datos. El sistema final no lo necesita, y eso también es un resultado.
+- *¿Merece la pena?* Frente a Faster, +8 % de latencia por +0,012 de mAP y más huevos encontrados, que en diagnóstico importa. Frente a YOLO solo, es 13 veces más lento a cambio de +0,098. Si hace falta tiempo real, mejor YOLO solo.
+- *¿Por qué +0,022 en val y +0,012 en test?* Los parámetros se eligieron en val, así que la cifra de val es optimista. La de test es la honesta.
+- *¿Se puede combinar con las otras mejoras?* Sí: el ensemble solo necesita las predicciones guardadas de cada modelo, así que se aplica igual sobre los modelos mejorados de A y B (`scripts/evaluation/evaluate_ensemble.py --member ...`). A y B actúan en el entrenamiento, y el ensemble, en la inferencia.
+
+---
+
+## Chuleta de cifras
+
+| Dato | Valor |
+|---|---|
+| Imágenes (train · val · test) | 1484 · 215 · 411 = 2110, todas de 640 × 640 |
+| Cajas | 5090 en total; 3015 en el train deduplicado |
+| Train deduplicado | 1157 imágenes (−327) |
+| Casi duplicados (r ≥ 0,90) | 157/411 en test (38 %) y 76/215 en val (35 %) |
+| Tipos de imagen (train) | microscopía 63 %, diapositiva 24 %, collage 10 %, ilustración 3 % (1155 etiquetadas) |
+| Tamaños (train) | 73 % large, 26 % medium, < 1 % small; en test, 36 small |
+| AP en COCO | Faster 46,7 · YOLO 46,3 |
+| Parámetros | Faster 43,3 M · YOLO 8,1 M |
+| Mejor época | Faster 16/20 · YOLO 40 (paró en la 60) |
+| mAP@[.5:.95] val / test | Faster 0,663 / 0,623 · YOLO 0,612 / 0,537 |
+| mAP@0.5 test | Faster 0,784 · YOLO 0,683 |
+| Latencia CPU (mediana) | Faster 3241 ms · YOLO 265 ms · 12,6× |
+| Ruido entre entrenamientos idénticos | ≈ 0,006 de mAP |
+| Error principal (TIDE, test) | clasificación: +0,088 Faster, +0,119 YOLO |
+| Ensemble en test | mAP 0,635 (+0,012 sobre Faster, IC 95 % [0,000; 0,026]); 3507 ms (+8 %) |
+| Ensemble elegido en val | peso de YOLO 0,75, IoU 0,7, confianza ≥ 0,05; el mismo peso en los dos tipos |
+
+## Glosario rápido
+
+- **IoU** (Intersection over Union): área de intersección entre dos cajas dividida por el área de su unión. Una detección es correcta si su IoU con un objeto de la misma clase supera el umbral.
+- **AP / mAP**: área bajo la curva precisión-recall de una clase; el mAP es la media sobre las clases. **mAP@0.5** usa IoU 0,5. **mAP@[.5:.95]** (la métrica principal de COCO) promedia los umbrales 0,50, 0,55, …, 0,95, así que premia las cajas bien ajustadas. **mAP@0.75** es más exigente con la localización.
+- **AP small / medium / large**: AP restringido a objetos de área < 32², entre 32² y 96², y ≥ 96² píxeles.
+- **AR@100**: recall medio con un máximo de 100 detecciones por imagen.
+- **NMS**: elimina las cajas solapadas y se queda con la de mayor confianza.
+- **RPN**: red de propuestas de regiones de Faster R-CNN. **RoIAlign**: recorte de características de cada propuesta, con interpolación bilineal.
+- **FPN / PAN**: pirámides de características multiescala; PAN añade un camino de abajo arriba a la FPN.
+- **Fine-tuning**: partir de pesos preentrenados (COCO) y seguir entrenando con nuestros datos.
+- **Warmup**: subir la tasa de aprendizaje poco a poco al principio para no desestabilizar los pesos preentrenados. **Coseno**: bajar la lr siguiendo medio periodo de un coseno.
+- **EMA**: media móvil exponencial de los pesos; YOLO evalúa y guarda esa versión, más estable.
+- **TIDE**: desglose del mAP perdido por tipo de error.
+- **WBF** (Weighted Boxes Fusion): fusiona las cajas solapadas de varios modelos promediando sus coordenadas, ponderadas por la confianza, en lugar de quedarse con una como el NMS.
+- **Bootstrap pareado**: remuestrear las imágenes de test con reemplazo y recalcular las métricas de los dos sistemas sobre la misma muestra, para obtener un intervalo de confianza de la diferencia.
+- **DINOv2**: modelo de visión autosupervisado de Meta; usamos sus embeddings como descriptor de cada imagen.
+- **Fuga de datos**: que la evaluación contenga datos vistos en el entrenamiento; infla las métricas.
+
+## Cómo regenerar las diapositivas
+
+Las diapositivas se generan con código para que las cifras salgan de `results/` y se puedan actualizar. Desde la raíz del repo y con el entorno activado:
+
+```bash
+python docs/presentacion/fuentes/generar_recursos.py <carpeta_temporal>/img
+# pptxgenjs instalado en una carpeta temporal (npm install pptxgenjs), no en el repo
+NODE_PATH=<carpeta_temporal>/node_modules node docs/presentacion/fuentes/diapositivas.js <carpeta_temporal>/img docs/presentacion/presentacion.pptx "$(pwd)/docs/presentacion/fuentes/aplicar_tema.js"
+```
+
+El tercer argumento aplica la paleta y las fuentes del tema (`aplicar_tema.js`); sin él, PowerPoint muestra los colores de Office.
+
+El PDF se exporta desde PowerPoint («Guardar como PDF»). Si alguien edita el `.pptx` a mano, el `.pptx` pasa a ser la referencia y hay que avisar antes de regenerarlo.
+
+## Pendiente para las secciones 3 y 4
+
+- **Sección 3:** el ensemble ya está (diapositivas 11 y 12). Faltan A (aumentación, Rodrigo) y B (copy-paste, Lucas): se añaden en `diapositivas.js` con `content("s3", ...)`, antes o después del bloque del ensemble.
+- **Sección 4:** tabla y gráfico del baseline frente a cada mejora (mAP@0.5, mAP@[.5:.95] y latencia), ejemplos visuales de aciertos y fallos (ya hay figuras en `results/figures/<modelo>/baseline/examples_*.jpg`) y el sistema final combinado.
