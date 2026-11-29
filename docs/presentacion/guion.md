@@ -71,15 +71,29 @@ Los ocho círculos son huevos reales del train, uno por especie y en el mismo or
 
 ## Diapositiva 3 · Imágenes heterogéneas y especies parecidas (0:35)
 
-**Mensaje:** el reto no es encontrar objetos pequeños, sino distinguir especies parecidas en imágenes muy distintas entre sí.
+**Mensaje:** las imágenes son muy heterogéneas, los objetos grandes, la densidad variable y el test no reparte las especies igual que el train.
 
 **Qué decir:**
-> Del análisis sacamos tres particularidades. Primera: los objetos son grandes. El 73 % de las cajas son *large* según COCO y en train casi no hay pequeñas, así que el AP de objetos pequeños no es fiable. Segunda: la densidad varía mucho. El 61 % de las imágenes tiene un solo huevo, pero alguna tiene 57. Y tercera, el reto principal: hay especies que se parecen mucho, como Ascaris, Taenia e Hymenolepis, redondas y marrones, y las imágenes son muy heterogéneas. Lo comprobamos etiquetando a mano el tipo de cada imagen del train: solo el 63 % es microscopía; el resto son diapositivas con texto, collages e ilustraciones.
+> Del análisis sacamos varias particularidades. La primera la veis a la izquierda: etiquetamos a mano el tipo de cada imagen del train y solo el 63 % es microscopía; el resto son diapositivas con texto, collages e ilustraciones. Además, los objetos son grandes: el 73 % de las cajas son *large* según COCO y en train casi no hay pequeñas, así que el AP de objetos pequeños no es fiable. La densidad varía mucho: el 61 % de las imágenes tiene un solo huevo, pero alguna tiene 57. Y por último, el test no tiene el mismo reparto de especies que el train: en train la especie más frecuente es Enterobius, con 542 objetos, y en test es Taenia, con 168, mientras que Fasciola es la que menos tiene, 76. Es decir, el modelo se evalúa con una mezcla de especies distinta de la que ha visto al entrenar.
 
-**Versión corta:** objetos grandes, densidad variable, especies parecidas y solo un 63 % de microscopía.
+**Versión corta:** solo un 63 % de microscopía, objetos grandes, densidad variable y un test con otro reparto de especies.
 
 **Qué se hizo exactamente:**
-- **Tamaños** (EDA, sección «Tamaño y forma de las cajas»): small < 32² px², medium < 96², large ≥ 96². En train, 0,8 % small, 26,2 % medium y 73,0 % large. En test, 3,7 % small (36 objetos, casi todos de Taenia). En val solo hay 1 objeto small, por eso el AP small de val no significa nada (Faster da 0,000 y YOLO 0,350).
+- **Reparto de especies por split** (objetos y % del split):
+
+  | Especie | Train (3015) | Test (963) |
+  |---|---|---|
+  | Enterobius | **542 (18,0 %)** | 154 (16,0 %) |
+  | Ascaris | 425 (14,1 %) | 115 (11,9 %) |
+  | Ancylostoma | 402 (13,3 %) | 140 (14,5 %) |
+  | Taenia | 362 (12,0 %) | **168 (17,4 %)** |
+  | Fasciola | 342 (11,3 %) | **76 (7,9 %)** |
+  | Schistosoma | 329 (10,9 %) | 90 (9,3 %) |
+  | Trichuris | 324 (10,7 %) | 131 (13,6 %) |
+  | Hymenolepis | 289 (9,6 %) | 89 (9,2 %) |
+
+  Taenia, la más frecuente en test, es además la especie con peor AP en test en los dos modelos (Faster 0,478, YOLO 0,364), y casi todos los objetos small del test son suyos.
+- **Tamaños** (EDA, sección «Tamaño y forma de las cajas»): small < 32² px², medium < 96², large ≥ 96². En el train deduplicado, 1,0 % small, 26,2 % medium y 72,7 % large (en el train original, 0,8 %, 26,2 % y 73,0 %). En test, 3,7 % small (36 objetos, casi todos de Taenia). En val solo hay 1 objeto small, por eso el AP small de val no significa nada (Faster da 0,000 y YOLO 0,350).
 - Lado mediano relativo de la caja (√(área caja / área imagen)): Enterobius es la especie más pequeña (0,14) y Schistosoma la más grande (0,33).
 - **Densidad:** media de 2,47 objetos por imagen en train y mediana de 1; el 13 % de las imágenes tiene 5 o más objetos; máximo 57. El 74 % de las cajas de Enterobius está en imágenes con 5 o más objetos.
 - **Tipos de imagen:** etiquetado manual del equipo con la web `just label` (`scripts/labeling/classify_train_images.py`), con las imágenes ordenadas por similitud DINOv2 para etiquetar más rápido. Son 1155 imágenes etiquetadas del train deduplicado: microscopía 731 (63 %), diapositiva 275 (24 %), collage 113 (10 %) e ilustración 36 (3 %). Las imágenes marcadas como dudosas no cuentan. Las etiquetas están en `results/visual-labels/`.
@@ -88,7 +102,9 @@ Los ocho círculos son huevos reales del train, uno por especie y en el mismo or
 **Preguntas posibles:**
 - *¿Para qué sirve el etiquetado por tipo?* Para medir la heterogeneidad y analizar el error por tipo de imagen: varias de las peores imágenes de test son collages o diapositivas. Además, es la base de nuestra mejora del ensemble (sección 3).
 - *¿Por qué decís que el AP small no es fiable?* Porque en val hay 1 objeto pequeño y en test 36. Un AP calculado sobre tan pocos objetos varía muchísimo con pocos aciertos.
-- *¿Hay sesgo hacia objetos grandes en las métricas?* El mAP global lo dominan los objetos large. En test, Faster tiene un AP large de 0,691 y un AP medium de 0,428.
+- *¿Hay sesgo hacia objetos grandes en las métricas?* Sí. El 72 % de los objetos de test son large, así que el mAP global refleja sobre todo cómo va el modelo con ellos. Faster tiene un AP large de 0,691, pero de 0,428 en medium y 0,247 en small; su mAP global (0,623) queda cerca del de los large. Por eso miramos también el AP por tamaño.
+- *¿El cambio de reparto de especies cambia el mAP?* No directamente: el mAP de COCO es la media del AP de cada especie, así que cada especie pesa lo mismo tenga 76 o 168 objetos. Lo que sí importa es que la especie más presente en test, Taenia, es la más difícil (peor AP y casi todos los objetos pequeños). Además, el cambio es moderado: Taenia pasa del 12 % de los objetos en train al 17 % en test.
+- *¿Por qué quitasteis las especies parecidas de la diapositiva?* Siguen siendo un reto, pero lo mostramos con datos en la diapositiva 10: la clasificación es el error que más mAP resta en los dos modelos.
 
 ---
 
@@ -319,7 +335,7 @@ Los ocho círculos son huevos reales del train, uno por especie y en el mismo or
 - **Errores de clasificación de poca confianza:** en val, de 388 errores de clasificación de Faster, solo unos 12 tienen confianza ≥ 0,9. Son sobre todo cajas secundarias con otra especie sobre un huevo que ya está bien detectado.
 - **Matriz de confusión** (en los notebooks 04 y 06; con el umbral de F1 máximo en val: 0,90 en Faster y 0,30 en YOLO). Con un umbral alto quedan pocas confusiones, lo que confirma que el error de clasificación del mAP viene de cajas de baja confianza.
   - En Faster, las más frecuentes son Ancylostoma tomado por Fasciola (6), Trichuris por Enterobius (6), Schistosoma por Fasciola (5) y Taenia ↔ Hymenolepis (4 y 4).
-  - En YOLO, Taenia tomado por Hymenolepis (10) y Ascaris por Ancylostoma (8): justo las especies redondas y marrones de la diapositiva 3.
+  - En YOLO, Taenia tomado por Hymenolepis (10) y Ascaris por Ancylostoma (8): justo las especies redondas y marrones que más se parecen entre sí.
 - **Fondo:** hipótesis por comprobar. En imágenes muy pobladas (287, 141) hay detecciones de fondo con confianza ≥ 0,9 sobre lo que parecen huevos reales sin anotar.
 
 **Preguntas posibles:**
