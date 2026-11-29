@@ -25,9 +25,9 @@ Las mejoras pesan más en la nota (30 %) que la metodología y el baseline (15 %
 | Portada | 1 | 0:10 |
 | 1. Dataset y modelos | 2–5 | 2:15 |
 | 2. Metodología y baseline | 6–10 | 2:30 |
-| 3. Estrategias de mejora | 11–12 (ensemble), 13–14 (aumentación); falta B | ≈ 3:45 (ensemble 1:20, aumentación 1:20) |
+| 3. Estrategias de mejora | 11–12 (ensemble), 13–15 (aumentación); falta B | ≈ 4:30 (ensemble 1:20, aumentación 2:05) |
 | 4. Evolución y comparativa | por hacer | ≈ 2:45 |
-| **Total** | | **≈ 11:30** |
+| **Total** | | **≈ 12:15** (hay que recortar unos 30 s) |
 
 Si vamos justos, la diapositiva 7 (curvas de entrenamiento) puede pasar a un anexo después de las conclusiones: ahorra 25 s y sigue disponible si preguntan por el sobreajuste.
 
@@ -327,13 +327,13 @@ Los ocho círculos son huevos reales del train, uno por especie y en el mismo or
 - *¿Por qué los umbrales de 0,90 y 0,30?* Son el máximo F1 en validación. Solo se usan para la matriz de confusión y los ejemplos visuales, no para el mAP. Faster da confianzas muy altas, también a muchos falsos positivos; YOLO da confianzas más bajas.
 - *¿Por qué YOLOv10 tiene duplicados si es «sin NMS»?* La cabeza one-to-one aprende a dar una sola caja por objeto, pero no es perfecta: sobre algunos huevos deja dos cajas.
 
-**Transición a la sección 3:** «De aquí salen nuestras tres propuestas de mejora…» (por completar con la mejora B; el ensemble va en las diapositivas 11 y 12 y la aumentación en la 13 y 14).
+**Transición a la sección 3:** «De aquí salen nuestras tres propuestas de mejora…» (por completar con la mejora B; el ensemble va en las diapositivas 11 y 12 y la aumentación en la 13, 14 y 15).
 
 ---
 
 # Sección 3 · Estrategias de mejora
 
-Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y la 12, justo después del baseline, y las de aumentación (A, Rodrigo) la 13 y la 14; si se reordenan, cambia la numeración. Todo el detalle del ensemble está en [`docs/decisiones-mejora-ensemble.md`](../decisiones-mejora-ensemble.md).
+Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y la 12, justo después del baseline, y las de aumentación (A, Rodrigo) de la 13 a la 15; si se reordenan, cambia la numeración. Todo el detalle del ensemble está en [`docs/decisiones-mejora-ensemble.md`](../decisiones-mejora-ensemble.md).
 
 ## Diapositiva 11 · Ensemble: YOLO encuentra huevos que Faster R-CNN no ve (0:45)
 
@@ -476,7 +476,29 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 
 **Preguntas posibles:**
 - *¿Por qué el título dice mAP@[50:95] y la tabla mAP@[.5:.95]?* Es la misma métrica: la media del AP con umbrales de IoU de 0,50 a 0,95.
-- *¿Por qué no mejora?* Pendiente: la explicación se está revisando antes de añadirla a las diapositivas.
+- *¿Por qué no mejora?* Es la diapositiva 15: cuatro hipótesis, la principal las cajas holgadas al rotar.
+
+## Diapositiva 15 · Por qué aug_v1 no mejora: hipótesis por comprobar (0:45)
+
+**Mensaje:** el patrón de los resultados (mAP@0.5 igual, mAP@[.5:.95] más bajo, en los dos modelos) apunta a cajas mal ajustadas en los datos aumentados, no a un problema de los modelos. Son hipótesis: la tabla dice cómo se comprueba cada una y su columna «Estado» se actualiza con cada experimento.
+
+**Qué decir:**
+> Tenemos cuatro hipótesis, ordenadas de más a menos probable. La principal es la primera: al rotar una imagen, nuestro script toma el rectángulo que envuelve las cuatro esquinas rotadas de la caja original, no la caja del huevo rotado. En la figura se ve: la caja naranja es la que genera el script y la verde la que debería ser. Con las cajas reales del train y rotaciones de hasta 45 grados, esa caja tiene una IoU mediana de 0,60 con la del huevo, y afecta a cerca del 38 % de los objetos del train aumentado. El modelo aprende a dibujar cajas más grandes: sigue encontrando los huevos, y por eso el mAP@0.5 no cambia, pero falla con los umbrales de IoU exigentes, y por eso baja el mAP@[.5:.95]. Y pasa igual en los dos modelos, lo que apunta a los datos. La segunda: los bordes que deja la rotación se rellenan por reflejo, y aparecen trozos de huevos sin caja, que el modelo aprende como fondo. La tercera: las tres variantes son siempre las mismas y el modelo las ve muchas más veces; en Faster la pérdida de train baja más y la de validación sube, justo lo contrario de lo que buscábamos. La cuarta: la rotación crea imágenes con bordes y texto girados que no se parecen a las de val y test. aug_v2 nos sirve de prueba: añade cizalla y perspectiva, que agrandan todavía más las cajas, así que si la primera hipótesis es cierta, el mAP@[.5:.95] debería bajar todavía más.
+
+**Versión corta:** al rotar, la caja generada tiene IoU 0,60 con la del huevo; el modelo aprende cajas grandes y por eso solo cae el mAP exigente. Otras hipótesis: huevos reflejados sin caja, variantes fijas que sobreajustan e imágenes poco realistas.
+
+**Qué se hizo exactamente:**
+- **Cómo calcula las cajas el generador** (`scripts/create_augmented_dataset.py`): aplica la transformación geométrica a las cuatro esquinas de la caja y toma su mínimo y máximo. Para un huevo, que es aproximadamente una elipse, la caja correcta del huevo rotado es más pequeña. Los bordes vacíos se rellenan con `cv2.BORDER_REFLECT_101`.
+- **Cálculo de la IoU 0,60:** para las 3015 cajas del train deduplicado, se modela cada huevo como la elipse inscrita en su caja y se rota un ángulo uniforme entre −45° y +45° (50 repeticiones). Se compara la caja de las esquinas rotadas (la del script) con la caja ajustada a la elipse rotada; las dos tienen el mismo centro, así que la IoU es el cociente de áreas. Resultado: mediana 0,60, percentil 10 0,52, el 80 % por debajo de 0,75 y, de media, un 60 % más de área. Como la rotación se aplica con probabilidad 0,5 a cada una de las 3 variantes, afecta a cerca de 0,5 × 3/4 ≈ 38 % de los objetos del train aumentado.
+- **Figura:** imagen 000743 del train (Trichuris) rotada 35° con la misma función de OpenCV; IoU 0,57 entre las dos cajas.
+- **Datos de H3:** `training.csv` de Faster, última época: pérdida de train 0,037 (baseline) → 0,030 (`aug_v1`) y de validación 0,168 → 0,191.
+- **Datos de H4:** el 37 % de las imágenes del train no son de microscopía (etiquetado manual: diapositivas, collages e ilustraciones).
+- **Estado:** las cuatro están pendientes. Se actualizan en la columna «Estado» de la tabla a medida que se evalúan `aug_v1` (mAP@0.75, TIDE y mAP por tipo de imagen) y `aug_v2`, y si se entrena una variante sin rotación libre.
+
+**Preguntas posibles:**
+- *¿Por qué no lo visteis antes de entrenar?* En las imágenes del visor la caja holgada parece razonable a simple vista; solo al ver que caía el mAP exigente y no el de 0,5 fuimos a medir el ajuste de las cajas.
+- *¿Cómo se arreglaría?* Quitando la rotación libre y dejando volteos y giros de 90°, que mantienen las cajas exactas, o rotando el contorno del huevo en lugar de las esquinas de la caja. Para H2, rellenar los bordes con un color constante.
+- *¿Y si aug_v2 no empeora?* Entonces H1 pierde fuerza y habría que mirar las otras; por eso la planteamos como predicción antes de ver el resultado.
 
 ---
 
@@ -502,6 +524,7 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 | Ensemble elegido en val | peso de YOLO 0,75, IoU 0,7, confianza ≥ 0,05; el mismo peso en los dos tipos |
 | Aumentación `aug_v1` | train ×4 (1157 → 4628), 7 de 17 transformaciones, semilla 42 |
 | `aug_v1` en val (mAP@[.5:.95] · mAP@0.5) | Faster 0,641 (−0,022) · 0,808 · YOLO 0,590 (−0,023) · 0,764; test pendiente |
+| Caja generada al rotar frente a la del huevo | IoU mediana 0,60 (80 % < 0,75); ≈ 38 % de los objetos del train aumentado |
 
 ## Glosario rápido
 
@@ -537,6 +560,6 @@ El PDF se exporta desde PowerPoint («Guardar como PDF»). Si alguien edita el `
 
 ## Pendiente para las secciones 3 y 4
 
-- **Sección 3:** el ensemble (diapositivas 11 y 12) y la aumentación `aug_v1` (13 y 14) ya están. Faltan B (copy-paste, Lucas), la explicación de por qué `aug_v1` no mejora, el test de `aug_v1` y las siguientes variantes de aumentación.
-- **Diapositivas 13 y 14 solo están en el `.pptx`:** se terminaron a mano en PowerPoint (imágenes de ejemplo, «mAP@[50:95]» en el título y los gráficos de la 14, etiqueta de sección y «early stopping») y no están en `diapositivas.js`. Regenerar la presentación desde el código las borraría: avisar antes.
+- **Sección 3:** el ensemble (diapositivas 11 y 12) y la aumentación `aug_v1` (13 a 15) ya están. Faltan B (copy-paste, Lucas), el test de `aug_v1`, las siguientes variantes de aumentación y actualizar la columna «Estado» de la diapositiva 15 con cada resultado.
+- **Diapositivas 13 a 15 solo están en el `.pptx`:** se terminaron a mano en PowerPoint (imágenes de ejemplo, «mAP@[50:95]» en el título y los gráficos de la 14, etiqueta de sección, «early stopping» y la tabla de hipótesis de la 15) y no están en `diapositivas.js`. Regenerar la presentación desde el código las borraría: avisar antes.
 - **Sección 4:** tabla y gráfico del baseline frente a cada mejora (mAP@0.5, mAP@[.5:.95] y latencia), ejemplos visuales de aciertos y fallos (ya hay figuras en `results/figures/<modelo>/baseline/examples_*.jpg`) y el sistema final combinado.
