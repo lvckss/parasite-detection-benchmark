@@ -1,0 +1,31 @@
+{
+  "model": "ensemble_tipo",
+  "members": [
+    "fasterrcnn_v2:aug_v2",
+    "yolov10s:aug_v2"
+  ],
+  "split": "test",
+  "params": {
+    "peso_2_microscopia": 0.75,
+    "peso_2_resto": 1.0,
+    "iou_thr": 0.7,
+    "skip_thr": 0.01
+  },
+  "images": 411,
+  "detections": 2141,
+  "map": 0.6059314037498116,
+  "map50": 0.7981895431231761,
+  "map75": 0.7117027127786305,
+  "map_small": 0.17960425314240105,
+  "map_medium": 0.4651461244698454,
+  "map_large": 0.6609770888153865,
+  "mar1": 0.3946840516773122,
+  "mar10": 0.6886077187595243,
+  "mar100": 0.7300985022918143,
+  "mar_small": 0.18854166666666666,
+  "mar_medium": 0.6098712814626993,
+  "mar_large": 0.7758748085418745,
+  "inference": {
+    "note": "latencia: suma de los modelos, el clasificador de tipo y la fusi\u00f3n; ver results/metrics/latency/"
+  }
+}
