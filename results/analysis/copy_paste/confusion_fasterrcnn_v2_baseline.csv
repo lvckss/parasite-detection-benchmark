@@ -1,0 +1,10 @@
+,Ancylostoma,Ascaris,Enterobius,Fasciola,Hymenolepis,Schistosoma,Taenia,Trichuris,No detectado
+Ancylostoma,29,1,2,6,0,3,0,0,2
+Ascaris,3,37,1,1,1,1,1,1,3
+Enterobius,7,0,87,0,1,0,0,2,9
+Fasciola,2,1,1,29,0,2,1,3,1
+Hymenolepis,1,0,0,0,40,0,2,0,0
+Schistosoma,5,2,4,3,1,47,0,1,3
+Taenia,0,0,0,0,3,0,45,0,5
+Trichuris,1,1,2,3,0,0,1,50,2
+Fondo,39,25,48,31,15,28,23,21,0

@@ -109,7 +109,26 @@ def _check_dataset(data_dir):
     data_dir = Path(data_dir).resolve()
     spec = _data_spec(data_dir)
     expected = set(json.loads(TRAIN_MANIFEST.read_text())["ordered_ids"])
-    validate_yolo_dataset(data_dir, expected, splits=("train", "val"))
+    is_copy_paste = (data_dir / "copy_paste.json").is_file()
+    splits = ("train", "val", "test") if is_copy_paste else ("train", "val")
+    if data_dir == DEDUP_DATA.resolve():
+        train = json.loads((data_dir / "annotations/instances_train.json").read_text())
+        if {Path(image["file_name"]).stem for image in train["images"]} != expected:
+            raise ValueError("El baseline debe coincidir exactamente con el train depurado.")
+    if is_copy_paste:
+        for split in ("val", "test"):
+            reference_dir = DEDUP_DATA.resolve()
+            annotation_path = Path("annotations") / f"instances_{split}.json"
+            coco = json.loads((data_dir / annotation_path).read_text())
+            if coco != json.loads((reference_dir / annotation_path).read_text()):
+                raise ValueError(f"Las anotaciones de {split} deben conservarse como en el dataset depurado.")
+            for image in coco["images"]:
+                image_path = Path("images") / split / image["file_name"]
+                label_path = Path("labels") / split / f"{Path(image['file_name']).stem}.txt"
+                if any((data_dir / path).read_bytes() != (reference_dir / path).read_bytes()
+                       for path in (image_path, label_path)):
+                    raise ValueError(f"Las imágenes y etiquetas de {split} deben conservarse como en el dataset depurado.")
+    validate_yolo_dataset(data_dir, expected, splits=splits)
     return spec
 
 
@@ -181,7 +200,7 @@ class ParasiteTrainer(DetectionTrainer):
             dataset.augment = False
             dataset.transforms = dataset.build_transforms(hyp=copy(self.args))
             if not all(isinstance(t, (LetterBox, Format)) for t in dataset.transforms.transforms):
-                raise RuntimeError("El baseline solo admite letterbox y formateo de targets.")
+                raise RuntimeError("El entrenamiento solo admite letterbox y formateo de targets.")
             validate_loaded_image_paths(self.data["path"], "train", dataset.im_files)
         return dataset
 

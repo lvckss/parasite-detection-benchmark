@@ -1,0 +1,49 @@
+{
+  "model": "Big-LaMa",
+  "bank": ".cache/copy-paste/backgrounds",
+  "source_dataset": "data/preprocessed/parasites-1s07h-dedup",
+  "split": "train",
+  "images": 273,
+  "annotated_objects_removed": 478,
+  "objects_per_class": {
+    "1": 36,
+    "2": 139,
+    "3": 70,
+    "4": 11,
+    "5": 31,
+    "6": 45,
+    "7": 59,
+    "8": 87
+  },
+  "mask_mode": "box",
+  "box_margin_pixels": 8,
+  "checkpoint_sha256": "344c77bbcb158f17dd143070d1e789f38a66c04202311ae3a258ef66667a9ea9",
+  "bank_sha256": "60cee76b4ea591db2deffd14349f2fdceb1c9e6e308e6126a93383492e6f4637",
+  "device": "cpu",
+  "cpu_threads": [
+    {
+      "threads": 2,
+      "images": 77
+    },
+    {
+      "threads": 8,
+      "images": 196
+    }
+  ],
+  "elapsed_seconds": 817.6591823299968,
+  "reconstructed_fraction": {
+    "min": 0.0101513671875,
+    "mean": 0.16309460315075547,
+    "max": 0.58449951171875
+  },
+  "verification": {
+    "all_selected_destinations_present": true,
+    "all_masks_match_expanded_boxes": true,
+    "all_outside_pixels_unchanged": true,
+    "all_original_hashes_unchanged": true,
+    "all_generated_hashes_match": true
+  },
+  "manual_review": "results/copy-paste/clean_background_selection.json",
+  "requires_visual_review": true,
+  "completed_at": "2026-11-28T19:02:52.642880+00:00"
+}

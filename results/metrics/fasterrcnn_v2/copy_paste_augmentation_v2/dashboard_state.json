@@ -1,0 +1,282 @@
+{
+  "version": 1,
+  "model_name": "Faster R-CNN v2",
+  "run_name": "copy_paste_augmentation_v2",
+  "mode": "report",
+  "phase": "finished",
+  "phase_label": "Evaluación COCO",
+  "epoch": 20,
+  "total_epochs": 20,
+  "batch": 108,
+  "batches": 108,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3156559782096543,
+      "val_loss": 0.18753928984342902,
+      "map": 0.518688015832258,
+      "map50": 0.7088735668345008,
+      "lr": 0.002500000000000009
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.11610220449277361,
+      "val_loss": 0.16796039739899613,
+      "map": 0.5770303050643997,
+      "map50": 0.7581538822536313,
+      "lr": 0.0024846104257439314
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.08623766671309643,
+      "val_loss": 0.16611535823041643,
+      "map": 0.6263825456329403,
+      "map50": 0.7942562013862401,
+      "lr": 0.002438820645368951
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.065786260285424,
+      "val_loss": 0.1723483483031116,
+      "map": 0.606411204488801,
+      "map50": 0.7630568662844976,
+      "lr": 0.0023637581552354682
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.05724111846170687,
+      "val_loss": 0.17231888762088837,
+      "map": 0.6158124228853452,
+      "map50": 0.7793899214326847,
+      "lr": 0.0022612712429686925
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.04914718371166005,
+      "val_loss": 0.16208656020979914,
+      "map": 0.6275169941472966,
+      "map50": 0.7809273549417274,
+      "lr": 0.002133883476483192
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.04094001739296155,
+      "val_loss": 0.17119112447835505,
+      "map": 0.6223702887688585,
+      "map50": 0.7741792713173661,
+      "lr": 0.0019847315653655985
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.03675877426719126,
+      "val_loss": 0.18713240260775718,
+      "map": 0.6314188677147065,
+      "map50": 0.781104769871114,
+      "lr": 0.00181748812467444
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.033895329650298435,
+      "val_loss": 0.1700927820056677,
+      "map": 0.6407652131649797,
+      "map50": 0.7924248069113037,
+      "lr": 0.0016362712429686902
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.03122255708606423,
+      "val_loss": 0.17639102691922476,
+      "map": 0.6389179090959146,
+      "map50": 0.7852151059961313,
+      "lr": 0.0014455430813002938
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.027424610106946024,
+      "val_loss": 0.17206237657444068,
+      "map": 0.6422771589580342,
+      "map50": 0.785880755594007,
+      "lr": 0.0012500000000000044
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.02388367493538845,
+      "val_loss": 0.18047108732733047,
+      "map": 0.6357762874490909,
+      "map50": 0.7815567816583829,
+      "lr": 0.0010544569186997153
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.02161996635015902,
+      "val_loss": 0.17775763250473472,
+      "map": 0.645381179478788,
+      "map50": 0.7990081967304683,
+      "lr": 0.0008637287570313187
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.0199377095596834,
+      "val_loss": 0.1815699494133393,
+      "map": 0.6457476744804944,
+      "map50": 0.7913203322799032,
+      "lr": 0.0006825118753255689
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.018325804538158196,
+      "val_loss": 0.18997022116349804,
+      "map": 0.6398292823410787,
+      "map50": 0.7840261585307136,
+      "lr": 0.0005152684346344104
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.01743923001930368,
+      "val_loss": 0.1897655205404455,
+      "map": 0.6430542368084531,
+      "map50": 0.7912569268824968,
+      "lr": 0.00036611652351681685
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.0168903026061878,
+      "val_loss": 0.18905533936426597,
+      "map": 0.6338576010601753,
+      "map50": 0.7813599620634373,
+      "lr": 0.0002387287570313166
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.01599713161745845,
+      "val_loss": 0.18618186979761553,
+      "map": 0.6427760866946758,
+      "map50": 0.7904518615090959,
+      "lr": 0.0001362418447645407
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.015896922146440447,
+      "val_loss": 0.1875735551196461,
+      "map": 0.6418364578147251,
+      "map50": 0.7904977278444619,
+      "lr": 6.117935463105829e-05
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.01562839148508625,
+      "val_loss": 0.18737325666006655,
+      "map": 0.6459225045266169,
+      "map50": 0.7913273369360774,
+      "lr": 1.5389574256077977e-05
+    }
+  ],
+  "best": {
+    "map": 0.6459225045266169,
+    "epoch": 20
+  },
+  "elapsed_seconds": 4766.108399853,
+  "eta_seconds": null,
+  "evaluation": {
+    "label": "COCOeval · bbox · val",
+    "evaluator": "pycocotools COCOeval",
+    "split": "val",
+    "iou": "0.50:0.95",
+    "max_dets": [
+      1,
+      10,
+      100
+    ],
+    "inference": "torchvision roi_heads",
+    "nms": true,
+    "nms_iou": 0.5,
+    "score_threshold": 0.05,
+    "detections_per_image": 100,
+    "loss_reporting": "media de la suma de pérdidas por batch"
+  },
+  "metric_sources": {
+    "map": "COCOeval · val",
+    "map50": "COCOeval · val"
+  },
+  "config": {
+    "data_dir": "data/preprocessed/parasites-1s07h-copy-paste-clean",
+    "epochs": 20,
+    "batch_size": 2,
+    "learning_rate": 0.0025,
+    "start_factor": 0.001,
+    "end_factor": 1.0,
+    "warmup_batches": 1000,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "image_size": 640,
+    "patience": 10,
+    "num_workers": 0,
+    "seed": 42,
+    "amp": true,
+    "device": "cuda",
+    "run_name": "copy_paste_augmentation_v2"
+  },
+  "views": [
+    {
+      "id": "performance",
+      "title": "Evolución del rendimiento",
+      "description": "Validación · mAP@50:95 y mAP@50",
+      "series": [
+        {
+          "key": "map",
+          "label": "mAP@50:95",
+          "color": "#777cf4"
+        },
+        {
+          "key": "map50",
+          "label": "mAP@50",
+          "color": "#25b4a4"
+        }
+      ]
+    },
+    {
+      "id": "loss",
+      "title": "Evolución de pérdidas",
+      "description": "Las pérdidas pertenecen a este experimento y a su definición de loss",
+      "series": [
+        {
+          "key": "train_loss",
+          "label": "Train loss",
+          "color": "#777cf4"
+        },
+        {
+          "key": "val_loss",
+          "label": "Validation loss",
+          "color": "#e9a15f"
+        }
+      ]
+    }
+  ],
+  "logs": [
+    "Dispositivo: cuda | Train: 3627 | Val: 215",
+    "Época 1/20 | train loss 0.3157 | val loss 0.1875 | mAP 0.5187 | mAP50 0.7089 | lr 0.002500",
+    "Época 2/20 | train loss 0.1161 | val loss 0.1680 | mAP 0.5770 | mAP50 0.7582 | lr 0.002485",
+    "Época 3/20 | train loss 0.0862 | val loss 0.1661 | mAP 0.6264 | mAP50 0.7943 | lr 0.002439",
+    "Época 4/20 | train loss 0.0658 | val loss 0.1723 | mAP 0.6064 | mAP50 0.7631 | lr 0.002364",
+    "Época 5/20 | train loss 0.0572 | val loss 0.1723 | mAP 0.6158 | mAP50 0.7794 | lr 0.002261",
+    "Época 6/20 | train loss 0.0491 | val loss 0.1621 | mAP 0.6275 | mAP50 0.7809 | lr 0.002134",
+    "Época 7/20 | train loss 0.0409 | val loss 0.1712 | mAP 0.6224 | mAP50 0.7742 | lr 0.001985",
+    "Época 8/20 | train loss 0.0368 | val loss 0.1871 | mAP 0.6314 | mAP50 0.7811 | lr 0.001817",
+    "Época 9/20 | train loss 0.0339 | val loss 0.1701 | mAP 0.6408 | mAP50 0.7924 | lr 0.001636",
+    "Época 10/20 | train loss 0.0312 | val loss 0.1764 | mAP 0.6389 | mAP50 0.7852 | lr 0.001446",
+    "Época 11/20 | train loss 0.0274 | val loss 0.1721 | mAP 0.6423 | mAP50 0.7859 | lr 0.001250",
+    "Época 12/20 | train loss 0.0239 | val loss 0.1805 | mAP 0.6358 | mAP50 0.7816 | lr 0.001054",
+    "Época 13/20 | train loss 0.0216 | val loss 0.1778 | mAP 0.6454 | mAP50 0.7990 | lr 0.000864",
+    "Época 14/20 | train loss 0.0199 | val loss 0.1816 | mAP 0.6457 | mAP50 0.7913 | lr 0.000683",
+    "Época 15/20 | train loss 0.0183 | val loss 0.1900 | mAP 0.6398 | mAP50 0.7840 | lr 0.000515",
+    "Época 16/20 | train loss 0.0174 | val loss 0.1898 | mAP 0.6431 | mAP50 0.7913 | lr 0.000366",
+    "Época 17/20 | train loss 0.0169 | val loss 0.1891 | mAP 0.6339 | mAP50 0.7814 | lr 0.000239",
+    "Época 18/20 | train loss 0.0160 | val loss 0.1862 | mAP 0.6428 | mAP50 0.7905 | lr 0.000136",
+    "Época 19/20 | train loss 0.0159 | val loss 0.1876 | mAP 0.6418 | mAP50 0.7905 | lr 0.000061",
+    "Época 20/20 | train loss 0.0156 | val loss 0.1874 | mAP 0.6459 | mAP50 0.7913 | lr 0.000015",
+    "Mejor época: 20 | mAP 0.6459 | /home/lvcks/Documents/CUARTO/VISION1/PRACTICAS/P5/parasite-detection-benchmark/models/trained/fasterrcnn_v2/copy_paste_augmentation_v2/best_model.pth"
+  ],
+  "checkpoint": "/home/lvcks/Documents/CUARTO/VISION1/PRACTICAS/P5/parasite-detection-benchmark/models/trained/fasterrcnn_v2/copy_paste_augmentation_v2/best_model.pth",
+  "outcome": "completed",
+  "error": null
+}

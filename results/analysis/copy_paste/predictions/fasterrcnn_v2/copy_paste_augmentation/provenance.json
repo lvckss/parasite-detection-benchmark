@@ -1,0 +1,16 @@
+{
+  "model": "fasterrcnn_v2",
+  "run": "copy_paste_augmentation",
+  "split": "val",
+  "checkpoint": "models/trained/fasterrcnn_v2/copy_paste_augmentation/best_model.pth",
+  "checkpoint_sha256": "cbc75ae7515b6b353cb31d916a9d99249f204a5f18f11cbc4665ef1f07df8954",
+  "annotations_sha256": "3df23b1d2b3d141d4ed07f0e7c0094a4db204f5a97bf153a818b1e6c747658e0",
+  "protocol": "fasterrcnn batch=2 unrounded; yolo official CocoValidator batch=8 unrounded",
+  "postprocess": {
+    "score_threshold": 0.05,
+    "nms_iou": 0.5,
+    "max_detections": 100
+  },
+  "device": "cuda",
+  "torch_version": "2.8.0+cu128"
+}

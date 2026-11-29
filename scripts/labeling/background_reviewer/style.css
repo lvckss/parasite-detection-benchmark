@@ -1,0 +1,4 @@
+.image-panel { position: relative; height: min(56vh, 640px); }
+.image-panel .mask-overlay { position: absolute; inset: 0; mix-blend-mode: screen; opacity: .35; pointer-events: none; }
+.comparison a { display: block; }
+@media (max-width: 550px) { .image-panel { height: 40vh; } }

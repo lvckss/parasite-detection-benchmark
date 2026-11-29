@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local browser tool for visual classification of deduplicated training images."""
+"""Local browser tool for visual classification of deduplicated train or validation images."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from urllib.parse import unquote, urlparse
 
 # las rutas de datos y resultados se resuelven desde la raíz del proyecto
 ROOT = Path(__file__).resolve().parents[2]
+SPLIT = "train"
 IMAGE_DIR = ROOT / "data/preprocessed/parasites-1s07h-dedup/images/train"
 LABEL_FILE = ROOT / "results/visual-labels/train_dedup_labels.json"
 ORDER_FILE = ROOT / "results/visual-labels/dinov2_train_order.json"
@@ -28,7 +29,7 @@ def image_records() -> list[dict[str, str]]:
     # usamos las imágenes del train depurado para construir la galería
     if not IMAGE_DIR.is_dir():
         raise SystemExit(
-            f"No se encuentra el split train deduplicado: {IMAGE_DIR}\n"
+            f"No se encuentra el split {SPLIT} deduplicado: {IMAGE_DIR}\n"
             "Ejecuta antes python scripts/data/prepare_dataset.py y python scripts/data/deduplicate_train.py"
         )
     paths = {
@@ -36,7 +37,18 @@ def image_records() -> list[dict[str, str]]:
         for path in IMAGE_DIR.iterdir()
         if path.is_file() and path.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}
     }
-    # la galería sigue la ordenación visual generada previamente
+    # Validación tiene su propia revisión; los IDs no son únicos entre splits.
+    if SPLIT == "val":
+        annotation_file = IMAGE_DIR.parents[1] / "annotations/instances_val.json"
+        coco = json.loads(annotation_file.read_text(encoding="utf-8"))
+        expected = {Path(image["file_name"]).stem for image in coco["images"]}
+        if set(paths) != expected:
+            raise SystemExit("Las imágenes de validación no coinciden con sus anotaciones.")
+        ordered_ids = sorted(paths)
+        Handler.batches = {"Revisión": ordered_ids}
+        return [{"id": image_id, "path": paths[image_id].relative_to(ROOT).as_posix()}
+                for image_id in ordered_ids]
+    # la galería de train sigue la ordenación visual generada previamente
     if not ORDER_FILE.is_file():
         raise SystemExit(
             f"No se encuentra la ordenación por similitud: {ORDER_FILE}\n"
@@ -92,6 +104,8 @@ class Handler(BaseHTTPRequestHandler):
         if LABEL_FILE.exists():
             try:
                 raw = json.loads(LABEL_FILE.read_text(encoding="utf-8"))
+                if raw.get("split") != SPLIT:
+                    raise ValueError(f"El archivo de etiquetas no pertenece al split {SPLIT}")
                 labels = raw.get("labels", {})
                 if isinstance(labels, dict):
                     return {
@@ -109,7 +123,7 @@ class Handler(BaseHTTPRequestHandler):
         payload = {
             "dataset": "Francesco/parasites-1s07h",
             "variant": "deduplicated",
-            "split": "train",
+            "split": SPLIT,
             "categories": CATEGORIES,
             "images": len(self.records),
             "classified": len(labels),
@@ -128,7 +142,8 @@ class Handler(BaseHTTPRequestHandler):
         # cada ruta devuelve los datos de la galería o un archivo de la interfaz
         route = urlparse(self.path)
         if route.path == "/api/images":
-            self.send_json({"images": self.records, "categories": CATEGORIES, "batches": self.batches})
+            self.send_json({"images": self.records, "categories": CATEGORIES,
+                            "batches": self.batches, "split": SPLIT})
         elif route.path == "/api/labels":
             with self.lock:
                 self.send_json({"labels": self.read_labels()})
@@ -216,12 +231,20 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
+    global SPLIT, IMAGE_DIR, LABEL_FILE, THUMB_DIR
     # elegimos la dirección y el puerto del servidor local
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host", default="127.0.0.1", help="Dirección local (por defecto 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--split", choices=["train", "val"], default="train")
     parser.add_argument("--no-browser", action="store_true", help="No abrir el navegador automáticamente")
     args = parser.parse_args()
+
+    SPLIT = args.split
+    if SPLIT == "val":
+        IMAGE_DIR = ROOT / "data/preprocessed/parasites-1s07h-dedup/images/val"
+        LABEL_FILE = ROOT / "results/visual-labels/val_dedup_labels.json"
+        THUMB_DIR = ROOT / ".cache/visual-labels/val-dedup-thumbs"
 
     # cargamos las imágenes y preparamos una búsqueda rápida por identificador
     Handler.records = image_records()
@@ -229,7 +252,7 @@ def main() -> None:
     server = ThreadingHTTPServer((args.host, args.port), Handler)
     url = f"http://{args.host}:{args.port}"
     print(f"Clasificador listo: {url}")
-    print(f"Imágenes train: {len(Handler.records)} | Etiquetas: {LABEL_FILE.relative_to(ROOT)}")
+    print(f"Imágenes {SPLIT}: {len(Handler.records)} | Etiquetas: {LABEL_FILE.relative_to(ROOT)}")
     print("Pulsa Ctrl+C para detenerlo.")
     # abrimos el navegador cuando el servidor ya está preparado para escuchar
     if not args.no_browser:

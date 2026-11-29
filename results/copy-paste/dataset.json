@@ -1,0 +1,126 @@
+{
+  "recorded_at": "2026-11-28T14:32:54.913364+00:00",
+  "status": "final_dataset_generated_and_verified",
+  "output_dataset": "data/preprocessed/parasites-1s07h-copy-paste",
+  "splits": {
+    "train": {
+      "images": 2450,
+      "objects": 7802
+    },
+    "val": {
+      "images": 215,
+      "objects": 460
+    },
+    "test": {
+      "images": 411,
+      "objects": 963
+    }
+  },
+  "approved_donors": 207,
+  "selected_destinations": 273,
+  "generated_images": 1293,
+  "pasted_objects": 2471,
+  "compositions_with_two_cutouts": 1178,
+  "compositions_with_one_cutout": 115,
+  "skipped_attempts": 72,
+  "appearance_stages": {
+    "color_match_True": 2471,
+    "poisson_True": 2471,
+    "quality_False": 2471
+  },
+  "evaluation_files_verified_unchanged": 1254,
+  "original_train_images_preserved": 1157,
+  "all_donors_manually_approved": true,
+  "coco_and_yolo_labels_verified": true,
+  "pixels_outside_pasted_boxes_verified_unchanged": true,
+  "settings": {
+    "name": "sam21-copy-paste-color-poisson-v2",
+    "source_dataset": "data/preprocessed/parasites-1s07h-dedup",
+    "source_labels": "results/visual-labels/train_dedup_labels.json",
+    "destination_selection": "results/copy-paste/background_selection.json",
+    "donor_bank": ".cache/copy-paste/donors",
+    "donor_selection": "results/copy-paste/donor_selection.json",
+    "output_dataset": "data/preprocessed/parasites-1s07h-copy-paste",
+    "seed": 42,
+    "sam": {
+      "model_config": "configs/sam2.1/sam2.1_hiera_l.yaml",
+      "checkpoint": "models/pretrained/sam2/sam2.1_hiera_large.pt",
+      "min_score": 0.8,
+      "min_mask_pixels": 32,
+      "min_box_fill": 0.1,
+      "max_box_fill": 0.98,
+      "max_outside_fraction": 0.1,
+      "min_largest_component_fraction": 0.9,
+      "max_other_box_fraction": 0.05
+    },
+    "composition": {
+      "variants_per_destination": 5,
+      "objects_per_image": [
+        2,
+        2
+      ],
+      "sampling": "uniform_class",
+      "scale": [
+        0.8,
+        1.2
+      ],
+      "size_reference": "destination_boxes",
+      "max_upscale": 2.0,
+      "min_cutout_side": 8,
+      "fallback_size_fraction": 0.15,
+      "horizontal_flip_probability": 0.5,
+      "vertical_flip_probability": 0.5,
+      "rotation_degrees": [
+        0,
+        360
+      ],
+      "box_margin_pixels": 4,
+      "min_background_gray": 20,
+      "field_margin_pixels": 4,
+      "donor_attempts_per_object": 30,
+      "position_attempts_per_donor": 200,
+      "color_match": {
+        "enabled": true,
+        "strength": 0.8,
+        "luminance_strength": 0.5,
+        "std_scale_limits": [
+          0.75,
+          1.25
+        ],
+        "context_fraction": 0.25,
+        "min_context_pixels": 32
+      },
+      "quality": {
+        "enabled": false,
+        "downscale_factor": 0.65,
+        "blur_sigma": 0.5,
+        "destinations": {}
+      },
+      "poisson": {
+        "enabled": true,
+        "mode": "normal",
+        "strength": 0.4
+      }
+    }
+  },
+  "bank_sha256": "38ed62fa7f3e33fba81c92fc385f9909951ee1fbbe23dbd71b0ec28f593fd3b1",
+  "donor_selection_sha256": "ebcf1a36596234f18d4ea2b770224b644178c30e2b518d7d177b1810bd363a13",
+  "validation": "36 tests passed and 2 optional tests skipped",
+  "cleanup": {
+    "removed": [
+      "data/preprocessed/parasites-1s07h-copy-paste-pilot",
+      "data/preprocessed/parasites-1s07h-copy-paste-pilot-v2",
+      "data/preprocessed/parasites-1s07h-copy-paste-pilot-color-poisson",
+      "data/preprocessed/parasites-1s07h-copy-paste-pilot-appearance",
+      "data/preprocessed/parasites-1s07h-copy-paste-reviewed-pilot",
+      "data/preprocessed/copy-paste",
+      ".cache/copy-paste/generation-backup"
+    ],
+    "reclaimed_bytes": 694509231,
+    "remaining_preprocessed_folders": [
+      "parasites-1s07h-augmented",
+      "parasites-1s07h-copy-paste",
+      "parasites-1s07h-dedup"
+    ]
+  }
+}

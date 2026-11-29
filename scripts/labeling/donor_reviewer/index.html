@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revisión de recortes · Parasites</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><div><span class="eyebrow">PARASITES · COPY PASTE</span><h1>Recortes donantes</h1></div><span id="saveStatus" role="status">Sin cambios</span></header>
+  <main>
+    <p class="intro">Revisa el contorno, el detalle y que el recorte incluya solo el parásito</p>
+    <div id="summary" class="summary" aria-live="polite">Cargando recortes…</div>
+    <section class="toolbar" aria-label="Filtros de recortes">
+      <label>Revisión<select id="filter"><option value="pending">Pendientes</option><option value="all">Todos</option><option value="accepted">Válidos</option><option value="rejected">Descartados</option></select></label>
+      <label>Clase<select id="category"><option value="all">Todas las clases</option></select></label>
+      <label>Buscar anotación o imagen<input id="search" type="search" placeholder="Identificador"></label>
+      <label>Fondo del recorte<select id="background"><option value="checker">Transparencia</option><option value="gray">Gris</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label>
+      <label class="toggle"><input id="nativeSize" type="checkbox"> Tamaño nativo</label>
+    </section>
+    <p id="error" class="error" role="alert" hidden></p>
+    <div class="workspace">
+      <section class="review" aria-label="Revisión de recorte">
+        <div class="review-heading"><h2 id="imageTitle">Selecciona un recorte</h2><span id="position"></span></div>
+        <div class="decisions"><button id="accept" class="accept" disabled>1 · Válido</button><button id="reject" disabled>2 · Descartar</button><button id="reset" disabled>3 · Pendiente</button></div>
+        <div class="comparison">
+          <figure><figcaption>Contexto original · caja anotada</figcaption><div class="image-panel"><img id="contextImage" alt="Contexto del parásito" hidden></div></figure>
+          <figure><figcaption>Recorte de SAM</figcaption><div id="cutoutPanel" class="image-panel checker"><img id="cutoutImage" alt="Parásito recortado con transparencia" hidden></div></figure>
+        </div>
+        <p id="imageDetails" class="details"></p>
+        <a id="originalLink" target="_blank" rel="noopener" hidden>Abrir imagen original completa ↗</a>
+        <div class="navigation"><button id="previous" disabled>← Anterior</button><span>1–3 revisan y avanzan · ← → navegan</span><button id="next" disabled>Siguiente →</button></div>
+      </section>
+      <aside><h2 id="visibleCount">Recortes</h2><div id="candidates" class="candidates"></div></aside>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+{
+  "recorded_at": "2026-11-28T13:26:53.312526+00:00",
+  "status": "pilot_completed",
+  "model": "sam2.1_hiera_large",
+  "sam_revision": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+  "gpu": "NVIDIA GeForce RTX 3080 10 GB",
+  "precision": "bfloat16",
+  "checkpoint_sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+  "fingerprints": {
+    "train_annotations": "e8a938ce179eed16e81e405b028344fd3bb09fb58ee379f7575d9c0fd8e7ed3a",
+    "manual_labels": "e254a281526ca5e7b38e48440dcd386ac2ebb0613687a849982a2dae82fd2bfc",
+    "destination_selection": "33f0ceb577ef6424d5bb346f3086e30ef1f000fccb83b2fa608066a7023c70b4"
+  },
+  "settings": {
+    "name": "sam21-copy-paste-v1",
+    "source_dataset": "data/preprocessed/parasites-1s07h-dedup",
+    "source_labels": "results/visual-labels/train_dedup_labels.json",
+    "destination_selection": "results/copy-paste/background_selection.json",
+    "donor_bank": "data/preprocessed/copy-paste/donors",
+    "output_dataset": "data/preprocessed/parasites-1s07h-copy-paste",
+    "seed": 42,
+    "sam": {
+      "model_config": "configs/sam2.1/sam2.1_hiera_l.yaml",
+      "checkpoint": "models/pretrained/sam2/sam2.1_hiera_large.pt",
+      "min_score": 0.8,
+      "min_mask_pixels": 32,
+      "min_box_fill": 0.1,
+      "max_box_fill": 0.98,
+      "max_outside_fraction": 0.1,
+      "min_largest_component_fraction": 0.9,
+      "max_other_box_fraction": 0.05
+    },
+    "composition": {
+      "variants_per_destination": 1,
+      "objects_per_image": [
+        1,
+        2
+      ],
+      "sampling": "uniform_class",
+      "scale": [
+        0.8,
+        1.2
+      ],
+      "size_reference": "destination_boxes",
+      "max_upscale": 2.0,
+      "min_cutout_side": 8,
+      "fallback_size_fraction": 0.15,
+      "horizontal_flip_probability": 0.5,
+      "vertical_flip_probability": 0.5,
+      "rotations": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "box_margin_pixels": 4,
+      "min_background_gray": 20,
+      "field_margin_pixels": 4,
+      "donor_attempts_per_object": 30,
+      "position_attempts_per_donor": 200
+    }
+  },
+  "donor_bank": "data/preprocessed/copy-paste/donors-pilot",
+  "output_dataset": "data/preprocessed/parasites-1s07h-copy-paste-pilot-v2",
+  "sampled_annotations": 40,
+  "sampled_images": 37,
+  "accepted_masks": 31,
+  "rejected_masks": 9,
+  "rejection_reasons": {
+    "overlaps_other_object": 9
+  },
+  "accepted_per_class": {
+    "1": 3,
+    "2": 4,
+    "3": 1,
+    "4": 5,
+    "5": 4,
+    "6": 4,
+    "7": 5,
+    "8": 5
+  },
+  "attempted_destinations": 8,
+  "generated_images": 5,
+  "pasted_objects": 8,
+  "skipped_variants": 3,
+  "pasted_per_class": {
+    "1": 1,
+    "3": 2,
+    "4": 1,
+    "6": 2,
+    "7": 1,
+    "8": 1
+  },
+  "evaluation_files_verified_unchanged": 1254,
+  "original_train_images_preserved": 1157,
+  "original_train_annotations_preserved": 3015,
+  "validation": "23 tests passed and 2 optional tests skipped",
+  "notes": [
+    "size uses destination boxes as a heuristic and does not provide physical calibration",
+    "cutouts keep their original colors and may need visual rejection",
+    "the complete donor bank and training experiments have not been run"
+  ]
+}

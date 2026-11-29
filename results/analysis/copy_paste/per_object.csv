@@ -1,0 +1,1841 @@
+image_id,annotation_id,category_id,name,detected,matched_iou,relative_area,size,model,run
+190,1,2,Ascaris Lumbricoides,1,0.9286104499179159,0.00904052734375,<1%,fasterrcnn_v2,baseline
+187,2,5,Hymenolepis,1,0.9187526542948835,0.1058349609375,5–20%,fasterrcnn_v2,baseline
+187,3,6,Schistosoma,1,0.88780522901866,0.0669873046875,5–20%,fasterrcnn_v2,baseline
+187,4,2,Ascaris Lumbricoides,1,0.9252574691263716,0.157174072265625,5–20%,fasterrcnn_v2,baseline
+187,5,8,Trichuris Trichiura,0,,0.152578125,5–20%,fasterrcnn_v2,baseline
+68,6,5,Hymenolepis,1,0.9232516197933409,0.2198785400390625,20%+,fasterrcnn_v2,baseline
+101,7,6,Schistosoma,1,0.9319690047343638,0.474049072265625,20%+,fasterrcnn_v2,baseline
+170,8,1,Ancylostoma Spp,1,0.9623449812800353,0.5824859619140625,20%+,fasterrcnn_v2,baseline
+175,9,4,Fasciola Hepatica,1,0.8965282618943716,0.680745849609375,20%+,fasterrcnn_v2,baseline
+166,10,1,Ancylostoma Spp,0,,0.02627685546875,1–5%,fasterrcnn_v2,baseline
+166,11,1,Ancylostoma Spp,0,,0.0194464111328125,1–5%,fasterrcnn_v2,baseline
+166,12,1,Ancylostoma Spp,0,,0.058348388671875,5–20%,fasterrcnn_v2,baseline
+32,13,3,Enterobius Vermicularis,0,,0.0059814453125,<1%,fasterrcnn_v2,baseline
+32,14,3,Enterobius Vermicularis,0,,0.00743408203125,<1%,fasterrcnn_v2,baseline
+32,15,3,Enterobius Vermicularis,0,,0.007232666015625,<1%,fasterrcnn_v2,baseline
+32,16,3,Enterobius Vermicularis,0,,0.0090777587890625,<1%,fasterrcnn_v2,baseline
+32,17,3,Enterobius Vermicularis,1,0.829341131137593,0.00908203125,<1%,fasterrcnn_v2,baseline
+32,18,3,Enterobius Vermicularis,0,,0.0080328369140625,<1%,fasterrcnn_v2,baseline
+32,19,3,Enterobius Vermicularis,0,,0.007470703125,<1%,fasterrcnn_v2,baseline
+32,20,3,Enterobius Vermicularis,1,0.8895037537887699,0.00720703125,<1%,fasterrcnn_v2,baseline
+32,21,3,Enterobius Vermicularis,1,0.919921881879516,0.0081243896484375,<1%,fasterrcnn_v2,baseline
+32,22,3,Enterobius Vermicularis,0,,0.003504638671875,<1%,fasterrcnn_v2,baseline
+32,23,3,Enterobius Vermicularis,0,,0.00714111328125,<1%,fasterrcnn_v2,baseline
+29,24,1,Ancylostoma Spp,1,0.9225595926901776,0.0530645751953125,5–20%,fasterrcnn_v2,baseline
+29,25,1,Ancylostoma Spp,1,0.9508240538165832,0.043828125,1–5%,fasterrcnn_v2,baseline
+149,26,8,Trichuris Trichiura,1,0.8215922166000172,0.0221484375,1–5%,fasterrcnn_v2,baseline
+179,27,1,Ancylostoma Spp,1,0.9607713641945224,0.3345703125,20%+,fasterrcnn_v2,baseline
+90,28,7,Taenia Sp,1,0.8065449555644439,0.02752685546875,1–5%,fasterrcnn_v2,baseline
+90,29,7,Taenia Sp,1,0.904628497647105,0.0675372314453125,5–20%,fasterrcnn_v2,baseline
+162,30,8,Trichuris Trichiura,1,0.87669559397365,0.23983154296875,20%+,fasterrcnn_v2,baseline
+78,31,4,Fasciola Hepatica,1,0.8723203420214373,0.0114971923828125,1–5%,fasterrcnn_v2,baseline
+173,32,8,Trichuris Trichiura,1,0.8977196931703542,0.0599853515625,5–20%,fasterrcnn_v2,baseline
+173,33,4,Fasciola Hepatica,1,0.9685155307675309,0.13494140625,5–20%,fasterrcnn_v2,baseline
+173,34,2,Ascaris Lumbricoides,1,0.8944502906371986,0.1342578125,5–20%,fasterrcnn_v2,baseline
+173,35,1,Ancylostoma Spp,1,0.9569060022238725,0.1169219970703125,5–20%,fasterrcnn_v2,baseline
+173,36,5,Hymenolepis,1,0.9189403868437354,0.142701416015625,5–20%,fasterrcnn_v2,baseline
+159,37,4,Fasciola Hepatica,1,0.9527947724728635,0.6809619140625,20%+,fasterrcnn_v2,baseline
+203,38,8,Trichuris Trichiura,1,0.8509260940732706,0.175760498046875,5–20%,fasterrcnn_v2,baseline
+203,39,8,Trichuris Trichiura,0,,0.15589599609375,5–20%,fasterrcnn_v2,baseline
+203,40,8,Trichuris Trichiura,0,,0.1319775390625,5–20%,fasterrcnn_v2,baseline
+148,41,2,Ascaris Lumbricoides,1,0.9252863112582854,0.0516796875,5–20%,fasterrcnn_v2,baseline
+55,42,6,Schistosoma,1,0.9381810068361124,0.4109051513671875,20%+,fasterrcnn_v2,baseline
+128,43,2,Ascaris Lumbricoides,1,0.9106173518706452,0.024384765625,1–5%,fasterrcnn_v2,baseline
+128,44,2,Ascaris Lumbricoides,0,,0.01313232421875,1–5%,fasterrcnn_v2,baseline
+59,45,5,Hymenolepis,1,0.9709663507796105,0.1181884765625,5–20%,fasterrcnn_v2,baseline
+59,46,5,Hymenolepis,1,0.95984757975663,0.130703125,5–20%,fasterrcnn_v2,baseline
+15,47,7,Taenia Sp,1,0.9652043290079427,0.0440496826171875,1–5%,fasterrcnn_v2,baseline
+183,48,5,Hymenolepis,1,0.9018698944559778,0.069521484375,5–20%,fasterrcnn_v2,baseline
+183,49,5,Hymenolepis,1,0.9556103320791973,0.43789306640625,20%+,fasterrcnn_v2,baseline
+39,50,5,Hymenolepis,1,0.9322737571528151,0.0340625,1–5%,fasterrcnn_v2,baseline
+211,51,4,Fasciola Hepatica,1,0.9762838774041626,0.5484197998046875,20%+,fasterrcnn_v2,baseline
+103,52,7,Taenia Sp,1,0.9516280236164744,0.0467877197265625,1–5%,fasterrcnn_v2,baseline
+178,53,7,Taenia Sp,1,0.878895165254239,0.031571044921875,1–5%,fasterrcnn_v2,baseline
+178,54,7,Taenia Sp,1,0.860984208848887,0.0331353759765625,1–5%,fasterrcnn_v2,baseline
+194,55,4,Fasciola Hepatica,1,0.9322199432401785,0.13177734375,5–20%,fasterrcnn_v2,baseline
+102,56,6,Schistosoma,1,0.9563366570767492,0.2106439208984375,20%+,fasterrcnn_v2,baseline
+42,57,7,Taenia Sp,1,0.8935124411838739,0.02880126953125,1–5%,fasterrcnn_v2,baseline
+42,58,7,Taenia Sp,1,0.8727983842698254,0.03023193359375,1–5%,fasterrcnn_v2,baseline
+42,59,7,Taenia Sp,1,0.8397540837948658,0.024774169921875,1–5%,fasterrcnn_v2,baseline
+137,60,6,Schistosoma,1,0.8916767211536964,0.3976617431640625,20%+,fasterrcnn_v2,baseline
+79,61,6,Schistosoma,1,0.9359946715163481,0.255889892578125,20%+,fasterrcnn_v2,baseline
+152,62,8,Trichuris Trichiura,0,,0.196036376953125,5–20%,fasterrcnn_v2,baseline
+123,63,6,Schistosoma,1,0.9016147004365977,0.3034686279296875,20%+,fasterrcnn_v2,baseline
+200,64,6,Schistosoma,1,0.9785114898407605,0.369541015625,20%+,fasterrcnn_v2,baseline
+21,65,5,Hymenolepis,0,,0.0925,5–20%,fasterrcnn_v2,baseline
+21,66,5,Hymenolepis,1,0.9092160536957463,0.24171875,20%+,fasterrcnn_v2,baseline
+120,67,8,Trichuris Trichiura,1,0.9297226626290793,0.03419921875,1–5%,fasterrcnn_v2,baseline
+120,68,8,Trichuris Trichiura,1,0.8586803188053025,0.0392236328125,1–5%,fasterrcnn_v2,baseline
+16,69,7,Taenia Sp,1,0.9352436698114719,0.0498046875,1–5%,fasterrcnn_v2,baseline
+16,70,7,Taenia Sp,1,0.9479093671208727,0.049097900390625,1–5%,fasterrcnn_v2,baseline
+176,71,5,Hymenolepis,1,0.9618506935530314,0.4356744384765625,20%+,fasterrcnn_v2,baseline
+135,72,8,Trichuris Trichiura,1,0.9002463345610356,0.065313720703125,5–20%,fasterrcnn_v2,baseline
+135,73,8,Trichuris Trichiura,1,0.959430773535903,0.06878662109375,5–20%,fasterrcnn_v2,baseline
+139,74,3,Enterobius Vermicularis,1,0.843732179026745,0.011981201171875,1–5%,fasterrcnn_v2,baseline
+46,75,7,Taenia Sp,1,0.9503422888447127,0.61863037109375,20%+,fasterrcnn_v2,baseline
+43,76,5,Hymenolepis,1,0.9467253409108949,0.30317138671875,20%+,fasterrcnn_v2,baseline
+36,77,4,Fasciola Hepatica,1,0.9530535539203093,0.20989990234375,20%+,fasterrcnn_v2,baseline
+65,78,2,Ascaris Lumbricoides,1,0.885342605777957,0.05867919921875,5–20%,fasterrcnn_v2,baseline
+65,79,2,Ascaris Lumbricoides,1,0.8846920105888866,0.0514251708984375,5–20%,fasterrcnn_v2,baseline
+60,80,4,Fasciola Hepatica,0,,0.170018310546875,5–20%,fasterrcnn_v2,baseline
+60,81,4,Fasciola Hepatica,0,,0.218880615234375,20%+,fasterrcnn_v2,baseline
+93,82,5,Hymenolepis,1,0.8816232816111771,0.11857421875,5–20%,fasterrcnn_v2,baseline
+99,83,5,Hymenolepis,1,0.9518563994749448,0.074974365234375,5–20%,fasterrcnn_v2,baseline
+116,84,8,Trichuris Trichiura,1,0.9116095697387719,0.05373779296875,5–20%,fasterrcnn_v2,baseline
+69,85,7,Taenia Sp,1,0.8904425116563095,0.03828125,1–5%,fasterrcnn_v2,baseline
+91,86,6,Schistosoma,1,0.8853814546580834,0.0104736328125,1–5%,fasterrcnn_v2,baseline
+91,87,6,Schistosoma,1,0.8745382363452263,0.0130218505859375,1–5%,fasterrcnn_v2,baseline
+188,88,6,Schistosoma,1,0.9443899529081397,0.218544921875,20%+,fasterrcnn_v2,baseline
+188,89,6,Schistosoma,1,0.90989291458269,0.22844970703125,20%+,fasterrcnn_v2,baseline
+188,90,6,Schistosoma,1,0.9691288123619842,0.1024853515625,5–20%,fasterrcnn_v2,baseline
+165,91,6,Schistosoma,1,0.9630728151701942,0.18708251953125,5–20%,fasterrcnn_v2,baseline
+117,92,8,Trichuris Trichiura,1,0.7760381841251076,0.026904296875,1–5%,fasterrcnn_v2,baseline
+117,93,8,Trichuris Trichiura,1,0.8750200646744899,0.0346923828125,1–5%,fasterrcnn_v2,baseline
+117,94,8,Trichuris Trichiura,1,0.8524557352918453,0.0268310546875,1–5%,fasterrcnn_v2,baseline
+117,95,8,Trichuris Trichiura,1,0.805696360968086,0.0360302734375,1–5%,fasterrcnn_v2,baseline
+40,96,4,Fasciola Hepatica,1,0.8899225309625808,0.3105029296875,20%+,fasterrcnn_v2,baseline
+114,97,2,Ascaris Lumbricoides,1,0.9423834667815189,0.1714703369140625,5–20%,fasterrcnn_v2,baseline
+114,98,2,Ascaris Lumbricoides,1,0.8746989722787715,0.171875,5–20%,fasterrcnn_v2,baseline
+62,99,7,Taenia Sp,1,0.8173869654616915,0.02900390625,1–5%,fasterrcnn_v2,baseline
+3,100,4,Fasciola Hepatica,1,0.9432817766232819,0.536923828125,20%+,fasterrcnn_v2,baseline
+11,101,6,Schistosoma,1,0.8948849465005311,0.04710693359375,1–5%,fasterrcnn_v2,baseline
+11,102,6,Schistosoma,1,0.8250824505555052,0.0351190185546875,1–5%,fasterrcnn_v2,baseline
+35,103,2,Ascaris Lumbricoides,1,0.9125138549310535,0.098778076171875,5–20%,fasterrcnn_v2,baseline
+71,104,4,Fasciola Hepatica,1,0.921201685062177,0.23906494140625,20%+,fasterrcnn_v2,baseline
+151,105,6,Schistosoma,0,,0.050810546875,5–20%,fasterrcnn_v2,baseline
+151,106,6,Schistosoma,0,,0.044073486328125,1–5%,fasterrcnn_v2,baseline
+31,107,8,Trichuris Trichiura,1,0.8533571621441308,0.02407470703125,1–5%,fasterrcnn_v2,baseline
+31,108,8,Trichuris Trichiura,1,0.9237075998949564,0.02654296875,1–5%,fasterrcnn_v2,baseline
+31,109,8,Trichuris Trichiura,1,0.9357345438672308,0.025921630859375,1–5%,fasterrcnn_v2,baseline
+31,110,8,Trichuris Trichiura,1,0.88085180226141,0.02618408203125,1–5%,fasterrcnn_v2,baseline
+31,111,8,Trichuris Trichiura,1,0.8892756036185322,0.024918212890625,1–5%,fasterrcnn_v2,baseline
+31,112,8,Trichuris Trichiura,1,0.8754977946314806,0.02216796875,1–5%,fasterrcnn_v2,baseline
+31,113,8,Trichuris Trichiura,1,0.9221402127730011,0.0260693359375,1–5%,fasterrcnn_v2,baseline
+31,114,8,Trichuris Trichiura,1,0.8676364781214018,0.02583984375,1–5%,fasterrcnn_v2,baseline
+202,115,6,Schistosoma,1,0.8988788304943107,0.1881536865234375,5–20%,fasterrcnn_v2,baseline
+202,116,6,Schistosoma,0,,0.17587646484375,5–20%,fasterrcnn_v2,baseline
+110,117,2,Ascaris Lumbricoides,0,,0.01890380859375,1–5%,fasterrcnn_v2,baseline
+110,118,2,Ascaris Lumbricoides,0,,0.01732177734375,1–5%,fasterrcnn_v2,baseline
+110,119,2,Ascaris Lumbricoides,0,,0.018359375,1–5%,fasterrcnn_v2,baseline
+110,120,2,Ascaris Lumbricoides,1,0.9195858985772066,0.019991455078125,1–5%,fasterrcnn_v2,baseline
+110,121,2,Ascaris Lumbricoides,0,,0.0199951171875,1–5%,fasterrcnn_v2,baseline
+110,122,2,Ascaris Lumbricoides,0,,0.02021728515625,1–5%,fasterrcnn_v2,baseline
+50,123,8,Trichuris Trichiura,1,0.8798581944942772,0.0473681640625,1–5%,fasterrcnn_v2,baseline
+50,124,8,Trichuris Trichiura,1,0.9461116119969577,0.045426025390625,1–5%,fasterrcnn_v2,baseline
+134,125,3,Enterobius Vermicularis,1,0.9347907820188602,0.02602294921875,1–5%,fasterrcnn_v2,baseline
+134,126,3,Enterobius Vermicularis,1,0.8091324099478077,0.02274169921875,1–5%,fasterrcnn_v2,baseline
+134,127,3,Enterobius Vermicularis,1,0.8717526787740765,0.026533203125,1–5%,fasterrcnn_v2,baseline
+134,128,3,Enterobius Vermicularis,1,0.9407563228638091,0.028233642578125,1–5%,fasterrcnn_v2,baseline
+134,129,3,Enterobius Vermicularis,1,0.9397826516645433,0.021654052734375,1–5%,fasterrcnn_v2,baseline
+134,130,3,Enterobius Vermicularis,1,0.9276845488665456,0.0227960205078125,1–5%,fasterrcnn_v2,baseline
+213,131,7,Taenia Sp,1,0.9293186167705088,0.0365167236328125,1–5%,fasterrcnn_v2,baseline
+111,132,8,Trichuris Trichiura,1,0.8560322602544271,0.34318115234375,20%+,fasterrcnn_v2,baseline
+111,133,8,Trichuris Trichiura,1,0.882570281262054,0.20534912109375,20%+,fasterrcnn_v2,baseline
+172,134,2,Ascaris Lumbricoides,1,0.9253461959602783,0.142939453125,5–20%,fasterrcnn_v2,baseline
+172,135,2,Ascaris Lumbricoides,1,0.8962028798897882,0.16481689453125,5–20%,fasterrcnn_v2,baseline
+97,136,2,Ascaris Lumbricoides,0,,0.014168701171875,1–5%,fasterrcnn_v2,baseline
+97,137,2,Ascaris Lumbricoides,0,,0.0095489501953125,<1%,fasterrcnn_v2,baseline
+171,138,2,Ascaris Lumbricoides,1,0.9363632627037436,0.277392578125,20%+,fasterrcnn_v2,baseline
+155,139,7,Taenia Sp,1,0.8268478918464698,0.13305908203125,5–20%,fasterrcnn_v2,baseline
+54,140,5,Hymenolepis,1,0.8167320134210838,0.06919189453125,5–20%,fasterrcnn_v2,baseline
+49,141,2,Ascaris Lumbricoides,1,0.9438216005136051,0.081536865234375,5–20%,fasterrcnn_v2,baseline
+161,142,6,Schistosoma,0,,0.09354248046875,5–20%,fasterrcnn_v2,baseline
+87,143,5,Hymenolepis,1,0.8996497488952864,0.11689208984375,5–20%,fasterrcnn_v2,baseline
+87,144,2,Ascaris Lumbricoides,1,0.8836061074923497,0.0808319091796875,5–20%,fasterrcnn_v2,baseline
+87,145,1,Ancylostoma Spp,1,0.9256942754272205,0.0788818359375,5–20%,fasterrcnn_v2,baseline
+87,146,4,Fasciola Hepatica,1,0.9138407537525134,0.110421142578125,5–20%,fasterrcnn_v2,baseline
+87,147,8,Trichuris Trichiura,1,0.9626806771284104,0.050955810546875,5–20%,fasterrcnn_v2,baseline
+169,148,6,Schistosoma,1,0.6651504422967,0.027177734375,1–5%,fasterrcnn_v2,baseline
+169,149,6,Schistosoma,1,0.8213791616254057,0.022852783203125,1–5%,fasterrcnn_v2,baseline
+169,150,6,Schistosoma,1,0.8308335961931305,0.0272216796875,1–5%,fasterrcnn_v2,baseline
+169,151,6,Schistosoma,0,,0.0136419677734375,1–5%,fasterrcnn_v2,baseline
+169,152,6,Schistosoma,1,0.7275244930074288,0.0154083251953125,1–5%,fasterrcnn_v2,baseline
+169,153,6,Schistosoma,1,0.8125722856317945,0.0161944580078125,1–5%,fasterrcnn_v2,baseline
+169,154,6,Schistosoma,1,0.8282133382865041,0.0111895751953125,1–5%,fasterrcnn_v2,baseline
+169,155,6,Schistosoma,1,0.7918392159519838,0.0179010009765625,1–5%,fasterrcnn_v2,baseline
+169,156,6,Schistosoma,0,,0.0191650390625,1–5%,fasterrcnn_v2,baseline
+169,157,6,Schistosoma,1,0.8481020149304317,0.022906494140625,1–5%,fasterrcnn_v2,baseline
+169,158,6,Schistosoma,1,0.778891199130251,0.0239306640625,1–5%,fasterrcnn_v2,baseline
+150,159,1,Ancylostoma Spp,1,0.9446116160253321,0.1478668212890625,5–20%,fasterrcnn_v2,baseline
+185,160,5,Hymenolepis,1,0.9463405477003946,0.05744140625,5–20%,fasterrcnn_v2,baseline
+61,161,6,Schistosoma,1,0.7867704984658124,0.395859375,20%+,fasterrcnn_v2,baseline
+158,162,8,Trichuris Trichiura,1,0.9101823145122314,0.3311956787109375,20%+,fasterrcnn_v2,baseline
+208,163,2,Ascaris Lumbricoides,1,0.8378309365929516,0.065511474609375,5–20%,fasterrcnn_v2,baseline
+160,164,4,Fasciola Hepatica,0,,0.02380615234375,1–5%,fasterrcnn_v2,baseline
+160,165,4,Fasciola Hepatica,1,0.8914926696016924,0.035709228515625,1–5%,fasterrcnn_v2,baseline
+160,166,4,Fasciola Hepatica,1,0.7898987111198208,0.03787841796875,1–5%,fasterrcnn_v2,baseline
+160,167,4,Fasciola Hepatica,1,0.84681978537686,0.0352496337890625,1–5%,fasterrcnn_v2,baseline
+160,168,4,Fasciola Hepatica,0,,0.030712890625,1–5%,fasterrcnn_v2,baseline
+160,169,4,Fasciola Hepatica,0,,0.0209375,1–5%,fasterrcnn_v2,baseline
+160,170,4,Fasciola Hepatica,0,,0.01240234375,1–5%,fasterrcnn_v2,baseline
+160,171,4,Fasciola Hepatica,1,0.7754431407901664,0.0132659912109375,1–5%,fasterrcnn_v2,baseline
+160,172,4,Fasciola Hepatica,1,0.7868409794693643,0.02021484375,1–5%,fasterrcnn_v2,baseline
+70,173,7,Taenia Sp,1,0.991496581292379,0.17382568359375,5–20%,fasterrcnn_v2,baseline
+70,174,7,Taenia Sp,1,0.5307729044289975,0.184959716796875,5–20%,fasterrcnn_v2,baseline
+195,175,3,Enterobius Vermicularis,1,0.8615135991375935,0.029693603515625,1–5%,fasterrcnn_v2,baseline
+195,176,3,Enterobius Vermicularis,1,0.9089258199057478,0.030035400390625,1–5%,fasterrcnn_v2,baseline
+195,177,3,Enterobius Vermicularis,1,0.8154037394452864,0.027113037109375,1–5%,fasterrcnn_v2,baseline
+80,178,6,Schistosoma,1,0.9631246851978978,0.180303955078125,5–20%,fasterrcnn_v2,baseline
+75,179,6,Schistosoma,0,,0.31595458984375,20%+,fasterrcnn_v2,baseline
+184,180,3,Enterobius Vermicularis,1,0.974501604606655,0.128515625,5–20%,fasterrcnn_v2,baseline
+184,181,3,Enterobius Vermicularis,1,0.965778896370957,0.112467041015625,5–20%,fasterrcnn_v2,baseline
+133,182,5,Hymenolepis,1,0.8050083332583553,0.375087890625,20%+,fasterrcnn_v2,baseline
+197,183,6,Schistosoma,1,0.9527165783107316,0.3420703125,20%+,fasterrcnn_v2,baseline
+52,184,5,Hymenolepis,1,0.9382219908088583,0.2054315185546875,20%+,fasterrcnn_v2,baseline
+0,185,4,Fasciola Hepatica,1,0.855806387642831,0.0303131103515625,1–5%,fasterrcnn_v2,baseline
+0,186,4,Fasciola Hepatica,1,0.8159837602619372,0.026484375,1–5%,fasterrcnn_v2,baseline
+126,187,7,Taenia Sp,1,0.9418700030506599,0.16781005859375,5–20%,fasterrcnn_v2,baseline
+153,188,8,Trichuris Trichiura,1,0.929464489126359,0.0177520751953125,1–5%,fasterrcnn_v2,baseline
+153,189,8,Trichuris Trichiura,1,0.8799892460022376,0.0208953857421875,1–5%,fasterrcnn_v2,baseline
+74,190,6,Schistosoma,1,0.7983871349998148,0.13736572265625,5–20%,fasterrcnn_v2,baseline
+146,191,2,Ascaris Lumbricoides,1,0.9532533857750073,0.1206536865234375,5–20%,fasterrcnn_v2,baseline
+96,192,6,Schistosoma,0,,0.2411279296875,20%+,fasterrcnn_v2,baseline
+37,193,3,Enterobius Vermicularis,1,0.8360829682415221,0.011495361328125,1–5%,fasterrcnn_v2,baseline
+204,194,7,Taenia Sp,1,0.8849074904869274,0.052430419921875,5–20%,fasterrcnn_v2,baseline
+204,195,7,Taenia Sp,1,0.913864510814211,0.0504962158203125,5–20%,fasterrcnn_v2,baseline
+204,196,7,Taenia Sp,1,0.9202103057414609,0.07387939453125,5–20%,fasterrcnn_v2,baseline
+156,197,1,Ancylostoma Spp,1,0.9332477630929171,0.423984375,20%+,fasterrcnn_v2,baseline
+156,198,1,Ancylostoma Spp,1,0.9589185851308651,0.314453125,20%+,fasterrcnn_v2,baseline
+76,199,7,Taenia Sp,1,0.9268253890202585,0.5705908203125,20%+,fasterrcnn_v2,baseline
+20,200,6,Schistosoma,1,0.9317285608527658,0.5505194091796874,20%+,fasterrcnn_v2,baseline
+89,201,5,Hymenolepis,1,0.9164123982468655,0.1041015625,5–20%,fasterrcnn_v2,baseline
+89,202,5,Hymenolepis,1,0.9259313171887446,0.134384765625,5–20%,fasterrcnn_v2,baseline
+89,203,5,Hymenolepis,1,0.9277691453267827,0.1248126220703125,5–20%,fasterrcnn_v2,baseline
+9,204,7,Taenia Sp,1,0.9004854238184269,0.017852783203125,1–5%,fasterrcnn_v2,baseline
+9,205,7,Taenia Sp,1,0.7719541267973679,0.02389892578125,1–5%,fasterrcnn_v2,baseline
+9,206,7,Taenia Sp,1,0.8794536153291288,0.018614501953125,1–5%,fasterrcnn_v2,baseline
+9,207,7,Taenia Sp,1,0.8961359715700156,0.01639404296875,1–5%,fasterrcnn_v2,baseline
+9,208,7,Taenia Sp,1,0.8673975786663637,0.01609375,1–5%,fasterrcnn_v2,baseline
+9,209,7,Taenia Sp,1,0.9012099508275337,0.017593994140625,1–5%,fasterrcnn_v2,baseline
+9,210,7,Taenia Sp,1,0.8975188810075936,0.0180810546875,1–5%,fasterrcnn_v2,baseline
+9,211,7,Taenia Sp,1,0.8855413640657441,0.01925048828125,1–5%,fasterrcnn_v2,baseline
+9,212,7,Taenia Sp,0,,0.0215234375,1–5%,fasterrcnn_v2,baseline
+9,213,7,Taenia Sp,1,0.8204794068021631,0.017098388671875,1–5%,fasterrcnn_v2,baseline
+144,214,2,Ascaris Lumbricoides,1,0.9186066448035592,0.096182861328125,5–20%,fasterrcnn_v2,baseline
+144,215,8,Trichuris Trichiura,1,0.8893495864296037,0.0393475341796875,1–5%,fasterrcnn_v2,baseline
+212,216,5,Hymenolepis,1,0.9485476424148341,0.16042236328125,5–20%,fasterrcnn_v2,baseline
+154,217,5,Hymenolepis,1,0.940663819870194,0.06776123046875,5–20%,fasterrcnn_v2,baseline
+154,218,5,Hymenolepis,1,0.9084684326971783,0.0359307861328125,1–5%,fasterrcnn_v2,baseline
+154,219,5,Hymenolepis,1,0.9094866962678596,0.011077880859375,1–5%,fasterrcnn_v2,baseline
+154,220,5,Hymenolepis,1,0.8768637745711889,0.0217645263671875,1–5%,fasterrcnn_v2,baseline
+14,221,1,Ancylostoma Spp,1,0.9429743164978951,0.0477349853515625,1–5%,fasterrcnn_v2,baseline
+28,222,2,Ascaris Lumbricoides,1,0.8618724070196307,0.067974853515625,5–20%,fasterrcnn_v2,baseline
+168,223,2,Ascaris Lumbricoides,1,0.9210337898773994,0.107059326171875,5–20%,fasterrcnn_v2,baseline
+47,224,6,Schistosoma,1,0.9330134966939988,0.6976263427734375,20%+,fasterrcnn_v2,baseline
+45,225,3,Enterobius Vermicularis,1,0.9192335337012998,0.0920465087890625,5–20%,fasterrcnn_v2,baseline
+10,226,5,Hymenolepis,1,0.948839320273692,0.251181640625,20%+,fasterrcnn_v2,baseline
+121,227,1,Ancylostoma Spp,0,,0.02329345703125,1–5%,fasterrcnn_v2,baseline
+191,228,2,Ascaris Lumbricoides,1,0.9107323834750566,0.2396929931640625,20%+,fasterrcnn_v2,baseline
+56,229,5,Hymenolepis,1,0.9690489933620479,0.27644287109375,20%+,fasterrcnn_v2,baseline
+12,230,1,Ancylostoma Spp,1,0.9441742644071552,0.0730535888671875,5–20%,fasterrcnn_v2,baseline
+122,231,1,Ancylostoma Spp,1,0.823205450525484,0.0109100341796875,1–5%,fasterrcnn_v2,baseline
+122,232,1,Ancylostoma Spp,1,0.8815823956797278,0.018577880859375,1–5%,fasterrcnn_v2,baseline
+122,233,1,Ancylostoma Spp,1,0.7770401457294068,0.019012451171875,1–5%,fasterrcnn_v2,baseline
+122,234,7,Taenia Sp,0,,0.0024261474609375,<1%,fasterrcnn_v2,baseline
+122,235,7,Taenia Sp,0,,0.0031640625,<1%,fasterrcnn_v2,baseline
+122,236,7,Taenia Sp,0,,0.0045501708984375,<1%,fasterrcnn_v2,baseline
+122,237,7,Taenia Sp,0,,0.004486083984375,<1%,fasterrcnn_v2,baseline
+122,238,8,Trichuris Trichiura,0,,0.0131671142578125,1–5%,fasterrcnn_v2,baseline
+122,239,8,Trichuris Trichiura,0,,0.015096435546875,1–5%,fasterrcnn_v2,baseline
+122,240,8,Trichuris Trichiura,0,,0.0036834716796875,<1%,fasterrcnn_v2,baseline
+64,241,2,Ascaris Lumbricoides,1,0.9357645574778206,0.123876953125,5–20%,fasterrcnn_v2,baseline
+30,242,3,Enterobius Vermicularis,1,0.6517726615786033,0.00755859375,<1%,fasterrcnn_v2,baseline
+193,243,1,Ancylostoma Spp,1,0.935747631187208,0.1223968505859375,5–20%,fasterrcnn_v2,baseline
+193,244,1,Ancylostoma Spp,1,0.8699469378402919,0.0886456298828125,5–20%,fasterrcnn_v2,baseline
+193,245,1,Ancylostoma Spp,1,0.9121593648919772,0.14240234375,5–20%,fasterrcnn_v2,baseline
+193,246,1,Ancylostoma Spp,0,,0.05486572265625,5–20%,fasterrcnn_v2,baseline
+193,247,1,Ancylostoma Spp,0,,0.0517132568359375,5–20%,fasterrcnn_v2,baseline
+193,248,1,Ancylostoma Spp,0,,0.10498046875,5–20%,fasterrcnn_v2,baseline
+38,249,8,Trichuris Trichiura,1,0.9385623770095802,0.182510986328125,5–20%,fasterrcnn_v2,baseline
+7,250,8,Trichuris Trichiura,1,0.9135929257442144,0.07130126953125,5–20%,fasterrcnn_v2,baseline
+7,251,5,Hymenolepis,1,0.87170884841601,0.04410888671875,1–5%,fasterrcnn_v2,baseline
+7,252,1,Ancylostoma Spp,1,0.9029922071537196,0.070537109375,5–20%,fasterrcnn_v2,baseline
+7,253,3,Enterobius Vermicularis,0,,0.066171875,5–20%,fasterrcnn_v2,baseline
+132,254,2,Ascaris Lumbricoides,1,0.9440484211209847,0.1271240234375,5–20%,fasterrcnn_v2,baseline
+72,255,2,Ascaris Lumbricoides,1,0.9115703311419309,0.0548541259765625,5–20%,fasterrcnn_v2,baseline
+34,256,8,Trichuris Trichiura,0,,0.0090771484375,<1%,fasterrcnn_v2,baseline
+34,257,6,Schistosoma,1,0.8410581557495955,0.034398193359375,1–5%,fasterrcnn_v2,baseline
+34,258,6,Schistosoma,0,,0.051361083984375,5–20%,fasterrcnn_v2,baseline
+34,259,7,Taenia Sp,1,0.8407998757632886,0.011309814453125,1–5%,fasterrcnn_v2,baseline
+48,260,2,Ascaris Lumbricoides,1,0.9398442634217578,0.4180902099609375,20%+,fasterrcnn_v2,baseline
+63,261,3,Enterobius Vermicularis,1,0.9027818735088924,0.19622314453125,5–20%,fasterrcnn_v2,baseline
+63,262,3,Enterobius Vermicularis,1,0.9586418408125073,0.21759033203125,20%+,fasterrcnn_v2,baseline
+23,263,2,Ascaris Lumbricoides,1,0.9242860318272558,0.5288726806640625,20%+,fasterrcnn_v2,baseline
+44,264,4,Fasciola Hepatica,1,0.9429730448144086,0.1135986328125,5–20%,fasterrcnn_v2,baseline
+106,265,3,Enterobius Vermicularis,1,0.9415389049660999,0.0744989013671875,5–20%,fasterrcnn_v2,baseline
+106,266,3,Enterobius Vermicularis,1,0.9442299407107542,0.0714556884765625,5–20%,fasterrcnn_v2,baseline
+106,267,3,Enterobius Vermicularis,0,,0.04287841796875,1–5%,fasterrcnn_v2,baseline
+106,268,3,Enterobius Vermicularis,0,,0.04554443359375,1–5%,fasterrcnn_v2,baseline
+106,269,3,Enterobius Vermicularis,1,0.8804553045204861,0.0666046142578125,5–20%,fasterrcnn_v2,baseline
+106,270,3,Enterobius Vermicularis,1,0.8797789432382924,0.0567138671875,5–20%,fasterrcnn_v2,baseline
+106,271,3,Enterobius Vermicularis,1,0.941597836666356,0.068388671875,5–20%,fasterrcnn_v2,baseline
+106,272,3,Enterobius Vermicularis,1,0.9426875068791042,0.03572265625,1–5%,fasterrcnn_v2,baseline
+106,273,3,Enterobius Vermicularis,0,,0.04718994140625,1–5%,fasterrcnn_v2,baseline
+106,274,3,Enterobius Vermicularis,1,0.9286677224206547,0.07540283203125,5–20%,fasterrcnn_v2,baseline
+106,275,3,Enterobius Vermicularis,1,0.9474981479949618,0.067479248046875,5–20%,fasterrcnn_v2,baseline
+106,276,3,Enterobius Vermicularis,1,0.875630355330183,0.0606591796875,5–20%,fasterrcnn_v2,baseline
+106,277,3,Enterobius Vermicularis,1,0.848384058796314,0.0573486328125,5–20%,fasterrcnn_v2,baseline
+26,278,2,Ascaris Lumbricoides,1,0.9331894367278033,0.108392333984375,5–20%,fasterrcnn_v2,baseline
+136,279,3,Enterobius Vermicularis,1,0.9706987346299641,0.09333984375,5–20%,fasterrcnn_v2,baseline
+136,280,3,Enterobius Vermicularis,1,0.9249471742969507,0.0877447509765625,5–20%,fasterrcnn_v2,baseline
+136,281,3,Enterobius Vermicularis,1,0.9416692829770522,0.0941015625,5–20%,fasterrcnn_v2,baseline
+22,282,5,Hymenolepis,1,0.9542963442641985,0.04518798828125,1–5%,fasterrcnn_v2,baseline
+22,283,5,Hymenolepis,1,0.9197167303389834,0.02796875,1–5%,fasterrcnn_v2,baseline
+88,284,5,Hymenolepis,1,0.8911363282034588,0.050269775390625,5–20%,fasterrcnn_v2,baseline
+53,285,4,Fasciola Hepatica,1,0.8701222904438639,0.0203753662109375,1–5%,fasterrcnn_v2,baseline
+53,286,4,Fasciola Hepatica,1,0.9073708521326056,0.022930908203125,1–5%,fasterrcnn_v2,baseline
+112,287,3,Enterobius Vermicularis,1,0.8175815268845247,0.0130615234375,1–5%,fasterrcnn_v2,baseline
+112,288,3,Enterobius Vermicularis,1,0.8028944292008742,0.01168212890625,1–5%,fasterrcnn_v2,baseline
+112,289,3,Enterobius Vermicularis,1,0.7297322455194126,0.0128662109375,1–5%,fasterrcnn_v2,baseline
+112,290,3,Enterobius Vermicularis,1,0.8930878630961876,0.01415283203125,1–5%,fasterrcnn_v2,baseline
+112,291,3,Enterobius Vermicularis,1,0.8761485161522634,0.01571044921875,1–5%,fasterrcnn_v2,baseline
+112,292,3,Enterobius Vermicularis,1,0.8773036058346946,0.01418701171875,1–5%,fasterrcnn_v2,baseline
+112,293,3,Enterobius Vermicularis,1,0.8706622114697156,0.0141796875,1–5%,fasterrcnn_v2,baseline
+112,294,3,Enterobius Vermicularis,1,0.8325642694368521,0.01351318359375,1–5%,fasterrcnn_v2,baseline
+112,295,3,Enterobius Vermicularis,1,0.862926468902337,0.01328125,1–5%,fasterrcnn_v2,baseline
+112,296,3,Enterobius Vermicularis,1,0.7995582922171436,0.01016845703125,1–5%,fasterrcnn_v2,baseline
+112,297,3,Enterobius Vermicularis,1,0.8528791112524994,0.01437255859375,1–5%,fasterrcnn_v2,baseline
+112,298,3,Enterobius Vermicularis,1,0.8701520607240685,0.01095703125,1–5%,fasterrcnn_v2,baseline
+112,299,3,Enterobius Vermicularis,1,0.8425307743837451,0.01,1–5%,fasterrcnn_v2,baseline
+112,300,3,Enterobius Vermicularis,1,0.8613492967416254,0.0112109375,1–5%,fasterrcnn_v2,baseline
+112,301,3,Enterobius Vermicularis,1,0.8536633588360776,0.01628173828125,1–5%,fasterrcnn_v2,baseline
+112,302,3,Enterobius Vermicularis,1,0.8831723461685452,0.01702880859375,1–5%,fasterrcnn_v2,baseline
+112,303,3,Enterobius Vermicularis,1,0.8595989408538552,0.01375,1–5%,fasterrcnn_v2,baseline
+112,304,3,Enterobius Vermicularis,1,0.8817369069104257,0.013095703125,1–5%,fasterrcnn_v2,baseline
+181,305,2,Ascaris Lumbricoides,1,0.9126683147458788,0.08958740234375,5–20%,fasterrcnn_v2,baseline
+181,306,2,Ascaris Lumbricoides,1,0.8859530974290358,0.09220947265625,5–20%,fasterrcnn_v2,baseline
+77,307,6,Schistosoma,0,,0.190064697265625,5–20%,fasterrcnn_v2,baseline
+180,308,1,Ancylostoma Spp,1,0.9736995003977499,0.11151123046875,5–20%,fasterrcnn_v2,baseline
+180,309,1,Ancylostoma Spp,1,0.9595301842500954,0.189437255859375,5–20%,fasterrcnn_v2,baseline
+41,310,5,Hymenolepis,1,0.9555661357250061,0.190255126953125,5–20%,fasterrcnn_v2,baseline
+1,311,4,Fasciola Hepatica,1,0.9004809273703095,0.08765625,5–20%,fasterrcnn_v2,baseline
+86,312,5,Hymenolepis,1,0.9654216493628351,0.104359130859375,5–20%,fasterrcnn_v2,baseline
+125,313,8,Trichuris Trichiura,1,0.9309798025589118,0.05754150390625,5–20%,fasterrcnn_v2,baseline
+119,314,6,Schistosoma,1,0.9221032464703038,0.16475830078125,5–20%,fasterrcnn_v2,baseline
+118,315,3,Enterobius Vermicularis,1,0.9356048744184499,0.0620703125,5–20%,fasterrcnn_v2,baseline
+5,316,1,Ancylostoma Spp,0,,0.544842529296875,20%+,fasterrcnn_v2,baseline
+98,317,6,Schistosoma,1,0.9487699232974515,0.77102783203125,20%+,fasterrcnn_v2,baseline
+4,318,7,Taenia Sp,1,0.8721453916490277,0.0477960205078125,1–5%,fasterrcnn_v2,baseline
+143,319,4,Fasciola Hepatica,1,0.8825848699216166,0.57191162109375,20%+,fasterrcnn_v2,baseline
+127,320,1,Ancylostoma Spp,0,,0.33482421875,20%+,fasterrcnn_v2,baseline
+130,321,1,Ancylostoma Spp,1,0.9645753623447644,0.1788671875,5–20%,fasterrcnn_v2,baseline
+2,322,6,Schistosoma,1,0.9169118821367426,0.201156005859375,20%+,fasterrcnn_v2,baseline
+2,323,6,Schistosoma,1,0.9030405803370302,0.119072265625,5–20%,fasterrcnn_v2,baseline
+2,324,6,Schistosoma,1,0.9022355187407447,0.09584716796875,5–20%,fasterrcnn_v2,baseline
+66,325,7,Taenia Sp,1,0.936192290149674,0.06180908203125,5–20%,fasterrcnn_v2,baseline
+124,326,5,Hymenolepis,1,0.8427681495251188,0.2583343505859375,20%+,fasterrcnn_v2,baseline
+124,327,5,Hymenolepis,1,0.8819871850822785,0.34625,20%+,fasterrcnn_v2,baseline
+83,328,4,Fasciola Hepatica,1,0.87995569274145,0.11378662109375,5–20%,fasterrcnn_v2,baseline
+83,329,4,Fasciola Hepatica,1,0.9202571168694076,0.12744140625,5–20%,fasterrcnn_v2,baseline
+83,330,4,Fasciola Hepatica,1,0.8965598295261596,0.147568359375,5–20%,fasterrcnn_v2,baseline
+84,331,2,Ascaris Lumbricoides,1,0.8814122749621578,0.070689697265625,5–20%,fasterrcnn_v2,baseline
+109,332,7,Taenia Sp,1,0.8364044146657214,0.0302435302734375,1–5%,fasterrcnn_v2,baseline
+109,333,7,Taenia Sp,1,0.8758774057909189,0.0305474853515625,1–5%,fasterrcnn_v2,baseline
+109,334,7,Taenia Sp,1,0.9052666822981513,0.0290057373046875,1–5%,fasterrcnn_v2,baseline
+92,335,2,Ascaris Lumbricoides,1,0.9203796156493854,0.2048944091796875,20%+,fasterrcnn_v2,baseline
+13,336,6,Schistosoma,1,0.9362188104770156,0.05342529296875,5–20%,fasterrcnn_v2,baseline
+13,337,6,Schistosoma,1,0.9364473835667249,0.06919189453125,5–20%,fasterrcnn_v2,baseline
+13,338,6,Schistosoma,1,0.930178675792392,0.0363922119140625,1–5%,fasterrcnn_v2,baseline
+81,339,7,Taenia Sp,1,0.9175249907057496,0.0688958740234375,5–20%,fasterrcnn_v2,baseline
+81,340,7,Taenia Sp,1,0.9131184157858089,0.06671875,5–20%,fasterrcnn_v2,baseline
+209,341,7,Taenia Sp,1,0.8528343516031458,0.0382464599609375,1–5%,fasterrcnn_v2,baseline
+19,342,2,Ascaris Lumbricoides,1,0.912320625726886,0.069500732421875,5–20%,fasterrcnn_v2,baseline
+105,343,8,Trichuris Trichiura,1,0.8587569216661695,0.028607177734375,1–5%,fasterrcnn_v2,baseline
+105,344,8,Trichuris Trichiura,1,0.9480694570077853,0.025499267578125,1–5%,fasterrcnn_v2,baseline
+105,345,8,Trichuris Trichiura,1,0.9140409298543863,0.023548583984375,1–5%,fasterrcnn_v2,baseline
+105,346,8,Trichuris Trichiura,1,0.8902524747798402,0.0251513671875,1–5%,fasterrcnn_v2,baseline
+105,347,8,Trichuris Trichiura,1,0.8408928365052898,0.027298583984375,1–5%,fasterrcnn_v2,baseline
+105,348,8,Trichuris Trichiura,1,0.9219054955119982,0.0266583251953125,1–5%,fasterrcnn_v2,baseline
+105,349,8,Trichuris Trichiura,1,0.9120162574737969,0.02806396484375,1–5%,fasterrcnn_v2,baseline
+105,350,8,Trichuris Trichiura,1,0.8706277148358759,0.02860107421875,1–5%,fasterrcnn_v2,baseline
+105,351,8,Trichuris Trichiura,1,0.8554392507181589,0.023260498046875,1–5%,fasterrcnn_v2,baseline
+196,352,1,Ancylostoma Spp,1,0.9093034408801035,0.10191650390625,5–20%,fasterrcnn_v2,baseline
+196,353,1,Ancylostoma Spp,1,0.9412635460941601,0.18838623046875,5–20%,fasterrcnn_v2,baseline
+141,354,2,Ascaris Lumbricoides,1,0.744199682327169,0.00685546875,<1%,fasterrcnn_v2,baseline
+198,355,7,Taenia Sp,1,0.9201264511165622,0.34989501953125,20%+,fasterrcnn_v2,baseline
+82,356,4,Fasciola Hepatica,1,0.9013104613408722,0.025806884765625,1–5%,fasterrcnn_v2,baseline
+95,357,2,Ascaris Lumbricoides,1,0.9286908575363381,0.145234375,5–20%,fasterrcnn_v2,baseline
+147,358,1,Ancylostoma Spp,1,0.8512055565272902,0.02194091796875,1–5%,fasterrcnn_v2,baseline
+147,359,1,Ancylostoma Spp,1,0.7708323903634848,0.027493896484375,1–5%,fasterrcnn_v2,baseline
+6,360,3,Enterobius Vermicularis,1,0.8982295986806114,0.0234375,1–5%,fasterrcnn_v2,baseline
+6,361,1,Ancylostoma Spp,1,0.9662025318374855,0.0685546875,5–20%,fasterrcnn_v2,baseline
+6,362,8,Trichuris Trichiura,1,0.8645616016205425,0.03265869140625,1–5%,fasterrcnn_v2,baseline
+6,363,4,Fasciola Hepatica,1,0.9115245942838635,0.0794384765625,5–20%,fasterrcnn_v2,baseline
+57,364,6,Schistosoma,1,0.8862187417640376,0.112056884765625,5–20%,fasterrcnn_v2,baseline
+57,365,6,Schistosoma,1,0.9516147207361955,0.15318603515625,5–20%,fasterrcnn_v2,baseline
+57,366,6,Schistosoma,1,0.9197369078810315,0.14505615234375,5–20%,fasterrcnn_v2,baseline
+57,367,6,Schistosoma,1,0.9272135321998816,0.124871826171875,5–20%,fasterrcnn_v2,baseline
+57,368,6,Schistosoma,1,0.8813308273522078,0.13269775390625,5–20%,fasterrcnn_v2,baseline
+182,369,1,Ancylostoma Spp,1,0.9545582017039523,0.5759088134765625,20%+,fasterrcnn_v2,baseline
+25,370,2,Ascaris Lumbricoides,0,,0.3882568359375,20%+,fasterrcnn_v2,baseline
+142,371,6,Schistosoma,1,0.9363373131272644,0.2597802734375,20%+,fasterrcnn_v2,baseline
+186,372,3,Enterobius Vermicularis,1,0.9437465981915114,0.060849609375,5–20%,fasterrcnn_v2,baseline
+24,373,7,Taenia Sp,1,0.9369637295828216,0.14853515625,5–20%,fasterrcnn_v2,baseline
+27,374,5,Hymenolepis,1,0.9319286233108954,0.64090576171875,20%+,fasterrcnn_v2,baseline
+113,375,3,Enterobius Vermicularis,1,0.9375553579905835,0.01922607421875,1–5%,fasterrcnn_v2,baseline
+113,376,3,Enterobius Vermicularis,1,0.9231230807201443,0.01856689453125,1–5%,fasterrcnn_v2,baseline
+113,377,3,Enterobius Vermicularis,1,0.9393963756471044,0.02021484375,1–5%,fasterrcnn_v2,baseline
+113,378,3,Enterobius Vermicularis,1,0.8773987037657331,0.0165252685546875,1–5%,fasterrcnn_v2,baseline
+113,379,3,Enterobius Vermicularis,1,0.8795393241013242,0.017208251953125,1–5%,fasterrcnn_v2,baseline
+113,380,3,Enterobius Vermicularis,1,0.9081750152565662,0.014945068359375,1–5%,fasterrcnn_v2,baseline
+113,381,3,Enterobius Vermicularis,0,,0.004766845703125,<1%,fasterrcnn_v2,baseline
+113,382,3,Enterobius Vermicularis,1,0.7443814776811339,0.00595703125,<1%,fasterrcnn_v2,baseline
+113,383,3,Enterobius Vermicularis,1,0.9166543982696015,0.0045611572265625,<1%,fasterrcnn_v2,baseline
+113,384,3,Enterobius Vermicularis,1,0.8663870071273398,0.0048248291015625,<1%,fasterrcnn_v2,baseline
+113,385,3,Enterobius Vermicularis,1,0.786131192943171,0.005802001953125,<1%,fasterrcnn_v2,baseline
+113,386,3,Enterobius Vermicularis,1,0.815046673309687,0.004095458984375,<1%,fasterrcnn_v2,baseline
+113,387,3,Enterobius Vermicularis,1,0.8428817411033142,0.0055206298828125,<1%,fasterrcnn_v2,baseline
+113,388,3,Enterobius Vermicularis,1,0.9136832580748186,0.004730224609375,<1%,fasterrcnn_v2,baseline
+51,389,5,Hymenolepis,1,0.9854264255653542,0.4365087890625,20%+,fasterrcnn_v2,baseline
+85,390,4,Fasciola Hepatica,1,0.9512412150875958,0.5822998046875,20%+,fasterrcnn_v2,baseline
+206,391,7,Taenia Sp,1,0.9258074829025992,0.0072216796875,<1%,fasterrcnn_v2,baseline
+73,392,4,Fasciola Hepatica,1,0.911933685189773,0.10107421875,5–20%,fasterrcnn_v2,baseline
+73,393,4,Fasciola Hepatica,1,0.88160529281755,0.0940167236328125,5–20%,fasterrcnn_v2,baseline
+73,394,6,Schistosoma,1,0.8636923515742368,0.0896478271484375,5–20%,fasterrcnn_v2,baseline
+73,395,6,Schistosoma,1,0.8932090371575365,0.078431396484375,5–20%,fasterrcnn_v2,baseline
+73,396,6,Schistosoma,1,0.8866814132732216,0.0599908447265625,5–20%,fasterrcnn_v2,baseline
+214,397,1,Ancylostoma Spp,0,,0.3272003173828125,20%+,fasterrcnn_v2,baseline
+129,398,2,Ascaris Lumbricoides,1,0.9038202604036554,0.0476806640625,1–5%,fasterrcnn_v2,baseline
+107,399,8,Trichuris Trichiura,1,0.8751068422471704,0.31156494140625,20%+,fasterrcnn_v2,baseline
+107,400,8,Trichuris Trichiura,1,0.9291151352913574,0.30091552734375,20%+,fasterrcnn_v2,baseline
+107,401,8,Trichuris Trichiura,0,,0.280634765625,20%+,fasterrcnn_v2,baseline
+210,402,7,Taenia Sp,1,0.89346070281895,0.060150146484375,5–20%,fasterrcnn_v2,baseline
+210,403,7,Taenia Sp,1,0.9169980312765695,0.06802734375,5–20%,fasterrcnn_v2,baseline
+108,404,8,Trichuris Trichiura,1,0.8453841736071719,0.077261962890625,5–20%,fasterrcnn_v2,baseline
+108,405,2,Ascaris Lumbricoides,1,0.9314191778309348,0.073271484375,5–20%,fasterrcnn_v2,baseline
+108,406,2,Ascaris Lumbricoides,1,0.8519175459272825,0.081339111328125,5–20%,fasterrcnn_v2,baseline
+108,407,1,Ancylostoma Spp,1,0.9185172829792846,0.074033203125,5–20%,fasterrcnn_v2,baseline
+108,408,1,Ancylostoma Spp,1,0.8895597602907174,0.09459228515625,5–20%,fasterrcnn_v2,baseline
+192,409,3,Enterobius Vermicularis,1,0.801600562070883,0.046845703125,1–5%,fasterrcnn_v2,baseline
+192,410,3,Enterobius Vermicularis,1,0.8714375789675476,0.0389404296875,1–5%,fasterrcnn_v2,baseline
+192,411,3,Enterobius Vermicularis,1,0.8564054175651921,0.05908203125,5–20%,fasterrcnn_v2,baseline
+192,412,3,Enterobius Vermicularis,1,0.9223710729407745,0.0731689453125,5–20%,fasterrcnn_v2,baseline
+192,413,3,Enterobius Vermicularis,1,0.9568851598991708,0.0505755615234375,5–20%,fasterrcnn_v2,baseline
+192,414,3,Enterobius Vermicularis,1,0.9686741174501036,0.08843994140625,5–20%,fasterrcnn_v2,baseline
+192,415,3,Enterobius Vermicularis,1,0.9592982910369052,0.0539208984375,5–20%,fasterrcnn_v2,baseline
+192,416,3,Enterobius Vermicularis,1,0.9290351047289149,0.0697906494140625,5–20%,fasterrcnn_v2,baseline
+192,417,3,Enterobius Vermicularis,1,0.9727564905363688,0.0601416015625,5–20%,fasterrcnn_v2,baseline
+192,418,3,Enterobius Vermicularis,1,0.8831679546475314,0.08030517578125,5–20%,fasterrcnn_v2,baseline
+192,419,3,Enterobius Vermicularis,1,0.8963693682304735,0.02238037109375,1–5%,fasterrcnn_v2,baseline
+192,420,3,Enterobius Vermicularis,1,0.8768675017576821,0.0903558349609375,5–20%,fasterrcnn_v2,baseline
+192,421,3,Enterobius Vermicularis,1,0.8514581872727849,0.0898114013671875,5–20%,fasterrcnn_v2,baseline
+192,422,3,Enterobius Vermicularis,1,0.9368135818659102,0.096156005859375,5–20%,fasterrcnn_v2,baseline
+192,423,3,Enterobius Vermicularis,1,0.8836104408442975,0.077197265625,5–20%,fasterrcnn_v2,baseline
+192,424,3,Enterobius Vermicularis,1,0.9457230721222251,0.0801220703125,5–20%,fasterrcnn_v2,baseline
+192,425,3,Enterobius Vermicularis,1,0.9382317417583365,0.074542236328125,5–20%,fasterrcnn_v2,baseline
+192,426,3,Enterobius Vermicularis,1,0.8333396651245889,0.068560791015625,5–20%,fasterrcnn_v2,baseline
+192,427,3,Enterobius Vermicularis,1,0.9255136202897617,0.04425048828125,1–5%,fasterrcnn_v2,baseline
+192,428,3,Enterobius Vermicularis,1,0.8939301038201171,0.048797607421875,1–5%,fasterrcnn_v2,baseline
+207,429,5,Hymenolepis,1,0.9196048075353812,0.080859375,5–20%,fasterrcnn_v2,baseline
+104,430,6,Schistosoma,0,,0.030093994140625,1–5%,fasterrcnn_v2,baseline
+177,431,7,Taenia Sp,0,,0.73442138671875,20%+,fasterrcnn_v2,baseline
+138,432,1,Ancylostoma Spp,0,,0.56196533203125,20%+,fasterrcnn_v2,baseline
+163,433,3,Enterobius Vermicularis,1,0.91849339330738,0.1667022705078125,5–20%,fasterrcnn_v2,baseline
+199,434,6,Schistosoma,1,0.9029614933420748,0.3629608154296875,20%+,fasterrcnn_v2,baseline
+18,435,7,Taenia Sp,1,0.9387070654432158,0.3777154541015625,20%+,fasterrcnn_v2,baseline
+8,436,6,Schistosoma,1,0.951960080295272,0.774075927734375,20%+,fasterrcnn_v2,baseline
+17,437,4,Fasciola Hepatica,1,0.9317227438838654,0.20234375,20%+,fasterrcnn_v2,baseline
+67,438,8,Trichuris Trichiura,1,0.8828748913592755,0.06031494140625,5–20%,fasterrcnn_v2,baseline
+67,439,4,Fasciola Hepatica,0,,0.052193603515625,5–20%,fasterrcnn_v2,baseline
+201,440,4,Fasciola Hepatica,1,0.9253472898642023,0.2582421875,20%+,fasterrcnn_v2,baseline
+58,441,6,Schistosoma,1,0.8971228294561545,0.07260009765625,5–20%,fasterrcnn_v2,baseline
+58,442,6,Schistosoma,1,0.8901133210331,0.10134521484375,5–20%,fasterrcnn_v2,baseline
+58,443,6,Schistosoma,1,0.9329146628142572,0.113538818359375,5–20%,fasterrcnn_v2,baseline
+174,444,3,Enterobius Vermicularis,1,0.9604838402133359,0.187652587890625,5–20%,fasterrcnn_v2,baseline
+33,445,5,Hymenolepis,0,,0.028087158203125,1–5%,fasterrcnn_v2,baseline
+140,446,3,Enterobius Vermicularis,1,0.7790962204237499,0.003658447265625,<1%,fasterrcnn_v2,baseline
+167,447,8,Trichuris Trichiura,1,0.8971774124040606,0.0236480712890625,1–5%,fasterrcnn_v2,baseline
+167,448,8,Trichuris Trichiura,1,0.9001425540147114,0.025205078125,1–5%,fasterrcnn_v2,baseline
+157,449,2,Ascaris Lumbricoides,1,0.9741830046981561,0.17163330078125,5–20%,fasterrcnn_v2,baseline
+100,450,5,Hymenolepis,1,0.9439109489506656,0.137386474609375,5–20%,fasterrcnn_v2,baseline
+115,451,1,Ancylostoma Spp,1,0.9598313511179254,0.331494140625,20%+,fasterrcnn_v2,baseline
+205,452,2,Ascaris Lumbricoides,1,0.9454421902806548,0.150390625,5–20%,fasterrcnn_v2,baseline
+145,453,8,Trichuris Trichiura,1,0.9221366511756003,0.0377020263671875,1–5%,fasterrcnn_v2,baseline
+145,454,8,Trichuris Trichiura,1,0.9647441472770224,0.03374267578125,1–5%,fasterrcnn_v2,baseline
+164,455,1,Ancylostoma Spp,1,0.9512411282990316,0.076058349609375,5–20%,fasterrcnn_v2,baseline
+189,456,1,Ancylostoma Spp,1,0.9680227169930564,0.2149212646484375,20%+,fasterrcnn_v2,baseline
+94,457,3,Enterobius Vermicularis,1,0.9178654428696985,0.0272802734375,1–5%,fasterrcnn_v2,baseline
+94,458,3,Enterobius Vermicularis,1,0.9487735978043825,0.0415283203125,1–5%,fasterrcnn_v2,baseline
+94,459,3,Enterobius Vermicularis,1,0.8850391041036639,0.0274932861328125,1–5%,fasterrcnn_v2,baseline
+131,460,5,Hymenolepis,1,0.9261771358762474,0.06701171875,5–20%,fasterrcnn_v2,baseline
+190,1,2,Ascaris Lumbricoides,1,0.9144301045372333,0.00904052734375,<1%,fasterrcnn_v2,copy_paste_augmentation
+187,2,5,Hymenolepis,1,0.9053040487917756,0.1058349609375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+187,3,6,Schistosoma,1,0.9124956907261111,0.0669873046875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+187,4,2,Ascaris Lumbricoides,1,0.9603891113682985,0.157174072265625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+187,5,8,Trichuris Trichiura,0,,0.152578125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+68,6,5,Hymenolepis,1,0.939447021282227,0.2198785400390625,20%+,fasterrcnn_v2,copy_paste_augmentation
+101,7,6,Schistosoma,1,0.9447622414068461,0.474049072265625,20%+,fasterrcnn_v2,copy_paste_augmentation
+170,8,1,Ancylostoma Spp,1,0.9527990934585263,0.5824859619140625,20%+,fasterrcnn_v2,copy_paste_augmentation
+175,9,4,Fasciola Hepatica,1,0.9527767252097419,0.680745849609375,20%+,fasterrcnn_v2,copy_paste_augmentation
+166,10,1,Ancylostoma Spp,0,,0.02627685546875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+166,11,1,Ancylostoma Spp,0,,0.0194464111328125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+166,12,1,Ancylostoma Spp,0,,0.058348388671875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+32,13,3,Enterobius Vermicularis,0,,0.0059814453125,<1%,fasterrcnn_v2,copy_paste_augmentation
+32,14,3,Enterobius Vermicularis,0,,0.00743408203125,<1%,fasterrcnn_v2,copy_paste_augmentation
+32,15,3,Enterobius Vermicularis,0,,0.007232666015625,<1%,fasterrcnn_v2,copy_paste_augmentation
+32,16,3,Enterobius Vermicularis,0,,0.0090777587890625,<1%,fasterrcnn_v2,copy_paste_augmentation
+32,17,3,Enterobius Vermicularis,1,0.868535521489796,0.00908203125,<1%,fasterrcnn_v2,copy_paste_augmentation
+32,18,3,Enterobius Vermicularis,0,,0.0080328369140625,<1%,fasterrcnn_v2,copy_paste_augmentation
+32,19,3,Enterobius Vermicularis,0,,0.007470703125,<1%,fasterrcnn_v2,copy_paste_augmentation
+32,20,3,Enterobius Vermicularis,1,0.8962896115304677,0.00720703125,<1%,fasterrcnn_v2,copy_paste_augmentation
+32,21,3,Enterobius Vermicularis,1,0.9091514110044239,0.0081243896484375,<1%,fasterrcnn_v2,copy_paste_augmentation
+32,22,3,Enterobius Vermicularis,0,,0.003504638671875,<1%,fasterrcnn_v2,copy_paste_augmentation
+32,23,3,Enterobius Vermicularis,1,0.897833644296901,0.00714111328125,<1%,fasterrcnn_v2,copy_paste_augmentation
+29,24,1,Ancylostoma Spp,1,0.9357215491292551,0.0530645751953125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+29,25,1,Ancylostoma Spp,1,0.9741485119310956,0.043828125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+149,26,8,Trichuris Trichiura,1,0.8424402765227392,0.0221484375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+179,27,1,Ancylostoma Spp,1,0.9758916556181854,0.3345703125,20%+,fasterrcnn_v2,copy_paste_augmentation
+90,28,7,Taenia Sp,1,0.8067762791548758,0.02752685546875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+90,29,7,Taenia Sp,1,0.9133604901300045,0.0675372314453125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+162,30,8,Trichuris Trichiura,1,0.8793701072852472,0.23983154296875,20%+,fasterrcnn_v2,copy_paste_augmentation
+78,31,4,Fasciola Hepatica,1,0.9240837785884561,0.0114971923828125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+173,32,8,Trichuris Trichiura,1,0.854751060111666,0.0599853515625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+173,33,4,Fasciola Hepatica,1,0.9504511595376713,0.13494140625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+173,34,2,Ascaris Lumbricoides,1,0.9061331291965848,0.1342578125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+173,35,1,Ancylostoma Spp,1,0.9543428504281568,0.1169219970703125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+173,36,5,Hymenolepis,1,0.9569949714656174,0.142701416015625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+159,37,4,Fasciola Hepatica,1,0.9668718385799766,0.6809619140625,20%+,fasterrcnn_v2,copy_paste_augmentation
+203,38,8,Trichuris Trichiura,0,,0.175760498046875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+203,39,8,Trichuris Trichiura,0,,0.15589599609375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+203,40,8,Trichuris Trichiura,0,,0.1319775390625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+148,41,2,Ascaris Lumbricoides,1,0.9201275074248486,0.0516796875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+55,42,6,Schistosoma,1,0.9507329350277448,0.4109051513671875,20%+,fasterrcnn_v2,copy_paste_augmentation
+128,43,2,Ascaris Lumbricoides,0,,0.024384765625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+128,44,2,Ascaris Lumbricoides,1,0.7355609322346989,0.01313232421875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+59,45,5,Hymenolepis,1,0.9853728726640865,0.1181884765625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+59,46,5,Hymenolepis,1,0.9615922490701995,0.130703125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+15,47,7,Taenia Sp,1,0.9059270675676135,0.0440496826171875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+183,48,5,Hymenolepis,1,0.9399358241657233,0.069521484375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+183,49,5,Hymenolepis,1,0.9403908008194142,0.43789306640625,20%+,fasterrcnn_v2,copy_paste_augmentation
+39,50,5,Hymenolepis,1,0.9269902618798619,0.0340625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+211,51,4,Fasciola Hepatica,1,0.9493534175159439,0.5484197998046875,20%+,fasterrcnn_v2,copy_paste_augmentation
+103,52,7,Taenia Sp,1,0.9466424087389176,0.0467877197265625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+178,53,7,Taenia Sp,1,0.87331260380401,0.031571044921875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+178,54,7,Taenia Sp,1,0.9175518515505638,0.0331353759765625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+194,55,4,Fasciola Hepatica,1,0.893033124846969,0.13177734375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+102,56,6,Schistosoma,1,0.9706367963081542,0.2106439208984375,20%+,fasterrcnn_v2,copy_paste_augmentation
+42,57,7,Taenia Sp,1,0.8715572334081255,0.02880126953125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+42,58,7,Taenia Sp,1,0.8910324721593266,0.03023193359375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+42,59,7,Taenia Sp,1,0.898541061906257,0.024774169921875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+137,60,6,Schistosoma,1,0.8932312035180423,0.3976617431640625,20%+,fasterrcnn_v2,copy_paste_augmentation
+79,61,6,Schistosoma,1,0.9599377868632841,0.255889892578125,20%+,fasterrcnn_v2,copy_paste_augmentation
+152,62,8,Trichuris Trichiura,0,,0.196036376953125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+123,63,6,Schistosoma,1,0.9368337733518736,0.3034686279296875,20%+,fasterrcnn_v2,copy_paste_augmentation
+200,64,6,Schistosoma,1,0.9857471698719347,0.369541015625,20%+,fasterrcnn_v2,copy_paste_augmentation
+21,65,5,Hymenolepis,0,,0.0925,5–20%,fasterrcnn_v2,copy_paste_augmentation
+21,66,5,Hymenolepis,1,0.8789413435128633,0.24171875,20%+,fasterrcnn_v2,copy_paste_augmentation
+120,67,8,Trichuris Trichiura,1,0.9123019046768163,0.03419921875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+120,68,8,Trichuris Trichiura,1,0.8584428095053416,0.0392236328125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+16,69,7,Taenia Sp,1,0.9271180823557544,0.0498046875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+16,70,7,Taenia Sp,1,0.9310641039398622,0.049097900390625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+176,71,5,Hymenolepis,1,0.9691650143312784,0.4356744384765625,20%+,fasterrcnn_v2,copy_paste_augmentation
+135,72,8,Trichuris Trichiura,1,0.8660243750348661,0.065313720703125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+135,73,8,Trichuris Trichiura,1,0.9571654286314587,0.06878662109375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+139,74,3,Enterobius Vermicularis,1,0.7687305366419547,0.011981201171875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+46,75,7,Taenia Sp,1,0.9638617867972361,0.61863037109375,20%+,fasterrcnn_v2,copy_paste_augmentation
+43,76,5,Hymenolepis,1,0.9473770459238198,0.30317138671875,20%+,fasterrcnn_v2,copy_paste_augmentation
+36,77,4,Fasciola Hepatica,1,0.9521976123919482,0.20989990234375,20%+,fasterrcnn_v2,copy_paste_augmentation
+65,78,2,Ascaris Lumbricoides,1,0.9333570656059044,0.05867919921875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+65,79,2,Ascaris Lumbricoides,1,0.9147836690929041,0.0514251708984375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+60,80,4,Fasciola Hepatica,0,,0.170018310546875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+60,81,4,Fasciola Hepatica,0,,0.218880615234375,20%+,fasterrcnn_v2,copy_paste_augmentation
+93,82,5,Hymenolepis,1,0.8535794960918512,0.11857421875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+99,83,5,Hymenolepis,1,0.9582415728198596,0.074974365234375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+116,84,8,Trichuris Trichiura,1,0.9251437003793803,0.05373779296875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+69,85,7,Taenia Sp,1,0.9140433415898195,0.03828125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+91,86,6,Schistosoma,0,,0.0104736328125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+91,87,6,Schistosoma,1,0.8531750189200743,0.0130218505859375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+188,88,6,Schistosoma,1,0.9132345077621602,0.218544921875,20%+,fasterrcnn_v2,copy_paste_augmentation
+188,89,6,Schistosoma,1,0.9496533977524123,0.22844970703125,20%+,fasterrcnn_v2,copy_paste_augmentation
+188,90,6,Schistosoma,1,0.9931020781551786,0.1024853515625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+165,91,6,Schistosoma,1,0.9380095509700183,0.18708251953125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+117,92,8,Trichuris Trichiura,1,0.8978835477650103,0.026904296875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+117,93,8,Trichuris Trichiura,1,0.8417355158021823,0.0346923828125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+117,94,8,Trichuris Trichiura,1,0.8598234786195201,0.0268310546875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+117,95,8,Trichuris Trichiura,1,0.7396905437091554,0.0360302734375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+40,96,4,Fasciola Hepatica,1,0.8786200418573189,0.3105029296875,20%+,fasterrcnn_v2,copy_paste_augmentation
+114,97,2,Ascaris Lumbricoides,1,0.9572287049380794,0.1714703369140625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+114,98,2,Ascaris Lumbricoides,1,0.9295670882757601,0.171875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+62,99,7,Taenia Sp,1,0.8623646926954682,0.02900390625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+3,100,4,Fasciola Hepatica,1,0.926074872852357,0.536923828125,20%+,fasterrcnn_v2,copy_paste_augmentation
+11,101,6,Schistosoma,1,0.9661043755261743,0.04710693359375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+11,102,6,Schistosoma,1,0.8348207756178749,0.0351190185546875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+35,103,2,Ascaris Lumbricoides,1,0.9339733643419325,0.098778076171875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+71,104,4,Fasciola Hepatica,1,0.9683441796645177,0.23906494140625,20%+,fasterrcnn_v2,copy_paste_augmentation
+151,105,6,Schistosoma,0,,0.050810546875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+151,106,6,Schistosoma,0,,0.044073486328125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+31,107,8,Trichuris Trichiura,1,0.8517921729076763,0.02407470703125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+31,108,8,Trichuris Trichiura,1,0.9023820395208401,0.02654296875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+31,109,8,Trichuris Trichiura,1,0.9200783799431281,0.025921630859375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+31,110,8,Trichuris Trichiura,1,0.9221326845798657,0.02618408203125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+31,111,8,Trichuris Trichiura,1,0.8995738284814111,0.024918212890625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+31,112,8,Trichuris Trichiura,1,0.8961738270827172,0.02216796875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+31,113,8,Trichuris Trichiura,1,0.9345714152382376,0.0260693359375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+31,114,8,Trichuris Trichiura,1,0.8520122629911574,0.02583984375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+202,115,6,Schistosoma,1,0.9246052813869823,0.1881536865234375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+202,116,6,Schistosoma,0,,0.17587646484375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+110,117,2,Ascaris Lumbricoides,0,,0.01890380859375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+110,118,2,Ascaris Lumbricoides,0,,0.01732177734375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+110,119,2,Ascaris Lumbricoides,0,,0.018359375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+110,120,2,Ascaris Lumbricoides,1,0.8401418203417362,0.019991455078125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+110,121,2,Ascaris Lumbricoides,0,,0.0199951171875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+110,122,2,Ascaris Lumbricoides,0,,0.02021728515625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+50,123,8,Trichuris Trichiura,1,0.8990895476017712,0.0473681640625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+50,124,8,Trichuris Trichiura,1,0.9765759387158475,0.045426025390625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+134,125,3,Enterobius Vermicularis,1,0.9427442493003609,0.02602294921875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+134,126,3,Enterobius Vermicularis,1,0.8697463601641621,0.02274169921875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+134,127,3,Enterobius Vermicularis,1,0.9029380022286346,0.026533203125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+134,128,3,Enterobius Vermicularis,1,0.9235569643670507,0.028233642578125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+134,129,3,Enterobius Vermicularis,1,0.9111027716021178,0.021654052734375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+134,130,3,Enterobius Vermicularis,1,0.8907713872243862,0.0227960205078125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+213,131,7,Taenia Sp,1,0.9195083050502598,0.0365167236328125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+111,132,8,Trichuris Trichiura,1,0.8634868278392712,0.34318115234375,20%+,fasterrcnn_v2,copy_paste_augmentation
+111,133,8,Trichuris Trichiura,1,0.8830643409613517,0.20534912109375,20%+,fasterrcnn_v2,copy_paste_augmentation
+172,134,2,Ascaris Lumbricoides,1,0.9671271359991521,0.142939453125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+172,135,2,Ascaris Lumbricoides,1,0.9136100093383527,0.16481689453125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+97,136,2,Ascaris Lumbricoides,0,,0.014168701171875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+97,137,2,Ascaris Lumbricoides,0,,0.0095489501953125,<1%,fasterrcnn_v2,copy_paste_augmentation
+171,138,2,Ascaris Lumbricoides,1,0.923346568784846,0.277392578125,20%+,fasterrcnn_v2,copy_paste_augmentation
+155,139,7,Taenia Sp,1,0.8153876098539697,0.13305908203125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+54,140,5,Hymenolepis,1,0.8632308457202647,0.06919189453125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+49,141,2,Ascaris Lumbricoides,1,0.9475451499201177,0.081536865234375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+161,142,6,Schistosoma,0,,0.09354248046875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+87,143,5,Hymenolepis,1,0.8992202534997585,0.11689208984375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+87,144,2,Ascaris Lumbricoides,1,0.8516979857629048,0.0808319091796875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+87,145,1,Ancylostoma Spp,1,0.9215977416395541,0.0788818359375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+87,146,4,Fasciola Hepatica,1,0.889441254257323,0.110421142578125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+87,147,8,Trichuris Trichiura,1,0.9422190448060908,0.050955810546875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+169,148,6,Schistosoma,1,0.6968438299389524,0.027177734375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+169,149,6,Schistosoma,0,,0.022852783203125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+169,150,6,Schistosoma,0,,0.0272216796875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+169,151,6,Schistosoma,0,,0.0136419677734375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+169,152,6,Schistosoma,0,,0.0154083251953125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+169,153,6,Schistosoma,0,,0.0161944580078125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+169,154,6,Schistosoma,1,0.797753032654313,0.0111895751953125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+169,155,6,Schistosoma,1,0.7765582914158995,0.0179010009765625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+169,156,6,Schistosoma,0,,0.0191650390625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+169,157,6,Schistosoma,1,0.8668094427610677,0.022906494140625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+169,158,6,Schistosoma,1,0.8313501326322033,0.0239306640625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+150,159,1,Ancylostoma Spp,1,0.9305682663237904,0.1478668212890625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+185,160,5,Hymenolepis,1,0.9057596702620218,0.05744140625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+61,161,6,Schistosoma,1,0.860854660064358,0.395859375,20%+,fasterrcnn_v2,copy_paste_augmentation
+158,162,8,Trichuris Trichiura,1,0.9418800346164115,0.3311956787109375,20%+,fasterrcnn_v2,copy_paste_augmentation
+208,163,2,Ascaris Lumbricoides,1,0.8536531580961647,0.065511474609375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+160,164,4,Fasciola Hepatica,0,,0.02380615234375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+160,165,4,Fasciola Hepatica,1,0.845370389211524,0.035709228515625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+160,166,4,Fasciola Hepatica,1,0.7755855111104517,0.03787841796875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+160,167,4,Fasciola Hepatica,1,0.8383832275327316,0.0352496337890625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+160,168,4,Fasciola Hepatica,1,0.8256555435062511,0.030712890625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+160,169,4,Fasciola Hepatica,0,,0.0209375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+160,170,4,Fasciola Hepatica,1,0.7994574311787139,0.01240234375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+160,171,4,Fasciola Hepatica,1,0.8096824674490666,0.0132659912109375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+160,172,4,Fasciola Hepatica,1,0.8832555288471401,0.02021484375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+70,173,7,Taenia Sp,1,0.9165582562020975,0.17382568359375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+70,174,7,Taenia Sp,0,,0.184959716796875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+195,175,3,Enterobius Vermicularis,1,0.9081926252730262,0.029693603515625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+195,176,3,Enterobius Vermicularis,1,0.8619526846597462,0.030035400390625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+195,177,3,Enterobius Vermicularis,0,,0.027113037109375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+80,178,6,Schistosoma,1,0.9531613897752997,0.180303955078125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+75,179,6,Schistosoma,1,0.845736302731343,0.31595458984375,20%+,fasterrcnn_v2,copy_paste_augmentation
+184,180,3,Enterobius Vermicularis,1,0.9635419504588314,0.128515625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+184,181,3,Enterobius Vermicularis,1,0.9470601832086587,0.112467041015625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+133,182,5,Hymenolepis,1,0.8156482880125109,0.375087890625,20%+,fasterrcnn_v2,copy_paste_augmentation
+197,183,6,Schistosoma,1,0.9554397232141886,0.3420703125,20%+,fasterrcnn_v2,copy_paste_augmentation
+52,184,5,Hymenolepis,1,0.9491007577707421,0.2054315185546875,20%+,fasterrcnn_v2,copy_paste_augmentation
+0,185,4,Fasciola Hepatica,1,0.8767303799799474,0.0303131103515625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+0,186,4,Fasciola Hepatica,1,0.8554619893243856,0.026484375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+126,187,7,Taenia Sp,1,0.9259602396342484,0.16781005859375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+153,188,8,Trichuris Trichiura,1,0.9144951263990765,0.0177520751953125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+153,189,8,Trichuris Trichiura,1,0.8812217384032436,0.0208953857421875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+74,190,6,Schistosoma,1,0.8693603191636969,0.13736572265625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+146,191,2,Ascaris Lumbricoides,1,0.9527293338389142,0.1206536865234375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+96,192,6,Schistosoma,0,,0.2411279296875,20%+,fasterrcnn_v2,copy_paste_augmentation
+37,193,3,Enterobius Vermicularis,1,0.7548941376573763,0.011495361328125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+204,194,7,Taenia Sp,1,0.855606475353123,0.052430419921875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+204,195,7,Taenia Sp,1,0.936388629379419,0.0504962158203125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+204,196,7,Taenia Sp,1,0.9012653807629866,0.07387939453125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+156,197,1,Ancylostoma Spp,1,0.9845589904014573,0.423984375,20%+,fasterrcnn_v2,copy_paste_augmentation
+156,198,1,Ancylostoma Spp,1,0.9324656667271819,0.314453125,20%+,fasterrcnn_v2,copy_paste_augmentation
+76,199,7,Taenia Sp,1,0.9305625108654885,0.5705908203125,20%+,fasterrcnn_v2,copy_paste_augmentation
+20,200,6,Schistosoma,1,0.9589744743615198,0.5505194091796874,20%+,fasterrcnn_v2,copy_paste_augmentation
+89,201,5,Hymenolepis,1,0.9701469100325768,0.1041015625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+89,202,5,Hymenolepis,1,0.9622554633604222,0.134384765625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+89,203,5,Hymenolepis,1,0.9741992300952753,0.1248126220703125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+9,204,7,Taenia Sp,1,0.8369204228539785,0.017852783203125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+9,205,7,Taenia Sp,1,0.8006394201032901,0.02389892578125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+9,206,7,Taenia Sp,1,0.8902771370776829,0.018614501953125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+9,207,7,Taenia Sp,1,0.8902265371733109,0.01639404296875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+9,208,7,Taenia Sp,1,0.9180819930607068,0.01609375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+9,209,7,Taenia Sp,1,0.9379682644721026,0.017593994140625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+9,210,7,Taenia Sp,0,,0.0180810546875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+9,211,7,Taenia Sp,1,0.8168262330869105,0.01925048828125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+9,212,7,Taenia Sp,1,0.6033186034590976,0.0215234375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+9,213,7,Taenia Sp,1,0.865210389893893,0.017098388671875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+144,214,2,Ascaris Lumbricoides,1,0.9252332909691326,0.096182861328125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+144,215,8,Trichuris Trichiura,1,0.9006123798738992,0.0393475341796875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+212,216,5,Hymenolepis,1,0.9350691767136307,0.16042236328125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+154,217,5,Hymenolepis,1,0.9109584442259825,0.06776123046875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+154,218,5,Hymenolepis,1,0.9230116253713897,0.0359307861328125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+154,219,5,Hymenolepis,1,0.9310039209366724,0.011077880859375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+154,220,5,Hymenolepis,1,0.9111373506975843,0.0217645263671875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+14,221,1,Ancylostoma Spp,1,0.9447659539392838,0.0477349853515625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+28,222,2,Ascaris Lumbricoides,1,0.9089689289511791,0.067974853515625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+168,223,2,Ascaris Lumbricoides,1,0.9361478289824472,0.107059326171875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+47,224,6,Schistosoma,1,0.9525249496129984,0.6976263427734375,20%+,fasterrcnn_v2,copy_paste_augmentation
+45,225,3,Enterobius Vermicularis,1,0.9107754038790875,0.0920465087890625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+10,226,5,Hymenolepis,1,0.9541879733862194,0.251181640625,20%+,fasterrcnn_v2,copy_paste_augmentation
+121,227,1,Ancylostoma Spp,1,0.9066319103459026,0.02329345703125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+191,228,2,Ascaris Lumbricoides,1,0.9082757285660822,0.2396929931640625,20%+,fasterrcnn_v2,copy_paste_augmentation
+56,229,5,Hymenolepis,1,0.9358509189584313,0.27644287109375,20%+,fasterrcnn_v2,copy_paste_augmentation
+12,230,1,Ancylostoma Spp,1,0.9453442832249093,0.0730535888671875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+122,231,1,Ancylostoma Spp,1,0.8713226565935542,0.0109100341796875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+122,232,1,Ancylostoma Spp,1,0.8990034838426283,0.018577880859375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+122,233,1,Ancylostoma Spp,1,0.796922982125017,0.019012451171875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+122,234,7,Taenia Sp,0,,0.0024261474609375,<1%,fasterrcnn_v2,copy_paste_augmentation
+122,235,7,Taenia Sp,0,,0.0031640625,<1%,fasterrcnn_v2,copy_paste_augmentation
+122,236,7,Taenia Sp,1,0.9517941985011981,0.0045501708984375,<1%,fasterrcnn_v2,copy_paste_augmentation
+122,237,7,Taenia Sp,0,,0.004486083984375,<1%,fasterrcnn_v2,copy_paste_augmentation
+122,238,8,Trichuris Trichiura,0,,0.0131671142578125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+122,239,8,Trichuris Trichiura,0,,0.015096435546875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+122,240,8,Trichuris Trichiura,0,,0.0036834716796875,<1%,fasterrcnn_v2,copy_paste_augmentation
+64,241,2,Ascaris Lumbricoides,1,0.9641410748777889,0.123876953125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+30,242,3,Enterobius Vermicularis,1,0.6189409228443656,0.00755859375,<1%,fasterrcnn_v2,copy_paste_augmentation
+193,243,1,Ancylostoma Spp,1,0.9081915472419569,0.1223968505859375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+193,244,1,Ancylostoma Spp,1,0.85089915810811,0.0886456298828125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+193,245,1,Ancylostoma Spp,1,0.8418526363111289,0.14240234375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+193,246,1,Ancylostoma Spp,1,0.8340373321792787,0.05486572265625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+193,247,1,Ancylostoma Spp,0,,0.0517132568359375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+193,248,1,Ancylostoma Spp,1,0.928780104534224,0.10498046875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+38,249,8,Trichuris Trichiura,1,0.9809402433503838,0.182510986328125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+7,250,8,Trichuris Trichiura,1,0.9175536725528365,0.07130126953125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+7,251,5,Hymenolepis,1,0.8504797452116598,0.04410888671875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+7,252,1,Ancylostoma Spp,1,0.8945172880821677,0.070537109375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+7,253,3,Enterobius Vermicularis,0,,0.066171875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+132,254,2,Ascaris Lumbricoides,1,0.9528106821672583,0.1271240234375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+72,255,2,Ascaris Lumbricoides,1,0.9349075914812409,0.0548541259765625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+34,256,8,Trichuris Trichiura,0,,0.0090771484375,<1%,fasterrcnn_v2,copy_paste_augmentation
+34,257,6,Schistosoma,1,0.8246454315519998,0.034398193359375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+34,258,6,Schistosoma,1,0.7362275284491988,0.051361083984375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+34,259,7,Taenia Sp,1,0.7782451357316533,0.011309814453125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+48,260,2,Ascaris Lumbricoides,1,0.9341595925181134,0.4180902099609375,20%+,fasterrcnn_v2,copy_paste_augmentation
+63,261,3,Enterobius Vermicularis,1,0.9212465474685982,0.19622314453125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+63,262,3,Enterobius Vermicularis,1,0.94664510760814,0.21759033203125,20%+,fasterrcnn_v2,copy_paste_augmentation
+23,263,2,Ascaris Lumbricoides,1,0.9604895843038217,0.5288726806640625,20%+,fasterrcnn_v2,copy_paste_augmentation
+44,264,4,Fasciola Hepatica,1,0.9259275616886998,0.1135986328125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+106,265,3,Enterobius Vermicularis,1,0.8980845367839358,0.0744989013671875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+106,266,3,Enterobius Vermicularis,0,,0.0714556884765625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+106,267,3,Enterobius Vermicularis,0,,0.04287841796875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+106,268,3,Enterobius Vermicularis,1,0.8507269846151189,0.04554443359375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+106,269,3,Enterobius Vermicularis,1,0.9176799469789294,0.0666046142578125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+106,270,3,Enterobius Vermicularis,1,0.8556730892946293,0.0567138671875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+106,271,3,Enterobius Vermicularis,1,0.914426769539942,0.068388671875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+106,272,3,Enterobius Vermicularis,1,0.9406817014869485,0.03572265625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+106,273,3,Enterobius Vermicularis,0,,0.04718994140625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+106,274,3,Enterobius Vermicularis,0,,0.07540283203125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+106,275,3,Enterobius Vermicularis,1,0.9264383102197243,0.067479248046875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+106,276,3,Enterobius Vermicularis,1,0.8829865890412836,0.0606591796875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+106,277,3,Enterobius Vermicularis,1,0.8626432620026365,0.0573486328125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+26,278,2,Ascaris Lumbricoides,1,0.9257324786043021,0.108392333984375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+136,279,3,Enterobius Vermicularis,1,0.9647026372152028,0.09333984375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+136,280,3,Enterobius Vermicularis,1,0.9251941202392239,0.0877447509765625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+136,281,3,Enterobius Vermicularis,1,0.9076938989215674,0.0941015625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+22,282,5,Hymenolepis,1,0.8891239570779285,0.04518798828125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+22,283,5,Hymenolepis,1,0.8634537330236466,0.02796875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+88,284,5,Hymenolepis,1,0.9680696118776024,0.050269775390625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+53,285,4,Fasciola Hepatica,1,0.8539769674643719,0.0203753662109375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+53,286,4,Fasciola Hepatica,1,0.9171203783605222,0.022930908203125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+112,287,3,Enterobius Vermicularis,1,0.8482460993961162,0.0130615234375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+112,288,3,Enterobius Vermicularis,1,0.7482638048323432,0.01168212890625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+112,289,3,Enterobius Vermicularis,1,0.7037344176228649,0.0128662109375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+112,290,3,Enterobius Vermicularis,1,0.8301579568518659,0.01415283203125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+112,291,3,Enterobius Vermicularis,1,0.8456373991495029,0.01571044921875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+112,292,3,Enterobius Vermicularis,1,0.9469074996938419,0.01418701171875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+112,293,3,Enterobius Vermicularis,1,0.8690794621722591,0.0141796875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+112,294,3,Enterobius Vermicularis,1,0.8493806184626769,0.01351318359375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+112,295,3,Enterobius Vermicularis,1,0.8467435740451926,0.01328125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+112,296,3,Enterobius Vermicularis,1,0.8105437826166978,0.01016845703125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+112,297,3,Enterobius Vermicularis,1,0.8565187155180047,0.01437255859375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+112,298,3,Enterobius Vermicularis,1,0.8534948575419055,0.01095703125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+112,299,3,Enterobius Vermicularis,1,0.7681301587344612,0.01,1–5%,fasterrcnn_v2,copy_paste_augmentation
+112,300,3,Enterobius Vermicularis,1,0.908581697940428,0.0112109375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+112,301,3,Enterobius Vermicularis,1,0.8722614819557574,0.01628173828125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+112,302,3,Enterobius Vermicularis,1,0.8456963773455027,0.01702880859375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+112,303,3,Enterobius Vermicularis,1,0.8648104265154899,0.01375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+112,304,3,Enterobius Vermicularis,1,0.8329008311918366,0.013095703125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+181,305,2,Ascaris Lumbricoides,1,0.9638265135595628,0.08958740234375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+181,306,2,Ascaris Lumbricoides,1,0.8728665489019416,0.09220947265625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+77,307,6,Schistosoma,0,,0.190064697265625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+180,308,1,Ancylostoma Spp,1,0.9394000433762152,0.11151123046875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+180,309,1,Ancylostoma Spp,0,,0.189437255859375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+41,310,5,Hymenolepis,1,0.925382279801787,0.190255126953125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+1,311,4,Fasciola Hepatica,1,0.8809750250717947,0.08765625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+86,312,5,Hymenolepis,1,0.9590611340257147,0.104359130859375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+125,313,8,Trichuris Trichiura,1,0.9033069256442602,0.05754150390625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+119,314,6,Schistosoma,1,0.9570511051241983,0.16475830078125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+118,315,3,Enterobius Vermicularis,1,0.9256107077450156,0.0620703125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+5,316,1,Ancylostoma Spp,0,,0.544842529296875,20%+,fasterrcnn_v2,copy_paste_augmentation
+98,317,6,Schistosoma,1,0.913247691833822,0.77102783203125,20%+,fasterrcnn_v2,copy_paste_augmentation
+4,318,7,Taenia Sp,1,0.8752265107664029,0.0477960205078125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+143,319,4,Fasciola Hepatica,1,0.9135880751860702,0.57191162109375,20%+,fasterrcnn_v2,copy_paste_augmentation
+127,320,1,Ancylostoma Spp,1,0.9631367850238356,0.33482421875,20%+,fasterrcnn_v2,copy_paste_augmentation
+130,321,1,Ancylostoma Spp,1,0.9345612236325647,0.1788671875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+2,322,6,Schistosoma,1,0.9257559880233298,0.201156005859375,20%+,fasterrcnn_v2,copy_paste_augmentation
+2,323,6,Schistosoma,0,,0.119072265625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+2,324,6,Schistosoma,0,,0.09584716796875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+66,325,7,Taenia Sp,1,0.8988007161668693,0.06180908203125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+124,326,5,Hymenolepis,1,0.8527253413776262,0.2583343505859375,20%+,fasterrcnn_v2,copy_paste_augmentation
+124,327,5,Hymenolepis,1,0.9085638729136963,0.34625,20%+,fasterrcnn_v2,copy_paste_augmentation
+83,328,4,Fasciola Hepatica,1,0.9095026328063307,0.11378662109375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+83,329,4,Fasciola Hepatica,1,0.9253454044027317,0.12744140625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+83,330,4,Fasciola Hepatica,0,,0.147568359375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+84,331,2,Ascaris Lumbricoides,1,0.9278783857764574,0.070689697265625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+109,332,7,Taenia Sp,1,0.7877082940885344,0.0302435302734375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+109,333,7,Taenia Sp,1,0.8505970651482888,0.0305474853515625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+109,334,7,Taenia Sp,1,0.904631649486104,0.0290057373046875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+92,335,2,Ascaris Lumbricoides,1,0.9774013845202443,0.2048944091796875,20%+,fasterrcnn_v2,copy_paste_augmentation
+13,336,6,Schistosoma,1,0.9571100568785934,0.05342529296875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+13,337,6,Schistosoma,1,0.8983319945173879,0.06919189453125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+13,338,6,Schistosoma,1,0.9173449016588273,0.0363922119140625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+81,339,7,Taenia Sp,1,0.9293211535045639,0.0688958740234375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+81,340,7,Taenia Sp,1,0.919959784736612,0.06671875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+209,341,7,Taenia Sp,1,0.877908295819072,0.0382464599609375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+19,342,2,Ascaris Lumbricoides,1,0.9237514249092121,0.069500732421875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+105,343,8,Trichuris Trichiura,1,0.878329549440394,0.028607177734375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+105,344,8,Trichuris Trichiura,1,0.9446531950596482,0.025499267578125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+105,345,8,Trichuris Trichiura,1,0.873827664116273,0.023548583984375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+105,346,8,Trichuris Trichiura,1,0.9006455456144984,0.0251513671875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+105,347,8,Trichuris Trichiura,1,0.9029505783448921,0.027298583984375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+105,348,8,Trichuris Trichiura,1,0.9175982477316732,0.0266583251953125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+105,349,8,Trichuris Trichiura,1,0.8981554356912859,0.02806396484375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+105,350,8,Trichuris Trichiura,1,0.8911907747771781,0.02860107421875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+105,351,8,Trichuris Trichiura,1,0.9207198854027254,0.023260498046875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+196,352,1,Ancylostoma Spp,1,0.9212625669253055,0.10191650390625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+196,353,1,Ancylostoma Spp,1,0.9522794278236739,0.18838623046875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+141,354,2,Ascaris Lumbricoides,0,,0.00685546875,<1%,fasterrcnn_v2,copy_paste_augmentation
+198,355,7,Taenia Sp,1,0.9230559343695475,0.34989501953125,20%+,fasterrcnn_v2,copy_paste_augmentation
+82,356,4,Fasciola Hepatica,1,0.869314623073707,0.025806884765625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+95,357,2,Ascaris Lumbricoides,1,0.9249888623013028,0.145234375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+147,358,1,Ancylostoma Spp,1,0.8072373849858814,0.02194091796875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+147,359,1,Ancylostoma Spp,1,0.7158971288552934,0.027493896484375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+6,360,3,Enterobius Vermicularis,1,0.881630097279874,0.0234375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+6,361,1,Ancylostoma Spp,1,0.9516237599981668,0.0685546875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+6,362,8,Trichuris Trichiura,1,0.9143958535579078,0.03265869140625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+6,363,4,Fasciola Hepatica,1,0.9331040603915643,0.0794384765625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+57,364,6,Schistosoma,1,0.9282761956485746,0.112056884765625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+57,365,6,Schistosoma,1,0.9139699867402263,0.15318603515625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+57,366,6,Schistosoma,1,0.9359003929918279,0.14505615234375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+57,367,6,Schistosoma,1,0.9303259303920233,0.124871826171875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+57,368,6,Schistosoma,1,0.9358591833943607,0.13269775390625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+182,369,1,Ancylostoma Spp,1,0.9416625018341082,0.5759088134765625,20%+,fasterrcnn_v2,copy_paste_augmentation
+25,370,2,Ascaris Lumbricoides,0,,0.3882568359375,20%+,fasterrcnn_v2,copy_paste_augmentation
+142,371,6,Schistosoma,1,0.9423638506252738,0.2597802734375,20%+,fasterrcnn_v2,copy_paste_augmentation
+186,372,3,Enterobius Vermicularis,1,0.9579579987871242,0.060849609375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+24,373,7,Taenia Sp,1,0.9421581470193388,0.14853515625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+27,374,5,Hymenolepis,1,0.9168207218391385,0.64090576171875,20%+,fasterrcnn_v2,copy_paste_augmentation
+113,375,3,Enterobius Vermicularis,1,0.9522507347401235,0.01922607421875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+113,376,3,Enterobius Vermicularis,1,0.9591815362816904,0.01856689453125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+113,377,3,Enterobius Vermicularis,1,0.9435194226141511,0.02021484375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+113,378,3,Enterobius Vermicularis,1,0.9164772783171993,0.0165252685546875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+113,379,3,Enterobius Vermicularis,1,0.8566323774857737,0.017208251953125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+113,380,3,Enterobius Vermicularis,1,0.9143642787060978,0.014945068359375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+113,381,3,Enterobius Vermicularis,0,,0.004766845703125,<1%,fasterrcnn_v2,copy_paste_augmentation
+113,382,3,Enterobius Vermicularis,1,0.5276453471068315,0.00595703125,<1%,fasterrcnn_v2,copy_paste_augmentation
+113,383,3,Enterobius Vermicularis,1,0.908247005798786,0.0045611572265625,<1%,fasterrcnn_v2,copy_paste_augmentation
+113,384,3,Enterobius Vermicularis,1,0.8621213504989497,0.0048248291015625,<1%,fasterrcnn_v2,copy_paste_augmentation
+113,385,3,Enterobius Vermicularis,1,0.8227693533619274,0.005802001953125,<1%,fasterrcnn_v2,copy_paste_augmentation
+113,386,3,Enterobius Vermicularis,1,0.74512347800077,0.004095458984375,<1%,fasterrcnn_v2,copy_paste_augmentation
+113,387,3,Enterobius Vermicularis,1,0.8527355120945135,0.0055206298828125,<1%,fasterrcnn_v2,copy_paste_augmentation
+113,388,3,Enterobius Vermicularis,1,0.9127773637412763,0.004730224609375,<1%,fasterrcnn_v2,copy_paste_augmentation
+51,389,5,Hymenolepis,1,0.9718252793740472,0.4365087890625,20%+,fasterrcnn_v2,copy_paste_augmentation
+85,390,4,Fasciola Hepatica,1,0.9547166190483726,0.5822998046875,20%+,fasterrcnn_v2,copy_paste_augmentation
+206,391,7,Taenia Sp,1,0.8947587054387749,0.0072216796875,<1%,fasterrcnn_v2,copy_paste_augmentation
+73,392,4,Fasciola Hepatica,1,0.8662948472582737,0.10107421875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+73,393,4,Fasciola Hepatica,1,0.8516520699384997,0.0940167236328125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+73,394,6,Schistosoma,1,0.8053353336456969,0.0896478271484375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+73,395,6,Schistosoma,1,0.8846326845767478,0.078431396484375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+73,396,6,Schistosoma,1,0.8563047268086563,0.0599908447265625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+214,397,1,Ancylostoma Spp,1,0.9840035384096666,0.3272003173828125,20%+,fasterrcnn_v2,copy_paste_augmentation
+129,398,2,Ascaris Lumbricoides,0,,0.0476806640625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+107,399,8,Trichuris Trichiura,1,0.9147417372342739,0.31156494140625,20%+,fasterrcnn_v2,copy_paste_augmentation
+107,400,8,Trichuris Trichiura,1,0.9330853644435915,0.30091552734375,20%+,fasterrcnn_v2,copy_paste_augmentation
+107,401,8,Trichuris Trichiura,1,0.9503886022885033,0.280634765625,20%+,fasterrcnn_v2,copy_paste_augmentation
+210,402,7,Taenia Sp,1,0.8608098261341718,0.060150146484375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+210,403,7,Taenia Sp,1,0.9186192851246828,0.06802734375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+108,404,8,Trichuris Trichiura,1,0.7940266498403517,0.077261962890625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+108,405,2,Ascaris Lumbricoides,1,0.9039944445396708,0.073271484375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+108,406,2,Ascaris Lumbricoides,1,0.8653738403535126,0.081339111328125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+108,407,1,Ancylostoma Spp,1,0.9120183556189587,0.074033203125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+108,408,1,Ancylostoma Spp,1,0.8881384721458975,0.09459228515625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+192,409,3,Enterobius Vermicularis,1,0.7951600046855024,0.046845703125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+192,410,3,Enterobius Vermicularis,1,0.8534262397058014,0.0389404296875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+192,411,3,Enterobius Vermicularis,1,0.913317113152081,0.05908203125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+192,412,3,Enterobius Vermicularis,1,0.9308898789451566,0.0731689453125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+192,413,3,Enterobius Vermicularis,1,0.9609384919598433,0.0505755615234375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+192,414,3,Enterobius Vermicularis,1,0.932095779163957,0.08843994140625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+192,415,3,Enterobius Vermicularis,1,0.9505078275181554,0.0539208984375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+192,416,3,Enterobius Vermicularis,1,0.9050309834115052,0.0697906494140625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+192,417,3,Enterobius Vermicularis,1,0.9029622027476871,0.0601416015625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+192,418,3,Enterobius Vermicularis,1,0.8972752595910571,0.08030517578125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+192,419,3,Enterobius Vermicularis,1,0.8991013615321616,0.02238037109375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+192,420,3,Enterobius Vermicularis,1,0.913209367037003,0.0903558349609375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+192,421,3,Enterobius Vermicularis,1,0.8816356591191856,0.0898114013671875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+192,422,3,Enterobius Vermicularis,1,0.968248827729488,0.096156005859375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+192,423,3,Enterobius Vermicularis,1,0.92198681702763,0.077197265625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+192,424,3,Enterobius Vermicularis,1,0.9354348981319128,0.0801220703125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+192,425,3,Enterobius Vermicularis,1,0.9206622282876986,0.074542236328125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+192,426,3,Enterobius Vermicularis,1,0.8899707891781553,0.068560791015625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+192,427,3,Enterobius Vermicularis,1,0.8997108251379368,0.04425048828125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+192,428,3,Enterobius Vermicularis,1,0.9457865802864381,0.048797607421875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+207,429,5,Hymenolepis,1,0.9138397559815199,0.080859375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+104,430,6,Schistosoma,0,,0.030093994140625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+177,431,7,Taenia Sp,1,0.9166017841578635,0.73442138671875,20%+,fasterrcnn_v2,copy_paste_augmentation
+138,432,1,Ancylostoma Spp,0,,0.56196533203125,20%+,fasterrcnn_v2,copy_paste_augmentation
+163,433,3,Enterobius Vermicularis,1,0.9207337668264227,0.1667022705078125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+199,434,6,Schistosoma,1,0.9329180040356151,0.3629608154296875,20%+,fasterrcnn_v2,copy_paste_augmentation
+18,435,7,Taenia Sp,1,0.9331608737970408,0.3777154541015625,20%+,fasterrcnn_v2,copy_paste_augmentation
+8,436,6,Schistosoma,1,0.9334790562111507,0.774075927734375,20%+,fasterrcnn_v2,copy_paste_augmentation
+17,437,4,Fasciola Hepatica,1,0.9394801438588979,0.20234375,20%+,fasterrcnn_v2,copy_paste_augmentation
+67,438,8,Trichuris Trichiura,1,0.9013619750730952,0.06031494140625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+67,439,4,Fasciola Hepatica,0,,0.052193603515625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+201,440,4,Fasciola Hepatica,1,0.9372779498929864,0.2582421875,20%+,fasterrcnn_v2,copy_paste_augmentation
+58,441,6,Schistosoma,1,0.8653873150633608,0.07260009765625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+58,442,6,Schistosoma,0,,0.10134521484375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+58,443,6,Schistosoma,1,0.9589110618381452,0.113538818359375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+174,444,3,Enterobius Vermicularis,1,0.9258697271424478,0.187652587890625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+33,445,5,Hymenolepis,0,,0.028087158203125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+140,446,3,Enterobius Vermicularis,1,0.8170223820833169,0.003658447265625,<1%,fasterrcnn_v2,copy_paste_augmentation
+167,447,8,Trichuris Trichiura,1,0.9720550954713871,0.0236480712890625,1–5%,fasterrcnn_v2,copy_paste_augmentation
+167,448,8,Trichuris Trichiura,1,0.8852235625049514,0.025205078125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+157,449,2,Ascaris Lumbricoides,1,0.9690535726070004,0.17163330078125,5–20%,fasterrcnn_v2,copy_paste_augmentation
+100,450,5,Hymenolepis,1,0.9589729743094406,0.137386474609375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+115,451,1,Ancylostoma Spp,1,0.972643825675102,0.331494140625,20%+,fasterrcnn_v2,copy_paste_augmentation
+205,452,2,Ascaris Lumbricoides,1,0.980099244097158,0.150390625,5–20%,fasterrcnn_v2,copy_paste_augmentation
+145,453,8,Trichuris Trichiura,1,0.9493041905805601,0.0377020263671875,1–5%,fasterrcnn_v2,copy_paste_augmentation
+145,454,8,Trichuris Trichiura,1,0.9094775019958302,0.03374267578125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+164,455,1,Ancylostoma Spp,1,0.9706827525093815,0.076058349609375,5–20%,fasterrcnn_v2,copy_paste_augmentation
+189,456,1,Ancylostoma Spp,1,0.9094912211104139,0.2149212646484375,20%+,fasterrcnn_v2,copy_paste_augmentation
+94,457,3,Enterobius Vermicularis,1,0.854209722350928,0.0272802734375,1–5%,fasterrcnn_v2,copy_paste_augmentation
+94,458,3,Enterobius Vermicularis,1,0.9404841454657216,0.0415283203125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+94,459,3,Enterobius Vermicularis,1,0.8966063474201638,0.0274932861328125,1–5%,fasterrcnn_v2,copy_paste_augmentation
+131,460,5,Hymenolepis,1,0.9398352883529477,0.06701171875,5–20%,fasterrcnn_v2,copy_paste_augmentation
+190,1,2,Ascaris Lumbricoides,1,0.9602571679849764,0.00904052734375,<1%,yolov10s,baseline
+187,2,5,Hymenolepis,1,0.9210610239938135,0.1058349609375,5–20%,yolov10s,baseline
+187,3,6,Schistosoma,0,,0.0669873046875,5–20%,yolov10s,baseline
+187,4,2,Ascaris Lumbricoides,1,0.9795898681823207,0.157174072265625,5–20%,yolov10s,baseline
+187,5,8,Trichuris Trichiura,0,,0.152578125,5–20%,yolov10s,baseline
+68,6,5,Hymenolepis,1,0.9315545745258834,0.2198785400390625,20%+,yolov10s,baseline
+101,7,6,Schistosoma,0,,0.474049072265625,20%+,yolov10s,baseline
+170,8,1,Ancylostoma Spp,1,0.95646360798483,0.5824859619140625,20%+,yolov10s,baseline
+175,9,4,Fasciola Hepatica,1,0.9636727978935593,0.680745849609375,20%+,yolov10s,baseline
+166,10,1,Ancylostoma Spp,0,,0.02627685546875,1–5%,yolov10s,baseline
+166,11,1,Ancylostoma Spp,0,,0.0194464111328125,1–5%,yolov10s,baseline
+166,12,1,Ancylostoma Spp,0,,0.058348388671875,5–20%,yolov10s,baseline
+32,13,3,Enterobius Vermicularis,0,,0.0059814453125,<1%,yolov10s,baseline
+32,14,3,Enterobius Vermicularis,1,0.7840569780306799,0.00743408203125,<1%,yolov10s,baseline
+32,15,3,Enterobius Vermicularis,1,0.8354903826155338,0.007232666015625,<1%,yolov10s,baseline
+32,16,3,Enterobius Vermicularis,0,,0.0090777587890625,<1%,yolov10s,baseline
+32,17,3,Enterobius Vermicularis,1,0.7993016407620375,0.00908203125,<1%,yolov10s,baseline
+32,18,3,Enterobius Vermicularis,0,,0.0080328369140625,<1%,yolov10s,baseline
+32,19,3,Enterobius Vermicularis,0,,0.007470703125,<1%,yolov10s,baseline
+32,20,3,Enterobius Vermicularis,1,0.8544424970521703,0.00720703125,<1%,yolov10s,baseline
+32,21,3,Enterobius Vermicularis,0,,0.0081243896484375,<1%,yolov10s,baseline
+32,22,3,Enterobius Vermicularis,0,,0.003504638671875,<1%,yolov10s,baseline
+32,23,3,Enterobius Vermicularis,1,0.5553518837917973,0.00714111328125,<1%,yolov10s,baseline
+29,24,1,Ancylostoma Spp,1,0.9258789106168864,0.0530645751953125,5–20%,yolov10s,baseline
+29,25,1,Ancylostoma Spp,1,0.9025421551592178,0.043828125,1–5%,yolov10s,baseline
+149,26,8,Trichuris Trichiura,1,0.8090658611581998,0.0221484375,1–5%,yolov10s,baseline
+179,27,1,Ancylostoma Spp,1,0.9776902980396116,0.3345703125,20%+,yolov10s,baseline
+90,28,7,Taenia Sp,1,0.7325393418368042,0.02752685546875,1–5%,yolov10s,baseline
+90,29,7,Taenia Sp,1,0.672846185533695,0.0675372314453125,5–20%,yolov10s,baseline
+162,30,8,Trichuris Trichiura,1,0.8670515427039484,0.23983154296875,20%+,yolov10s,baseline
+78,31,4,Fasciola Hepatica,0,,0.0114971923828125,1–5%,yolov10s,baseline
+173,32,8,Trichuris Trichiura,1,0.8593875840874236,0.0599853515625,5–20%,yolov10s,baseline
+173,33,4,Fasciola Hepatica,1,0.9327627160448592,0.13494140625,5–20%,yolov10s,baseline
+173,34,2,Ascaris Lumbricoides,1,0.9108810933810586,0.1342578125,5–20%,yolov10s,baseline
+173,35,1,Ancylostoma Spp,1,0.9406780724328886,0.1169219970703125,5–20%,yolov10s,baseline
+173,36,5,Hymenolepis,1,0.907303625609953,0.142701416015625,5–20%,yolov10s,baseline
+159,37,4,Fasciola Hepatica,0,,0.6809619140625,20%+,yolov10s,baseline
+203,38,8,Trichuris Trichiura,0,,0.175760498046875,5–20%,yolov10s,baseline
+203,39,8,Trichuris Trichiura,0,,0.15589599609375,5–20%,yolov10s,baseline
+203,40,8,Trichuris Trichiura,0,,0.1319775390625,5–20%,yolov10s,baseline
+148,41,2,Ascaris Lumbricoides,1,0.907354114582214,0.0516796875,5–20%,yolov10s,baseline
+55,42,6,Schistosoma,1,0.8109670787054124,0.4109051513671875,20%+,yolov10s,baseline
+128,43,2,Ascaris Lumbricoides,1,0.9275842678473744,0.024384765625,1–5%,yolov10s,baseline
+128,44,2,Ascaris Lumbricoides,0,,0.01313232421875,1–5%,yolov10s,baseline
+59,45,5,Hymenolepis,1,0.9532111858426229,0.1181884765625,5–20%,yolov10s,baseline
+59,46,5,Hymenolepis,1,0.9746286802118869,0.130703125,5–20%,yolov10s,baseline
+15,47,7,Taenia Sp,1,0.9026897911056196,0.0440496826171875,1–5%,yolov10s,baseline
+183,48,5,Hymenolepis,1,0.9178172263054442,0.069521484375,5–20%,yolov10s,baseline
+183,49,5,Hymenolepis,0,,0.43789306640625,20%+,yolov10s,baseline
+39,50,5,Hymenolepis,1,0.9357578671216203,0.0340625,1–5%,yolov10s,baseline
+211,51,4,Fasciola Hepatica,0,,0.5484197998046875,20%+,yolov10s,baseline
+103,52,7,Taenia Sp,1,0.8618998270309522,0.0467877197265625,1–5%,yolov10s,baseline
+178,53,7,Taenia Sp,1,0.9108243379542773,0.031571044921875,1–5%,yolov10s,baseline
+178,54,7,Taenia Sp,1,0.9100866475605294,0.0331353759765625,1–5%,yolov10s,baseline
+194,55,4,Fasciola Hepatica,1,0.9201251573816567,0.13177734375,5–20%,yolov10s,baseline
+102,56,6,Schistosoma,1,0.9430709634203384,0.2106439208984375,20%+,yolov10s,baseline
+42,57,7,Taenia Sp,1,0.6498175391152673,0.02880126953125,1–5%,yolov10s,baseline
+42,58,7,Taenia Sp,1,0.8881754655351158,0.03023193359375,1–5%,yolov10s,baseline
+42,59,7,Taenia Sp,1,0.8560630754400687,0.024774169921875,1–5%,yolov10s,baseline
+137,60,6,Schistosoma,1,0.8782178001636824,0.3976617431640625,20%+,yolov10s,baseline
+79,61,6,Schistosoma,1,0.9616118410829476,0.255889892578125,20%+,yolov10s,baseline
+152,62,8,Trichuris Trichiura,0,,0.196036376953125,5–20%,yolov10s,baseline
+123,63,6,Schistosoma,0,,0.3034686279296875,20%+,yolov10s,baseline
+200,64,6,Schistosoma,1,0.920159835512927,0.369541015625,20%+,yolov10s,baseline
+21,65,5,Hymenolepis,0,,0.0925,5–20%,yolov10s,baseline
+21,66,5,Hymenolepis,1,0.7614913136295066,0.24171875,20%+,yolov10s,baseline
+120,67,8,Trichuris Trichiura,1,0.9146269038060251,0.03419921875,1–5%,yolov10s,baseline
+120,68,8,Trichuris Trichiura,1,0.8842951974992246,0.0392236328125,1–5%,yolov10s,baseline
+16,69,7,Taenia Sp,1,0.9546639913999281,0.0498046875,1–5%,yolov10s,baseline
+16,70,7,Taenia Sp,1,0.9095417090114347,0.049097900390625,1–5%,yolov10s,baseline
+176,71,5,Hymenolepis,1,0.9716099836670842,0.4356744384765625,20%+,yolov10s,baseline
+135,72,8,Trichuris Trichiura,1,0.8529219044540445,0.065313720703125,5–20%,yolov10s,baseline
+135,73,8,Trichuris Trichiura,1,0.9741267988286724,0.06878662109375,5–20%,yolov10s,baseline
+139,74,3,Enterobius Vermicularis,1,0.8131261062507402,0.011981201171875,1–5%,yolov10s,baseline
+46,75,7,Taenia Sp,1,0.9605732704737554,0.61863037109375,20%+,yolov10s,baseline
+43,76,5,Hymenolepis,1,0.9255241992097822,0.30317138671875,20%+,yolov10s,baseline
+36,77,4,Fasciola Hepatica,1,0.9284505605904028,0.20989990234375,20%+,yolov10s,baseline
+65,78,2,Ascaris Lumbricoides,1,0.9413708293993429,0.05867919921875,5–20%,yolov10s,baseline
+65,79,2,Ascaris Lumbricoides,1,0.9510934499549971,0.0514251708984375,5–20%,yolov10s,baseline
+60,80,4,Fasciola Hepatica,0,,0.170018310546875,5–20%,yolov10s,baseline
+60,81,4,Fasciola Hepatica,0,,0.218880615234375,20%+,yolov10s,baseline
+93,82,5,Hymenolepis,1,0.8867689289647657,0.11857421875,5–20%,yolov10s,baseline
+99,83,5,Hymenolepis,1,0.9393943998072575,0.074974365234375,5–20%,yolov10s,baseline
+116,84,8,Trichuris Trichiura,1,0.9445111780437109,0.05373779296875,5–20%,yolov10s,baseline
+69,85,7,Taenia Sp,1,0.8524120840160873,0.03828125,1–5%,yolov10s,baseline
+91,86,6,Schistosoma,0,,0.0104736328125,1–5%,yolov10s,baseline
+91,87,6,Schistosoma,0,,0.0130218505859375,1–5%,yolov10s,baseline
+188,88,6,Schistosoma,1,0.927381757867355,0.218544921875,20%+,yolov10s,baseline
+188,89,6,Schistosoma,1,0.955447160145759,0.22844970703125,20%+,yolov10s,baseline
+188,90,6,Schistosoma,1,0.9542366021265406,0.1024853515625,5–20%,yolov10s,baseline
+165,91,6,Schistosoma,1,0.9328758533502556,0.18708251953125,5–20%,yolov10s,baseline
+117,92,8,Trichuris Trichiura,1,0.7177680399781661,0.026904296875,1–5%,yolov10s,baseline
+117,93,8,Trichuris Trichiura,1,0.7570057135051736,0.0346923828125,1–5%,yolov10s,baseline
+117,94,8,Trichuris Trichiura,1,0.9184899240328774,0.0268310546875,1–5%,yolov10s,baseline
+117,95,8,Trichuris Trichiura,1,0.8049336338685391,0.0360302734375,1–5%,yolov10s,baseline
+40,96,4,Fasciola Hepatica,1,0.8561004984355713,0.3105029296875,20%+,yolov10s,baseline
+114,97,2,Ascaris Lumbricoides,1,0.934844869120412,0.1714703369140625,5–20%,yolov10s,baseline
+114,98,2,Ascaris Lumbricoides,1,0.9080593226414171,0.171875,5–20%,yolov10s,baseline
+62,99,7,Taenia Sp,1,0.8357866073910608,0.02900390625,1–5%,yolov10s,baseline
+3,100,4,Fasciola Hepatica,0,,0.536923828125,20%+,yolov10s,baseline
+11,101,6,Schistosoma,1,0.8849093714352103,0.04710693359375,1–5%,yolov10s,baseline
+11,102,6,Schistosoma,0,,0.0351190185546875,1–5%,yolov10s,baseline
+35,103,2,Ascaris Lumbricoides,1,0.932003894411247,0.098778076171875,5–20%,yolov10s,baseline
+71,104,4,Fasciola Hepatica,1,0.9527457932576261,0.23906494140625,20%+,yolov10s,baseline
+151,105,6,Schistosoma,0,,0.050810546875,5–20%,yolov10s,baseline
+151,106,6,Schistosoma,0,,0.044073486328125,1–5%,yolov10s,baseline
+31,107,8,Trichuris Trichiura,1,0.9135814703014963,0.02407470703125,1–5%,yolov10s,baseline
+31,108,8,Trichuris Trichiura,1,0.8582208071115093,0.02654296875,1–5%,yolov10s,baseline
+31,109,8,Trichuris Trichiura,1,0.8476488916191636,0.025921630859375,1–5%,yolov10s,baseline
+31,110,8,Trichuris Trichiura,1,0.8968717988678648,0.02618408203125,1–5%,yolov10s,baseline
+31,111,8,Trichuris Trichiura,1,0.8467323745706691,0.024918212890625,1–5%,yolov10s,baseline
+31,112,8,Trichuris Trichiura,1,0.8441627280857573,0.02216796875,1–5%,yolov10s,baseline
+31,113,8,Trichuris Trichiura,1,0.8181528661195274,0.0260693359375,1–5%,yolov10s,baseline
+31,114,8,Trichuris Trichiura,1,0.8958063307608163,0.02583984375,1–5%,yolov10s,baseline
+202,115,6,Schistosoma,1,0.919768555711798,0.1881536865234375,5–20%,yolov10s,baseline
+202,116,6,Schistosoma,0,,0.17587646484375,5–20%,yolov10s,baseline
+110,117,2,Ascaris Lumbricoides,0,,0.01890380859375,1–5%,yolov10s,baseline
+110,118,2,Ascaris Lumbricoides,0,,0.01732177734375,1–5%,yolov10s,baseline
+110,119,2,Ascaris Lumbricoides,0,,0.018359375,1–5%,yolov10s,baseline
+110,120,2,Ascaris Lumbricoides,0,,0.019991455078125,1–5%,yolov10s,baseline
+110,121,2,Ascaris Lumbricoides,0,,0.0199951171875,1–5%,yolov10s,baseline
+110,122,2,Ascaris Lumbricoides,0,,0.02021728515625,1–5%,yolov10s,baseline
+50,123,8,Trichuris Trichiura,1,0.9301843991095019,0.0473681640625,1–5%,yolov10s,baseline
+50,124,8,Trichuris Trichiura,1,0.9498131642946775,0.045426025390625,1–5%,yolov10s,baseline
+134,125,3,Enterobius Vermicularis,1,0.9188802221839063,0.02602294921875,1–5%,yolov10s,baseline
+134,126,3,Enterobius Vermicularis,1,0.9082892423831108,0.02274169921875,1–5%,yolov10s,baseline
+134,127,3,Enterobius Vermicularis,1,0.9179270519606837,0.026533203125,1–5%,yolov10s,baseline
+134,128,3,Enterobius Vermicularis,1,0.8945486894849206,0.028233642578125,1–5%,yolov10s,baseline
+134,129,3,Enterobius Vermicularis,1,0.8832053866730192,0.021654052734375,1–5%,yolov10s,baseline
+134,130,3,Enterobius Vermicularis,1,0.8448291890903529,0.0227960205078125,1–5%,yolov10s,baseline
+213,131,7,Taenia Sp,1,0.9277456827886167,0.0365167236328125,1–5%,yolov10s,baseline
+111,132,8,Trichuris Trichiura,1,0.8725759783006781,0.34318115234375,20%+,yolov10s,baseline
+111,133,8,Trichuris Trichiura,1,0.9182196863184212,0.20534912109375,20%+,yolov10s,baseline
+172,134,2,Ascaris Lumbricoides,1,0.8920366645500415,0.142939453125,5–20%,yolov10s,baseline
+172,135,2,Ascaris Lumbricoides,1,0.896732033950982,0.16481689453125,5–20%,yolov10s,baseline
+97,136,2,Ascaris Lumbricoides,0,,0.014168701171875,1–5%,yolov10s,baseline
+97,137,2,Ascaris Lumbricoides,0,,0.0095489501953125,<1%,yolov10s,baseline
+171,138,2,Ascaris Lumbricoides,0,,0.277392578125,20%+,yolov10s,baseline
+155,139,7,Taenia Sp,1,0.8354191955180708,0.13305908203125,5–20%,yolov10s,baseline
+54,140,5,Hymenolepis,0,,0.06919189453125,5–20%,yolov10s,baseline
+49,141,2,Ascaris Lumbricoides,1,0.9081084676330122,0.081536865234375,5–20%,yolov10s,baseline
+161,142,6,Schistosoma,0,,0.09354248046875,5–20%,yolov10s,baseline
+87,143,5,Hymenolepis,1,0.894628472857502,0.11689208984375,5–20%,yolov10s,baseline
+87,144,2,Ascaris Lumbricoides,1,0.7953216215461396,0.0808319091796875,5–20%,yolov10s,baseline
+87,145,1,Ancylostoma Spp,1,0.9478244361185865,0.0788818359375,5–20%,yolov10s,baseline
+87,146,4,Fasciola Hepatica,1,0.9246725511825081,0.110421142578125,5–20%,yolov10s,baseline
+87,147,8,Trichuris Trichiura,1,0.9336722247743714,0.050955810546875,5–20%,yolov10s,baseline
+169,148,6,Schistosoma,0,,0.027177734375,1–5%,yolov10s,baseline
+169,149,6,Schistosoma,0,,0.022852783203125,1–5%,yolov10s,baseline
+169,150,6,Schistosoma,0,,0.0272216796875,1–5%,yolov10s,baseline
+169,151,6,Schistosoma,0,,0.0136419677734375,1–5%,yolov10s,baseline
+169,152,6,Schistosoma,0,,0.0154083251953125,1–5%,yolov10s,baseline
+169,153,6,Schistosoma,0,,0.0161944580078125,1–5%,yolov10s,baseline
+169,154,6,Schistosoma,0,,0.0111895751953125,1–5%,yolov10s,baseline
+169,155,6,Schistosoma,0,,0.0179010009765625,1–5%,yolov10s,baseline
+169,156,6,Schistosoma,0,,0.0191650390625,1–5%,yolov10s,baseline
+169,157,6,Schistosoma,0,,0.022906494140625,1–5%,yolov10s,baseline
+169,158,6,Schistosoma,0,,0.0239306640625,1–5%,yolov10s,baseline
+150,159,1,Ancylostoma Spp,1,0.9194263815430496,0.1478668212890625,5–20%,yolov10s,baseline
+185,160,5,Hymenolepis,1,0.961993070982405,0.05744140625,5–20%,yolov10s,baseline
+61,161,6,Schistosoma,1,0.8290885018826433,0.395859375,20%+,yolov10s,baseline
+158,162,8,Trichuris Trichiura,1,0.9720987766401981,0.3311956787109375,20%+,yolov10s,baseline
+208,163,2,Ascaris Lumbricoides,1,0.8721295154176444,0.065511474609375,5–20%,yolov10s,baseline
+160,164,4,Fasciola Hepatica,0,,0.02380615234375,1–5%,yolov10s,baseline
+160,165,4,Fasciola Hepatica,1,0.8637144622967193,0.035709228515625,1–5%,yolov10s,baseline
+160,166,4,Fasciola Hepatica,1,0.7285852849867664,0.03787841796875,1–5%,yolov10s,baseline
+160,167,4,Fasciola Hepatica,1,0.8076514773743071,0.0352496337890625,1–5%,yolov10s,baseline
+160,168,4,Fasciola Hepatica,1,0.8166456496446849,0.030712890625,1–5%,yolov10s,baseline
+160,169,4,Fasciola Hepatica,0,,0.0209375,1–5%,yolov10s,baseline
+160,170,4,Fasciola Hepatica,0,,0.01240234375,1–5%,yolov10s,baseline
+160,171,4,Fasciola Hepatica,0,,0.0132659912109375,1–5%,yolov10s,baseline
+160,172,4,Fasciola Hepatica,0,,0.02021484375,1–5%,yolov10s,baseline
+70,173,7,Taenia Sp,0,,0.17382568359375,5–20%,yolov10s,baseline
+70,174,7,Taenia Sp,0,,0.184959716796875,5–20%,yolov10s,baseline
+195,175,3,Enterobius Vermicularis,1,0.9441328623842331,0.029693603515625,1–5%,yolov10s,baseline
+195,176,3,Enterobius Vermicularis,0,,0.030035400390625,1–5%,yolov10s,baseline
+195,177,3,Enterobius Vermicularis,0,,0.027113037109375,1–5%,yolov10s,baseline
+80,178,6,Schistosoma,1,0.9402927234929174,0.180303955078125,5–20%,yolov10s,baseline
+75,179,6,Schistosoma,1,0.8983330653641928,0.31595458984375,20%+,yolov10s,baseline
+184,180,3,Enterobius Vermicularis,1,0.8983156967733091,0.128515625,5–20%,yolov10s,baseline
+184,181,3,Enterobius Vermicularis,1,0.9437120837613608,0.112467041015625,5–20%,yolov10s,baseline
+133,182,5,Hymenolepis,1,0.7965076432952465,0.375087890625,20%+,yolov10s,baseline
+197,183,6,Schistosoma,1,0.9160278861401167,0.3420703125,20%+,yolov10s,baseline
+52,184,5,Hymenolepis,0,,0.2054315185546875,20%+,yolov10s,baseline
+0,185,4,Fasciola Hepatica,1,0.8748515730887356,0.0303131103515625,1–5%,yolov10s,baseline
+0,186,4,Fasciola Hepatica,1,0.8885812307947456,0.026484375,1–5%,yolov10s,baseline
+126,187,7,Taenia Sp,1,0.9617710732274466,0.16781005859375,5–20%,yolov10s,baseline
+153,188,8,Trichuris Trichiura,1,0.847501137585778,0.0177520751953125,1–5%,yolov10s,baseline
+153,189,8,Trichuris Trichiura,1,0.9662819201806149,0.0208953857421875,1–5%,yolov10s,baseline
+74,190,6,Schistosoma,1,0.8227093339395408,0.13736572265625,5–20%,yolov10s,baseline
+146,191,2,Ascaris Lumbricoides,1,0.9624868225258615,0.1206536865234375,5–20%,yolov10s,baseline
+96,192,6,Schistosoma,0,,0.2411279296875,20%+,yolov10s,baseline
+37,193,3,Enterobius Vermicularis,1,0.8349723910257527,0.011495361328125,1–5%,yolov10s,baseline
+204,194,7,Taenia Sp,1,0.8713537569660716,0.052430419921875,5–20%,yolov10s,baseline
+204,195,7,Taenia Sp,1,0.8911597631040211,0.0504962158203125,5–20%,yolov10s,baseline
+204,196,7,Taenia Sp,1,0.8877802606402475,0.07387939453125,5–20%,yolov10s,baseline
+156,197,1,Ancylostoma Spp,0,,0.423984375,20%+,yolov10s,baseline
+156,198,1,Ancylostoma Spp,1,0.9780427584356147,0.314453125,20%+,yolov10s,baseline
+76,199,7,Taenia Sp,0,,0.5705908203125,20%+,yolov10s,baseline
+20,200,6,Schistosoma,1,0.9610118823275692,0.5505194091796874,20%+,yolov10s,baseline
+89,201,5,Hymenolepis,1,0.9457515721436447,0.1041015625,5–20%,yolov10s,baseline
+89,202,5,Hymenolepis,1,0.9539369323703238,0.134384765625,5–20%,yolov10s,baseline
+89,203,5,Hymenolepis,1,0.9646063848647958,0.1248126220703125,5–20%,yolov10s,baseline
+9,204,7,Taenia Sp,1,0.8404230489519654,0.017852783203125,1–5%,yolov10s,baseline
+9,205,7,Taenia Sp,1,0.7756698075442126,0.02389892578125,1–5%,yolov10s,baseline
+9,206,7,Taenia Sp,1,0.8562590489422899,0.018614501953125,1–5%,yolov10s,baseline
+9,207,7,Taenia Sp,1,0.7665898750737096,0.01639404296875,1–5%,yolov10s,baseline
+9,208,7,Taenia Sp,1,0.9165245190927043,0.01609375,1–5%,yolov10s,baseline
+9,209,7,Taenia Sp,1,0.8951106998218408,0.017593994140625,1–5%,yolov10s,baseline
+9,210,7,Taenia Sp,0,,0.0180810546875,1–5%,yolov10s,baseline
+9,211,7,Taenia Sp,1,0.9238013326296853,0.01925048828125,1–5%,yolov10s,baseline
+9,212,7,Taenia Sp,1,0.5476553911144351,0.0215234375,1–5%,yolov10s,baseline
+9,213,7,Taenia Sp,0,,0.017098388671875,1–5%,yolov10s,baseline
+144,214,2,Ascaris Lumbricoides,1,0.9606853493721663,0.096182861328125,5–20%,yolov10s,baseline
+144,215,8,Trichuris Trichiura,1,0.8384214602910932,0.0393475341796875,1–5%,yolov10s,baseline
+212,216,5,Hymenolepis,1,0.92907626516802,0.16042236328125,5–20%,yolov10s,baseline
+154,217,5,Hymenolepis,1,0.9032383658826096,0.06776123046875,5–20%,yolov10s,baseline
+154,218,5,Hymenolepis,1,0.8794669550907308,0.0359307861328125,1–5%,yolov10s,baseline
+154,219,5,Hymenolepis,0,,0.011077880859375,1–5%,yolov10s,baseline
+154,220,5,Hymenolepis,1,0.9070604266967212,0.0217645263671875,1–5%,yolov10s,baseline
+14,221,1,Ancylostoma Spp,1,0.8954938903763003,0.0477349853515625,1–5%,yolov10s,baseline
+28,222,2,Ascaris Lumbricoides,1,0.9105678415101285,0.067974853515625,5–20%,yolov10s,baseline
+168,223,2,Ascaris Lumbricoides,1,0.9146616476402405,0.107059326171875,5–20%,yolov10s,baseline
+47,224,6,Schistosoma,1,0.973841436344571,0.6976263427734375,20%+,yolov10s,baseline
+45,225,3,Enterobius Vermicularis,1,0.9158452081122708,0.0920465087890625,5–20%,yolov10s,baseline
+10,226,5,Hymenolepis,1,0.9574859828950164,0.251181640625,20%+,yolov10s,baseline
+121,227,1,Ancylostoma Spp,0,,0.02329345703125,1–5%,yolov10s,baseline
+191,228,2,Ascaris Lumbricoides,1,0.9176011289813732,0.2396929931640625,20%+,yolov10s,baseline
+56,229,5,Hymenolepis,1,0.9475251787475392,0.27644287109375,20%+,yolov10s,baseline
+12,230,1,Ancylostoma Spp,1,0.9616034874858866,0.0730535888671875,5–20%,yolov10s,baseline
+122,231,1,Ancylostoma Spp,0,,0.0109100341796875,1–5%,yolov10s,baseline
+122,232,1,Ancylostoma Spp,1,0.8879966920615352,0.018577880859375,1–5%,yolov10s,baseline
+122,233,1,Ancylostoma Spp,1,0.8277801459429571,0.019012451171875,1–5%,yolov10s,baseline
+122,234,7,Taenia Sp,0,,0.0024261474609375,<1%,yolov10s,baseline
+122,235,7,Taenia Sp,0,,0.0031640625,<1%,yolov10s,baseline
+122,236,7,Taenia Sp,1,0.8533949859102651,0.0045501708984375,<1%,yolov10s,baseline
+122,237,7,Taenia Sp,0,,0.004486083984375,<1%,yolov10s,baseline
+122,238,8,Trichuris Trichiura,1,0.807529188365366,0.0131671142578125,1–5%,yolov10s,baseline
+122,239,8,Trichuris Trichiura,0,,0.015096435546875,1–5%,yolov10s,baseline
+122,240,8,Trichuris Trichiura,0,,0.0036834716796875,<1%,yolov10s,baseline
+64,241,2,Ascaris Lumbricoides,1,0.9060054153463868,0.123876953125,5–20%,yolov10s,baseline
+30,242,3,Enterobius Vermicularis,1,0.7632961926800717,0.00755859375,<1%,yolov10s,baseline
+193,243,1,Ancylostoma Spp,1,0.9193036495749053,0.1223968505859375,5–20%,yolov10s,baseline
+193,244,1,Ancylostoma Spp,1,0.8705651282879833,0.0886456298828125,5–20%,yolov10s,baseline
+193,245,1,Ancylostoma Spp,1,0.8896833422007795,0.14240234375,5–20%,yolov10s,baseline
+193,246,1,Ancylostoma Spp,0,,0.05486572265625,5–20%,yolov10s,baseline
+193,247,1,Ancylostoma Spp,0,,0.0517132568359375,5–20%,yolov10s,baseline
+193,248,1,Ancylostoma Spp,1,0.9357149876618357,0.10498046875,5–20%,yolov10s,baseline
+38,249,8,Trichuris Trichiura,1,0.9612393037979005,0.182510986328125,5–20%,yolov10s,baseline
+7,250,8,Trichuris Trichiura,1,0.8936070517449815,0.07130126953125,5–20%,yolov10s,baseline
+7,251,5,Hymenolepis,1,0.8354028669651065,0.04410888671875,1–5%,yolov10s,baseline
+7,252,1,Ancylostoma Spp,0,,0.070537109375,5–20%,yolov10s,baseline
+7,253,3,Enterobius Vermicularis,0,,0.066171875,5–20%,yolov10s,baseline
+132,254,2,Ascaris Lumbricoides,1,0.9769356088344457,0.1271240234375,5–20%,yolov10s,baseline
+72,255,2,Ascaris Lumbricoides,1,0.8991176407316946,0.0548541259765625,5–20%,yolov10s,baseline
+34,256,8,Trichuris Trichiura,0,,0.0090771484375,<1%,yolov10s,baseline
+34,257,6,Schistosoma,1,0.8654906177389713,0.034398193359375,1–5%,yolov10s,baseline
+34,258,6,Schistosoma,1,0.8509897361447193,0.051361083984375,5–20%,yolov10s,baseline
+34,259,7,Taenia Sp,1,0.8494270817661649,0.011309814453125,1–5%,yolov10s,baseline
+48,260,2,Ascaris Lumbricoides,1,0.8975959972296046,0.4180902099609375,20%+,yolov10s,baseline
+63,261,3,Enterobius Vermicularis,1,0.9339575414608283,0.19622314453125,5–20%,yolov10s,baseline
+63,262,3,Enterobius Vermicularis,1,0.9475015470273688,0.21759033203125,20%+,yolov10s,baseline
+23,263,2,Ascaris Lumbricoides,0,,0.5288726806640625,20%+,yolov10s,baseline
+44,264,4,Fasciola Hepatica,1,0.9424426875750711,0.1135986328125,5–20%,yolov10s,baseline
+106,265,3,Enterobius Vermicularis,1,0.9140023758648727,0.0744989013671875,5–20%,yolov10s,baseline
+106,266,3,Enterobius Vermicularis,1,0.8966490543047284,0.0714556884765625,5–20%,yolov10s,baseline
+106,267,3,Enterobius Vermicularis,0,,0.04287841796875,1–5%,yolov10s,baseline
+106,268,3,Enterobius Vermicularis,0,,0.04554443359375,1–5%,yolov10s,baseline
+106,269,3,Enterobius Vermicularis,0,,0.0666046142578125,5–20%,yolov10s,baseline
+106,270,3,Enterobius Vermicularis,0,,0.0567138671875,5–20%,yolov10s,baseline
+106,271,3,Enterobius Vermicularis,1,0.9431723933015952,0.068388671875,5–20%,yolov10s,baseline
+106,272,3,Enterobius Vermicularis,1,0.9327597632553638,0.03572265625,1–5%,yolov10s,baseline
+106,273,3,Enterobius Vermicularis,0,,0.04718994140625,1–5%,yolov10s,baseline
+106,274,3,Enterobius Vermicularis,1,0.9270192905627334,0.07540283203125,5–20%,yolov10s,baseline
+106,275,3,Enterobius Vermicularis,1,0.8913856861548265,0.067479248046875,5–20%,yolov10s,baseline
+106,276,3,Enterobius Vermicularis,0,,0.0606591796875,5–20%,yolov10s,baseline
+106,277,3,Enterobius Vermicularis,1,0.8247782941137964,0.0573486328125,5–20%,yolov10s,baseline
+26,278,2,Ascaris Lumbricoides,1,0.9275137643851901,0.108392333984375,5–20%,yolov10s,baseline
+136,279,3,Enterobius Vermicularis,1,0.9549696398519698,0.09333984375,5–20%,yolov10s,baseline
+136,280,3,Enterobius Vermicularis,1,0.9171762525155642,0.0877447509765625,5–20%,yolov10s,baseline
+136,281,3,Enterobius Vermicularis,1,0.8694842940656503,0.0941015625,5–20%,yolov10s,baseline
+22,282,5,Hymenolepis,1,0.9644917002736358,0.04518798828125,1–5%,yolov10s,baseline
+22,283,5,Hymenolepis,1,0.8563552670043497,0.02796875,1–5%,yolov10s,baseline
+88,284,5,Hymenolepis,1,0.8723128034604233,0.050269775390625,5–20%,yolov10s,baseline
+53,285,4,Fasciola Hepatica,1,0.8481072414833019,0.0203753662109375,1–5%,yolov10s,baseline
+53,286,4,Fasciola Hepatica,1,0.9189449881983757,0.022930908203125,1–5%,yolov10s,baseline
+112,287,3,Enterobius Vermicularis,1,0.882675892836744,0.0130615234375,1–5%,yolov10s,baseline
+112,288,3,Enterobius Vermicularis,1,0.7798639731784655,0.01168212890625,1–5%,yolov10s,baseline
+112,289,3,Enterobius Vermicularis,1,0.6827488212521449,0.0128662109375,1–5%,yolov10s,baseline
+112,290,3,Enterobius Vermicularis,1,0.8910844378598858,0.01415283203125,1–5%,yolov10s,baseline
+112,291,3,Enterobius Vermicularis,1,0.8777544814679488,0.01571044921875,1–5%,yolov10s,baseline
+112,292,3,Enterobius Vermicularis,1,0.8796932030369661,0.01418701171875,1–5%,yolov10s,baseline
+112,293,3,Enterobius Vermicularis,1,0.9081365972545423,0.0141796875,1–5%,yolov10s,baseline
+112,294,3,Enterobius Vermicularis,1,0.8536294515995038,0.01351318359375,1–5%,yolov10s,baseline
+112,295,3,Enterobius Vermicularis,1,0.8577844389903805,0.01328125,1–5%,yolov10s,baseline
+112,296,3,Enterobius Vermicularis,1,0.7377049374881302,0.01016845703125,1–5%,yolov10s,baseline
+112,297,3,Enterobius Vermicularis,1,0.8767140636541082,0.01437255859375,1–5%,yolov10s,baseline
+112,298,3,Enterobius Vermicularis,0,,0.01095703125,1–5%,yolov10s,baseline
+112,299,3,Enterobius Vermicularis,0,,0.01,1–5%,yolov10s,baseline
+112,300,3,Enterobius Vermicularis,1,0.815271859499609,0.0112109375,1–5%,yolov10s,baseline
+112,301,3,Enterobius Vermicularis,1,0.8577603995931485,0.01628173828125,1–5%,yolov10s,baseline
+112,302,3,Enterobius Vermicularis,1,0.8333419274806458,0.01702880859375,1–5%,yolov10s,baseline
+112,303,3,Enterobius Vermicularis,1,0.8523659316360591,0.01375,1–5%,yolov10s,baseline
+112,304,3,Enterobius Vermicularis,1,0.8361720190827459,0.013095703125,1–5%,yolov10s,baseline
+181,305,2,Ascaris Lumbricoides,1,0.8858386440766548,0.08958740234375,5–20%,yolov10s,baseline
+181,306,2,Ascaris Lumbricoides,1,0.9198808518694332,0.09220947265625,5–20%,yolov10s,baseline
+77,307,6,Schistosoma,0,,0.190064697265625,5–20%,yolov10s,baseline
+180,308,1,Ancylostoma Spp,1,0.9649062495828755,0.11151123046875,5–20%,yolov10s,baseline
+180,309,1,Ancylostoma Spp,1,0.9519331914084117,0.189437255859375,5–20%,yolov10s,baseline
+41,310,5,Hymenolepis,1,0.9170943047755853,0.190255126953125,5–20%,yolov10s,baseline
+1,311,4,Fasciola Hepatica,1,0.9278596814813955,0.08765625,5–20%,yolov10s,baseline
+86,312,5,Hymenolepis,1,0.9798463364759092,0.104359130859375,5–20%,yolov10s,baseline
+125,313,8,Trichuris Trichiura,1,0.9240264172167841,0.05754150390625,5–20%,yolov10s,baseline
+119,314,6,Schistosoma,0,,0.16475830078125,5–20%,yolov10s,baseline
+118,315,3,Enterobius Vermicularis,1,0.9370583693411141,0.0620703125,5–20%,yolov10s,baseline
+5,316,1,Ancylostoma Spp,0,,0.544842529296875,20%+,yolov10s,baseline
+98,317,6,Schistosoma,0,,0.77102783203125,20%+,yolov10s,baseline
+4,318,7,Taenia Sp,1,0.8233043780564139,0.0477960205078125,1–5%,yolov10s,baseline
+143,319,4,Fasciola Hepatica,0,,0.57191162109375,20%+,yolov10s,baseline
+127,320,1,Ancylostoma Spp,1,0.957282918469795,0.33482421875,20%+,yolov10s,baseline
+130,321,1,Ancylostoma Spp,1,0.9208005852507868,0.1788671875,5–20%,yolov10s,baseline
+2,322,6,Schistosoma,0,,0.201156005859375,20%+,yolov10s,baseline
+2,323,6,Schistosoma,0,,0.119072265625,5–20%,yolov10s,baseline
+2,324,6,Schistosoma,0,,0.09584716796875,5–20%,yolov10s,baseline
+66,325,7,Taenia Sp,1,0.8887161504076369,0.06180908203125,5–20%,yolov10s,baseline
+124,326,5,Hymenolepis,0,,0.2583343505859375,20%+,yolov10s,baseline
+124,327,5,Hymenolepis,0,,0.34625,20%+,yolov10s,baseline
+83,328,4,Fasciola Hepatica,1,0.9266214052652505,0.11378662109375,5–20%,yolov10s,baseline
+83,329,4,Fasciola Hepatica,1,0.9292950228091371,0.12744140625,5–20%,yolov10s,baseline
+83,330,4,Fasciola Hepatica,0,,0.147568359375,5–20%,yolov10s,baseline
+84,331,2,Ascaris Lumbricoides,1,0.9382542562170765,0.070689697265625,5–20%,yolov10s,baseline
+109,332,7,Taenia Sp,0,,0.0302435302734375,1–5%,yolov10s,baseline
+109,333,7,Taenia Sp,1,0.8787046400612892,0.0305474853515625,1–5%,yolov10s,baseline
+109,334,7,Taenia Sp,1,0.8606931858348686,0.0290057373046875,1–5%,yolov10s,baseline
+92,335,2,Ascaris Lumbricoides,1,0.9610972662995242,0.2048944091796875,20%+,yolov10s,baseline
+13,336,6,Schistosoma,1,0.725845711470854,0.05342529296875,5–20%,yolov10s,baseline
+13,337,6,Schistosoma,1,0.9319259141181911,0.06919189453125,5–20%,yolov10s,baseline
+13,338,6,Schistosoma,1,0.8497439497494348,0.0363922119140625,1–5%,yolov10s,baseline
+81,339,7,Taenia Sp,1,0.9279307738032269,0.0688958740234375,5–20%,yolov10s,baseline
+81,340,7,Taenia Sp,1,0.9129020333529113,0.06671875,5–20%,yolov10s,baseline
+209,341,7,Taenia Sp,1,0.9227969943003856,0.0382464599609375,1–5%,yolov10s,baseline
+19,342,2,Ascaris Lumbricoides,1,0.9326749194982203,0.069500732421875,5–20%,yolov10s,baseline
+105,343,8,Trichuris Trichiura,1,0.9031188238987903,0.028607177734375,1–5%,yolov10s,baseline
+105,344,8,Trichuris Trichiura,1,0.9116574856301802,0.025499267578125,1–5%,yolov10s,baseline
+105,345,8,Trichuris Trichiura,1,0.9119233750694481,0.023548583984375,1–5%,yolov10s,baseline
+105,346,8,Trichuris Trichiura,1,0.834948991632562,0.0251513671875,1–5%,yolov10s,baseline
+105,347,8,Trichuris Trichiura,1,0.8754791271827363,0.027298583984375,1–5%,yolov10s,baseline
+105,348,8,Trichuris Trichiura,1,0.8394477585950794,0.0266583251953125,1–5%,yolov10s,baseline
+105,349,8,Trichuris Trichiura,1,0.8715552220653286,0.02806396484375,1–5%,yolov10s,baseline
+105,350,8,Trichuris Trichiura,1,0.8534461360808734,0.02860107421875,1–5%,yolov10s,baseline
+105,351,8,Trichuris Trichiura,1,0.8069274998815275,0.023260498046875,1–5%,yolov10s,baseline
+196,352,1,Ancylostoma Spp,1,0.9050694011740169,0.10191650390625,5–20%,yolov10s,baseline
+196,353,1,Ancylostoma Spp,1,0.9557885584823735,0.18838623046875,5–20%,yolov10s,baseline
+141,354,2,Ascaris Lumbricoides,1,0.825157888145888,0.00685546875,<1%,yolov10s,baseline
+198,355,7,Taenia Sp,1,0.8896462275891021,0.34989501953125,20%+,yolov10s,baseline
+82,356,4,Fasciola Hepatica,1,0.8996597865451832,0.025806884765625,1–5%,yolov10s,baseline
+95,357,2,Ascaris Lumbricoides,1,0.8990362563385386,0.145234375,5–20%,yolov10s,baseline
+147,358,1,Ancylostoma Spp,1,0.8698045949260549,0.02194091796875,1–5%,yolov10s,baseline
+147,359,1,Ancylostoma Spp,1,0.7490385444613021,0.027493896484375,1–5%,yolov10s,baseline
+6,360,3,Enterobius Vermicularis,1,0.8595791697792483,0.0234375,1–5%,yolov10s,baseline
+6,361,1,Ancylostoma Spp,1,0.9631718830320104,0.0685546875,5–20%,yolov10s,baseline
+6,362,8,Trichuris Trichiura,1,0.9009127710043662,0.03265869140625,1–5%,yolov10s,baseline
+6,363,4,Fasciola Hepatica,0,,0.0794384765625,5–20%,yolov10s,baseline
+57,364,6,Schistosoma,1,0.8969352705259767,0.112056884765625,5–20%,yolov10s,baseline
+57,365,6,Schistosoma,1,0.8970731865340421,0.15318603515625,5–20%,yolov10s,baseline
+57,366,6,Schistosoma,1,0.90857774889904,0.14505615234375,5–20%,yolov10s,baseline
+57,367,6,Schistosoma,1,0.8841420416977317,0.124871826171875,5–20%,yolov10s,baseline
+57,368,6,Schistosoma,1,0.941722475983429,0.13269775390625,5–20%,yolov10s,baseline
+182,369,1,Ancylostoma Spp,1,0.9659028430095257,0.5759088134765625,20%+,yolov10s,baseline
+25,370,2,Ascaris Lumbricoides,0,,0.3882568359375,20%+,yolov10s,baseline
+142,371,6,Schistosoma,1,0.9456947175466649,0.2597802734375,20%+,yolov10s,baseline
+186,372,3,Enterobius Vermicularis,1,0.9667773911973306,0.060849609375,5–20%,yolov10s,baseline
+24,373,7,Taenia Sp,1,0.9369284722400719,0.14853515625,5–20%,yolov10s,baseline
+27,374,5,Hymenolepis,0,,0.64090576171875,20%+,yolov10s,baseline
+113,375,3,Enterobius Vermicularis,1,0.8826995431884369,0.01922607421875,1–5%,yolov10s,baseline
+113,376,3,Enterobius Vermicularis,0,,0.01856689453125,1–5%,yolov10s,baseline
+113,377,3,Enterobius Vermicularis,1,0.8748948611023484,0.02021484375,1–5%,yolov10s,baseline
+113,378,3,Enterobius Vermicularis,1,0.8097181146749253,0.0165252685546875,1–5%,yolov10s,baseline
+113,379,3,Enterobius Vermicularis,1,0.933340740141779,0.017208251953125,1–5%,yolov10s,baseline
+113,380,3,Enterobius Vermicularis,1,0.953998354407097,0.014945068359375,1–5%,yolov10s,baseline
+113,381,3,Enterobius Vermicularis,0,,0.004766845703125,<1%,yolov10s,baseline
+113,382,3,Enterobius Vermicularis,0,,0.00595703125,<1%,yolov10s,baseline
+113,383,3,Enterobius Vermicularis,1,0.7542662198479789,0.0045611572265625,<1%,yolov10s,baseline
+113,384,3,Enterobius Vermicularis,1,0.8411611604380111,0.0048248291015625,<1%,yolov10s,baseline
+113,385,3,Enterobius Vermicularis,1,0.814581868123532,0.005802001953125,<1%,yolov10s,baseline
+113,386,3,Enterobius Vermicularis,1,0.6349858785963106,0.004095458984375,<1%,yolov10s,baseline
+113,387,3,Enterobius Vermicularis,1,0.7710477979361068,0.0055206298828125,<1%,yolov10s,baseline
+113,388,3,Enterobius Vermicularis,1,0.800270749697553,0.004730224609375,<1%,yolov10s,baseline
+51,389,5,Hymenolepis,1,0.9594511759774503,0.4365087890625,20%+,yolov10s,baseline
+85,390,4,Fasciola Hepatica,1,0.9126633643261628,0.5822998046875,20%+,yolov10s,baseline
+206,391,7,Taenia Sp,0,,0.0072216796875,<1%,yolov10s,baseline
+73,392,4,Fasciola Hepatica,0,,0.10107421875,5–20%,yolov10s,baseline
+73,393,4,Fasciola Hepatica,0,,0.0940167236328125,5–20%,yolov10s,baseline
+73,394,6,Schistosoma,1,0.9503994439840827,0.0896478271484375,5–20%,yolov10s,baseline
+73,395,6,Schistosoma,1,0.8987372770524537,0.078431396484375,5–20%,yolov10s,baseline
+73,396,6,Schistosoma,1,0.8714187312324122,0.0599908447265625,5–20%,yolov10s,baseline
+214,397,1,Ancylostoma Spp,0,,0.3272003173828125,20%+,yolov10s,baseline
+129,398,2,Ascaris Lumbricoides,1,0.8649325705446705,0.0476806640625,1–5%,yolov10s,baseline
+107,399,8,Trichuris Trichiura,0,,0.31156494140625,20%+,yolov10s,baseline
+107,400,8,Trichuris Trichiura,0,,0.30091552734375,20%+,yolov10s,baseline
+107,401,8,Trichuris Trichiura,0,,0.280634765625,20%+,yolov10s,baseline
+210,402,7,Taenia Sp,1,0.8798894678303899,0.060150146484375,5–20%,yolov10s,baseline
+210,403,7,Taenia Sp,1,0.8999853641582076,0.06802734375,5–20%,yolov10s,baseline
+108,404,8,Trichuris Trichiura,1,0.8256420671279818,0.077261962890625,5–20%,yolov10s,baseline
+108,405,2,Ascaris Lumbricoides,1,0.8982453665592142,0.073271484375,5–20%,yolov10s,baseline
+108,406,2,Ascaris Lumbricoides,1,0.8713933325580626,0.081339111328125,5–20%,yolov10s,baseline
+108,407,1,Ancylostoma Spp,1,0.9053071396208403,0.074033203125,5–20%,yolov10s,baseline
+108,408,1,Ancylostoma Spp,1,0.938848920397394,0.09459228515625,5–20%,yolov10s,baseline
+192,409,3,Enterobius Vermicularis,1,0.8109299537075093,0.046845703125,1–5%,yolov10s,baseline
+192,410,3,Enterobius Vermicularis,1,0.89221700436954,0.0389404296875,1–5%,yolov10s,baseline
+192,411,3,Enterobius Vermicularis,1,0.7476403278548025,0.05908203125,5–20%,yolov10s,baseline
+192,412,3,Enterobius Vermicularis,1,0.9741110354436784,0.0731689453125,5–20%,yolov10s,baseline
+192,413,3,Enterobius Vermicularis,1,0.8126792106276831,0.0505755615234375,5–20%,yolov10s,baseline
+192,414,3,Enterobius Vermicularis,1,0.9503552294429186,0.08843994140625,5–20%,yolov10s,baseline
+192,415,3,Enterobius Vermicularis,1,0.8333988255273574,0.0539208984375,5–20%,yolov10s,baseline
+192,416,3,Enterobius Vermicularis,1,0.8944728186635527,0.0697906494140625,5–20%,yolov10s,baseline
+192,417,3,Enterobius Vermicularis,1,0.9589297263314427,0.0601416015625,5–20%,yolov10s,baseline
+192,418,3,Enterobius Vermicularis,1,0.8829228868408873,0.08030517578125,5–20%,yolov10s,baseline
+192,419,3,Enterobius Vermicularis,1,0.9618674918260811,0.02238037109375,1–5%,yolov10s,baseline
+192,420,3,Enterobius Vermicularis,1,0.907247615139479,0.0903558349609375,5–20%,yolov10s,baseline
+192,421,3,Enterobius Vermicularis,0,,0.0898114013671875,5–20%,yolov10s,baseline
+192,422,3,Enterobius Vermicularis,1,0.9316942887984505,0.096156005859375,5–20%,yolov10s,baseline
+192,423,3,Enterobius Vermicularis,1,0.9274725917293829,0.077197265625,5–20%,yolov10s,baseline
+192,424,3,Enterobius Vermicularis,1,0.9047062915896034,0.0801220703125,5–20%,yolov10s,baseline
+192,425,3,Enterobius Vermicularis,1,0.6968207839948464,0.074542236328125,5–20%,yolov10s,baseline
+192,426,3,Enterobius Vermicularis,1,0.8446329636634498,0.068560791015625,5–20%,yolov10s,baseline
+192,427,3,Enterobius Vermicularis,1,0.9025507279036378,0.04425048828125,1–5%,yolov10s,baseline
+192,428,3,Enterobius Vermicularis,1,0.9498400528298491,0.048797607421875,1–5%,yolov10s,baseline
+207,429,5,Hymenolepis,0,,0.080859375,5–20%,yolov10s,baseline
+104,430,6,Schistosoma,0,,0.030093994140625,1–5%,yolov10s,baseline
+177,431,7,Taenia Sp,0,,0.73442138671875,20%+,yolov10s,baseline
+138,432,1,Ancylostoma Spp,0,,0.56196533203125,20%+,yolov10s,baseline
+163,433,3,Enterobius Vermicularis,1,0.9382571130663826,0.1667022705078125,5–20%,yolov10s,baseline
+199,434,6,Schistosoma,1,0.929886226811677,0.3629608154296875,20%+,yolov10s,baseline
+18,435,7,Taenia Sp,1,0.9452733306575015,0.3777154541015625,20%+,yolov10s,baseline
+8,436,6,Schistosoma,1,0.7516597352677542,0.774075927734375,20%+,yolov10s,baseline
+17,437,4,Fasciola Hepatica,1,0.9570785140905201,0.20234375,20%+,yolov10s,baseline
+67,438,8,Trichuris Trichiura,0,,0.06031494140625,5–20%,yolov10s,baseline
+67,439,4,Fasciola Hepatica,0,,0.052193603515625,5–20%,yolov10s,baseline
+201,440,4,Fasciola Hepatica,0,,0.2582421875,20%+,yolov10s,baseline
+58,441,6,Schistosoma,0,,0.07260009765625,5–20%,yolov10s,baseline
+58,442,6,Schistosoma,0,,0.10134521484375,5–20%,yolov10s,baseline
+58,443,6,Schistosoma,1,0.930655301420845,0.113538818359375,5–20%,yolov10s,baseline
+174,444,3,Enterobius Vermicularis,0,,0.187652587890625,5–20%,yolov10s,baseline
+33,445,5,Hymenolepis,0,,0.028087158203125,1–5%,yolov10s,baseline
+140,446,3,Enterobius Vermicularis,1,0.8017080411770771,0.003658447265625,<1%,yolov10s,baseline
+167,447,8,Trichuris Trichiura,1,0.8991700471800613,0.0236480712890625,1–5%,yolov10s,baseline
+167,448,8,Trichuris Trichiura,1,0.8951127604437937,0.025205078125,1–5%,yolov10s,baseline
+157,449,2,Ascaris Lumbricoides,0,,0.17163330078125,5–20%,yolov10s,baseline
+100,450,5,Hymenolepis,1,0.9511360986624292,0.137386474609375,5–20%,yolov10s,baseline
+115,451,1,Ancylostoma Spp,1,0.9763696799148213,0.331494140625,20%+,yolov10s,baseline
+205,452,2,Ascaris Lumbricoides,1,0.937942679921259,0.150390625,5–20%,yolov10s,baseline
+145,453,8,Trichuris Trichiura,1,0.8923985064960701,0.0377020263671875,1–5%,yolov10s,baseline
+145,454,8,Trichuris Trichiura,1,0.9021478213072177,0.03374267578125,1–5%,yolov10s,baseline
+164,455,1,Ancylostoma Spp,1,0.9739507042265457,0.076058349609375,5–20%,yolov10s,baseline
+189,456,1,Ancylostoma Spp,0,,0.2149212646484375,20%+,yolov10s,baseline
+94,457,3,Enterobius Vermicularis,1,0.8138502113897608,0.0272802734375,1–5%,yolov10s,baseline
+94,458,3,Enterobius Vermicularis,0,,0.0415283203125,1–5%,yolov10s,baseline
+94,459,3,Enterobius Vermicularis,1,0.8159277984452414,0.0274932861328125,1–5%,yolov10s,baseline
+131,460,5,Hymenolepis,0,,0.06701171875,5–20%,yolov10s,baseline
+190,1,2,Ascaris Lumbricoides,1,0.9163798650130695,0.00904052734375,<1%,yolov10s,copy_paste_augmentation
+187,2,5,Hymenolepis,1,0.8912404453670912,0.1058349609375,5–20%,yolov10s,copy_paste_augmentation
+187,3,6,Schistosoma,1,0.9041816456098393,0.0669873046875,5–20%,yolov10s,copy_paste_augmentation
+187,4,2,Ascaris Lumbricoides,1,0.9829830365710069,0.157174072265625,5–20%,yolov10s,copy_paste_augmentation
+187,5,8,Trichuris Trichiura,0,,0.152578125,5–20%,yolov10s,copy_paste_augmentation
+68,6,5,Hymenolepis,1,0.9424583150327552,0.2198785400390625,20%+,yolov10s,copy_paste_augmentation
+101,7,6,Schistosoma,0,,0.474049072265625,20%+,yolov10s,copy_paste_augmentation
+170,8,1,Ancylostoma Spp,1,0.944710998842364,0.5824859619140625,20%+,yolov10s,copy_paste_augmentation
+175,9,4,Fasciola Hepatica,1,0.9638218253502089,0.680745849609375,20%+,yolov10s,copy_paste_augmentation
+166,10,1,Ancylostoma Spp,0,,0.02627685546875,1–5%,yolov10s,copy_paste_augmentation
+166,11,1,Ancylostoma Spp,0,,0.0194464111328125,1–5%,yolov10s,copy_paste_augmentation
+166,12,1,Ancylostoma Spp,0,,0.058348388671875,5–20%,yolov10s,copy_paste_augmentation
+32,13,3,Enterobius Vermicularis,0,,0.0059814453125,<1%,yolov10s,copy_paste_augmentation
+32,14,3,Enterobius Vermicularis,1,0.7785014303841541,0.00743408203125,<1%,yolov10s,copy_paste_augmentation
+32,15,3,Enterobius Vermicularis,1,0.7265106513919624,0.007232666015625,<1%,yolov10s,copy_paste_augmentation
+32,16,3,Enterobius Vermicularis,0,,0.0090777587890625,<1%,yolov10s,copy_paste_augmentation
+32,17,3,Enterobius Vermicularis,1,0.8253751355346042,0.00908203125,<1%,yolov10s,copy_paste_augmentation
+32,18,3,Enterobius Vermicularis,0,,0.0080328369140625,<1%,yolov10s,copy_paste_augmentation
+32,19,3,Enterobius Vermicularis,0,,0.007470703125,<1%,yolov10s,copy_paste_augmentation
+32,20,3,Enterobius Vermicularis,1,0.8171350778714892,0.00720703125,<1%,yolov10s,copy_paste_augmentation
+32,21,3,Enterobius Vermicularis,1,0.9278158799416303,0.0081243896484375,<1%,yolov10s,copy_paste_augmentation
+32,22,3,Enterobius Vermicularis,0,,0.003504638671875,<1%,yolov10s,copy_paste_augmentation
+32,23,3,Enterobius Vermicularis,1,0.8796446900806703,0.00714111328125,<1%,yolov10s,copy_paste_augmentation
+29,24,1,Ancylostoma Spp,1,0.9101573060596517,0.0530645751953125,5–20%,yolov10s,copy_paste_augmentation
+29,25,1,Ancylostoma Spp,1,0.9075016355259833,0.043828125,1–5%,yolov10s,copy_paste_augmentation
+149,26,8,Trichuris Trichiura,1,0.8080199277607082,0.0221484375,1–5%,yolov10s,copy_paste_augmentation
+179,27,1,Ancylostoma Spp,1,0.9752123812109648,0.3345703125,20%+,yolov10s,copy_paste_augmentation
+90,28,7,Taenia Sp,1,0.7772086798868033,0.02752685546875,1–5%,yolov10s,copy_paste_augmentation
+90,29,7,Taenia Sp,1,0.664848114509158,0.0675372314453125,5–20%,yolov10s,copy_paste_augmentation
+162,30,8,Trichuris Trichiura,1,0.8413290573415905,0.23983154296875,20%+,yolov10s,copy_paste_augmentation
+78,31,4,Fasciola Hepatica,0,,0.0114971923828125,1–5%,yolov10s,copy_paste_augmentation
+173,32,8,Trichuris Trichiura,1,0.8229459935554755,0.0599853515625,5–20%,yolov10s,copy_paste_augmentation
+173,33,4,Fasciola Hepatica,1,0.9625483234281397,0.13494140625,5–20%,yolov10s,copy_paste_augmentation
+173,34,2,Ascaris Lumbricoides,1,0.9364836459072576,0.1342578125,5–20%,yolov10s,copy_paste_augmentation
+173,35,1,Ancylostoma Spp,1,0.951708459445654,0.1169219970703125,5–20%,yolov10s,copy_paste_augmentation
+173,36,5,Hymenolepis,1,0.9435097589479557,0.142701416015625,5–20%,yolov10s,copy_paste_augmentation
+159,37,4,Fasciola Hepatica,0,,0.6809619140625,20%+,yolov10s,copy_paste_augmentation
+203,38,8,Trichuris Trichiura,0,,0.175760498046875,5–20%,yolov10s,copy_paste_augmentation
+203,39,8,Trichuris Trichiura,0,,0.15589599609375,5–20%,yolov10s,copy_paste_augmentation
+203,40,8,Trichuris Trichiura,0,,0.1319775390625,5–20%,yolov10s,copy_paste_augmentation
+148,41,2,Ascaris Lumbricoides,1,0.9206199538621932,0.0516796875,5–20%,yolov10s,copy_paste_augmentation
+55,42,6,Schistosoma,1,0.8139956373435868,0.4109051513671875,20%+,yolov10s,copy_paste_augmentation
+128,43,2,Ascaris Lumbricoides,0,,0.024384765625,1–5%,yolov10s,copy_paste_augmentation
+128,44,2,Ascaris Lumbricoides,0,,0.01313232421875,1–5%,yolov10s,copy_paste_augmentation
+59,45,5,Hymenolepis,1,0.9513080879234735,0.1181884765625,5–20%,yolov10s,copy_paste_augmentation
+59,46,5,Hymenolepis,1,0.9520306678845334,0.130703125,5–20%,yolov10s,copy_paste_augmentation
+15,47,7,Taenia Sp,1,0.8775321708731582,0.0440496826171875,1–5%,yolov10s,copy_paste_augmentation
+183,48,5,Hymenolepis,1,0.928270042979642,0.069521484375,5–20%,yolov10s,copy_paste_augmentation
+183,49,5,Hymenolepis,0,,0.43789306640625,20%+,yolov10s,copy_paste_augmentation
+39,50,5,Hymenolepis,1,0.9462802130870921,0.0340625,1–5%,yolov10s,copy_paste_augmentation
+211,51,4,Fasciola Hepatica,1,0.9658621646398238,0.5484197998046875,20%+,yolov10s,copy_paste_augmentation
+103,52,7,Taenia Sp,1,0.9277649103238556,0.0467877197265625,1–5%,yolov10s,copy_paste_augmentation
+178,53,7,Taenia Sp,1,0.8921608896219094,0.031571044921875,1–5%,yolov10s,copy_paste_augmentation
+178,54,7,Taenia Sp,1,0.866811864784426,0.0331353759765625,1–5%,yolov10s,copy_paste_augmentation
+194,55,4,Fasciola Hepatica,1,0.9349388743399875,0.13177734375,5–20%,yolov10s,copy_paste_augmentation
+102,56,6,Schistosoma,1,0.9100387433184683,0.2106439208984375,20%+,yolov10s,copy_paste_augmentation
+42,57,7,Taenia Sp,1,0.7671238678251453,0.02880126953125,1–5%,yolov10s,copy_paste_augmentation
+42,58,7,Taenia Sp,1,0.8577988879637318,0.03023193359375,1–5%,yolov10s,copy_paste_augmentation
+42,59,7,Taenia Sp,1,0.8706459538995374,0.024774169921875,1–5%,yolov10s,copy_paste_augmentation
+137,60,6,Schistosoma,1,0.8795772817750538,0.3976617431640625,20%+,yolov10s,copy_paste_augmentation
+79,61,6,Schistosoma,0,,0.255889892578125,20%+,yolov10s,copy_paste_augmentation
+152,62,8,Trichuris Trichiura,0,,0.196036376953125,5–20%,yolov10s,copy_paste_augmentation
+123,63,6,Schistosoma,0,,0.3034686279296875,20%+,yolov10s,copy_paste_augmentation
+200,64,6,Schistosoma,1,0.9639000890093441,0.369541015625,20%+,yolov10s,copy_paste_augmentation
+21,65,5,Hymenolepis,0,,0.0925,5–20%,yolov10s,copy_paste_augmentation
+21,66,5,Hymenolepis,0,,0.24171875,20%+,yolov10s,copy_paste_augmentation
+120,67,8,Trichuris Trichiura,1,0.9405842248661431,0.03419921875,1–5%,yolov10s,copy_paste_augmentation
+120,68,8,Trichuris Trichiura,1,0.8442657686678229,0.0392236328125,1–5%,yolov10s,copy_paste_augmentation
+16,69,7,Taenia Sp,1,0.9776913924478389,0.0498046875,1–5%,yolov10s,copy_paste_augmentation
+16,70,7,Taenia Sp,1,0.9307898066830407,0.049097900390625,1–5%,yolov10s,copy_paste_augmentation
+176,71,5,Hymenolepis,1,0.946656486253015,0.4356744384765625,20%+,yolov10s,copy_paste_augmentation
+135,72,8,Trichuris Trichiura,1,0.8663173981985469,0.065313720703125,5–20%,yolov10s,copy_paste_augmentation
+135,73,8,Trichuris Trichiura,1,0.9100462553566304,0.06878662109375,5–20%,yolov10s,copy_paste_augmentation
+139,74,3,Enterobius Vermicularis,1,0.8512262147715818,0.011981201171875,1–5%,yolov10s,copy_paste_augmentation
+46,75,7,Taenia Sp,1,0.992932232615778,0.61863037109375,20%+,yolov10s,copy_paste_augmentation
+43,76,5,Hymenolepis,1,0.914613559866258,0.30317138671875,20%+,yolov10s,copy_paste_augmentation
+36,77,4,Fasciola Hepatica,1,0.9396671641305248,0.20989990234375,20%+,yolov10s,copy_paste_augmentation
+65,78,2,Ascaris Lumbricoides,1,0.9439071233503826,0.05867919921875,5–20%,yolov10s,copy_paste_augmentation
+65,79,2,Ascaris Lumbricoides,1,0.894709535797459,0.0514251708984375,5–20%,yolov10s,copy_paste_augmentation
+60,80,4,Fasciola Hepatica,0,,0.170018310546875,5–20%,yolov10s,copy_paste_augmentation
+60,81,4,Fasciola Hepatica,0,,0.218880615234375,20%+,yolov10s,copy_paste_augmentation
+93,82,5,Hymenolepis,1,0.8536115350423222,0.11857421875,5–20%,yolov10s,copy_paste_augmentation
+99,83,5,Hymenolepis,1,0.951362156301492,0.074974365234375,5–20%,yolov10s,copy_paste_augmentation
+116,84,8,Trichuris Trichiura,1,0.9260406240297092,0.05373779296875,5–20%,yolov10s,copy_paste_augmentation
+69,85,7,Taenia Sp,1,0.875282588650893,0.03828125,1–5%,yolov10s,copy_paste_augmentation
+91,86,6,Schistosoma,0,,0.0104736328125,1–5%,yolov10s,copy_paste_augmentation
+91,87,6,Schistosoma,0,,0.0130218505859375,1–5%,yolov10s,copy_paste_augmentation
+188,88,6,Schistosoma,1,0.9519622297384801,0.218544921875,20%+,yolov10s,copy_paste_augmentation
+188,89,6,Schistosoma,1,0.942093353627869,0.22844970703125,20%+,yolov10s,copy_paste_augmentation
+188,90,6,Schistosoma,1,0.9435198511410647,0.1024853515625,5–20%,yolov10s,copy_paste_augmentation
+165,91,6,Schistosoma,1,0.9488555521487327,0.18708251953125,5–20%,yolov10s,copy_paste_augmentation
+117,92,8,Trichuris Trichiura,1,0.7015453717992909,0.026904296875,1–5%,yolov10s,copy_paste_augmentation
+117,93,8,Trichuris Trichiura,1,0.8275675060625761,0.0346923828125,1–5%,yolov10s,copy_paste_augmentation
+117,94,8,Trichuris Trichiura,1,0.9064220782841941,0.0268310546875,1–5%,yolov10s,copy_paste_augmentation
+117,95,8,Trichuris Trichiura,1,0.682923311402554,0.0360302734375,1–5%,yolov10s,copy_paste_augmentation
+40,96,4,Fasciola Hepatica,1,0.8529196696622077,0.3105029296875,20%+,yolov10s,copy_paste_augmentation
+114,97,2,Ascaris Lumbricoides,1,0.9568095503049242,0.1714703369140625,5–20%,yolov10s,copy_paste_augmentation
+114,98,2,Ascaris Lumbricoides,1,0.9297176468158616,0.171875,5–20%,yolov10s,copy_paste_augmentation
+62,99,7,Taenia Sp,1,0.8919839472522623,0.02900390625,1–5%,yolov10s,copy_paste_augmentation
+3,100,4,Fasciola Hepatica,0,,0.536923828125,20%+,yolov10s,copy_paste_augmentation
+11,101,6,Schistosoma,1,0.8984974756001698,0.04710693359375,1–5%,yolov10s,copy_paste_augmentation
+11,102,6,Schistosoma,0,,0.0351190185546875,1–5%,yolov10s,copy_paste_augmentation
+35,103,2,Ascaris Lumbricoides,1,0.9156482015676555,0.098778076171875,5–20%,yolov10s,copy_paste_augmentation
+71,104,4,Fasciola Hepatica,1,0.9485350282042551,0.23906494140625,20%+,yolov10s,copy_paste_augmentation
+151,105,6,Schistosoma,0,,0.050810546875,5–20%,yolov10s,copy_paste_augmentation
+151,106,6,Schistosoma,0,,0.044073486328125,1–5%,yolov10s,copy_paste_augmentation
+31,107,8,Trichuris Trichiura,1,0.8690009257336978,0.02407470703125,1–5%,yolov10s,copy_paste_augmentation
+31,108,8,Trichuris Trichiura,1,0.8613034516892148,0.02654296875,1–5%,yolov10s,copy_paste_augmentation
+31,109,8,Trichuris Trichiura,1,0.8893527175317729,0.025921630859375,1–5%,yolov10s,copy_paste_augmentation
+31,110,8,Trichuris Trichiura,1,0.9023695098373068,0.02618408203125,1–5%,yolov10s,copy_paste_augmentation
+31,111,8,Trichuris Trichiura,1,0.8592317716629544,0.024918212890625,1–5%,yolov10s,copy_paste_augmentation
+31,112,8,Trichuris Trichiura,1,0.8830324837507518,0.02216796875,1–5%,yolov10s,copy_paste_augmentation
+31,113,8,Trichuris Trichiura,1,0.877460850811199,0.0260693359375,1–5%,yolov10s,copy_paste_augmentation
+31,114,8,Trichuris Trichiura,1,0.9136082151773746,0.02583984375,1–5%,yolov10s,copy_paste_augmentation
+202,115,6,Schistosoma,0,,0.1881536865234375,5–20%,yolov10s,copy_paste_augmentation
+202,116,6,Schistosoma,0,,0.17587646484375,5–20%,yolov10s,copy_paste_augmentation
+110,117,2,Ascaris Lumbricoides,0,,0.01890380859375,1–5%,yolov10s,copy_paste_augmentation
+110,118,2,Ascaris Lumbricoides,0,,0.01732177734375,1–5%,yolov10s,copy_paste_augmentation
+110,119,2,Ascaris Lumbricoides,1,0.8533827053537688,0.018359375,1–5%,yolov10s,copy_paste_augmentation
+110,120,2,Ascaris Lumbricoides,1,0.9276825822409315,0.019991455078125,1–5%,yolov10s,copy_paste_augmentation
+110,121,2,Ascaris Lumbricoides,0,,0.0199951171875,1–5%,yolov10s,copy_paste_augmentation
+110,122,2,Ascaris Lumbricoides,0,,0.02021728515625,1–5%,yolov10s,copy_paste_augmentation
+50,123,8,Trichuris Trichiura,1,0.9049695563382456,0.0473681640625,1–5%,yolov10s,copy_paste_augmentation
+50,124,8,Trichuris Trichiura,1,0.9179923418506412,0.045426025390625,1–5%,yolov10s,copy_paste_augmentation
+134,125,3,Enterobius Vermicularis,1,0.9140586000646359,0.02602294921875,1–5%,yolov10s,copy_paste_augmentation
+134,126,3,Enterobius Vermicularis,1,0.8924470721943246,0.02274169921875,1–5%,yolov10s,copy_paste_augmentation
+134,127,3,Enterobius Vermicularis,1,0.9343746087928996,0.026533203125,1–5%,yolov10s,copy_paste_augmentation
+134,128,3,Enterobius Vermicularis,1,0.9111890217978557,0.028233642578125,1–5%,yolov10s,copy_paste_augmentation
+134,129,3,Enterobius Vermicularis,1,0.9221918694652514,0.021654052734375,1–5%,yolov10s,copy_paste_augmentation
+134,130,3,Enterobius Vermicularis,1,0.9213083171887029,0.0227960205078125,1–5%,yolov10s,copy_paste_augmentation
+213,131,7,Taenia Sp,1,0.9350995031306902,0.0365167236328125,1–5%,yolov10s,copy_paste_augmentation
+111,132,8,Trichuris Trichiura,1,0.9060991845795723,0.34318115234375,20%+,yolov10s,copy_paste_augmentation
+111,133,8,Trichuris Trichiura,1,0.9089986798281355,0.20534912109375,20%+,yolov10s,copy_paste_augmentation
+172,134,2,Ascaris Lumbricoides,1,0.9782693575141589,0.142939453125,5–20%,yolov10s,copy_paste_augmentation
+172,135,2,Ascaris Lumbricoides,1,0.9025704582341783,0.16481689453125,5–20%,yolov10s,copy_paste_augmentation
+97,136,2,Ascaris Lumbricoides,1,0.8536809350355004,0.014168701171875,1–5%,yolov10s,copy_paste_augmentation
+97,137,2,Ascaris Lumbricoides,1,0.838244150650648,0.0095489501953125,<1%,yolov10s,copy_paste_augmentation
+171,138,2,Ascaris Lumbricoides,1,0.9257219026185468,0.277392578125,20%+,yolov10s,copy_paste_augmentation
+155,139,7,Taenia Sp,1,0.8349966635842638,0.13305908203125,5–20%,yolov10s,copy_paste_augmentation
+54,140,5,Hymenolepis,1,0.9156920150525554,0.06919189453125,5–20%,yolov10s,copy_paste_augmentation
+49,141,2,Ascaris Lumbricoides,1,0.9110382276504375,0.081536865234375,5–20%,yolov10s,copy_paste_augmentation
+161,142,6,Schistosoma,0,,0.09354248046875,5–20%,yolov10s,copy_paste_augmentation
+87,143,5,Hymenolepis,1,0.8697076046668213,0.11689208984375,5–20%,yolov10s,copy_paste_augmentation
+87,144,2,Ascaris Lumbricoides,1,0.8286905585436637,0.0808319091796875,5–20%,yolov10s,copy_paste_augmentation
+87,145,1,Ancylostoma Spp,1,0.9078247447557274,0.0788818359375,5–20%,yolov10s,copy_paste_augmentation
+87,146,4,Fasciola Hepatica,1,0.9206531344193655,0.110421142578125,5–20%,yolov10s,copy_paste_augmentation
+87,147,8,Trichuris Trichiura,1,0.9397529342580678,0.050955810546875,5–20%,yolov10s,copy_paste_augmentation
+169,148,6,Schistosoma,0,,0.027177734375,1–5%,yolov10s,copy_paste_augmentation
+169,149,6,Schistosoma,0,,0.022852783203125,1–5%,yolov10s,copy_paste_augmentation
+169,150,6,Schistosoma,0,,0.0272216796875,1–5%,yolov10s,copy_paste_augmentation
+169,151,6,Schistosoma,0,,0.0136419677734375,1–5%,yolov10s,copy_paste_augmentation
+169,152,6,Schistosoma,0,,0.0154083251953125,1–5%,yolov10s,copy_paste_augmentation
+169,153,6,Schistosoma,0,,0.0161944580078125,1–5%,yolov10s,copy_paste_augmentation
+169,154,6,Schistosoma,0,,0.0111895751953125,1–5%,yolov10s,copy_paste_augmentation
+169,155,6,Schistosoma,0,,0.0179010009765625,1–5%,yolov10s,copy_paste_augmentation
+169,156,6,Schistosoma,0,,0.0191650390625,1–5%,yolov10s,copy_paste_augmentation
+169,157,6,Schistosoma,0,,0.022906494140625,1–5%,yolov10s,copy_paste_augmentation
+169,158,6,Schistosoma,0,,0.0239306640625,1–5%,yolov10s,copy_paste_augmentation
+150,159,1,Ancylostoma Spp,1,0.8907032482447355,0.1478668212890625,5–20%,yolov10s,copy_paste_augmentation
+185,160,5,Hymenolepis,1,0.9459511522956003,0.05744140625,5–20%,yolov10s,copy_paste_augmentation
+61,161,6,Schistosoma,0,,0.395859375,20%+,yolov10s,copy_paste_augmentation
+158,162,8,Trichuris Trichiura,1,0.9220566078569402,0.3311956787109375,20%+,yolov10s,copy_paste_augmentation
+208,163,2,Ascaris Lumbricoides,1,0.8245823925461687,0.065511474609375,5–20%,yolov10s,copy_paste_augmentation
+160,164,4,Fasciola Hepatica,0,,0.02380615234375,1–5%,yolov10s,copy_paste_augmentation
+160,165,4,Fasciola Hepatica,1,0.8776142882024074,0.035709228515625,1–5%,yolov10s,copy_paste_augmentation
+160,166,4,Fasciola Hepatica,1,0.7750757050707389,0.03787841796875,1–5%,yolov10s,copy_paste_augmentation
+160,167,4,Fasciola Hepatica,1,0.7429646521518966,0.0352496337890625,1–5%,yolov10s,copy_paste_augmentation
+160,168,4,Fasciola Hepatica,1,0.8453769086558635,0.030712890625,1–5%,yolov10s,copy_paste_augmentation
+160,169,4,Fasciola Hepatica,0,,0.0209375,1–5%,yolov10s,copy_paste_augmentation
+160,170,4,Fasciola Hepatica,0,,0.01240234375,1–5%,yolov10s,copy_paste_augmentation
+160,171,4,Fasciola Hepatica,1,0.7954628902602399,0.0132659912109375,1–5%,yolov10s,copy_paste_augmentation
+160,172,4,Fasciola Hepatica,0,,0.02021484375,1–5%,yolov10s,copy_paste_augmentation
+70,173,7,Taenia Sp,0,,0.17382568359375,5–20%,yolov10s,copy_paste_augmentation
+70,174,7,Taenia Sp,0,,0.184959716796875,5–20%,yolov10s,copy_paste_augmentation
+195,175,3,Enterobius Vermicularis,1,0.9755730042940548,0.029693603515625,1–5%,yolov10s,copy_paste_augmentation
+195,176,3,Enterobius Vermicularis,1,0.883339812445461,0.030035400390625,1–5%,yolov10s,copy_paste_augmentation
+195,177,3,Enterobius Vermicularis,0,,0.027113037109375,1–5%,yolov10s,copy_paste_augmentation
+80,178,6,Schistosoma,1,0.9527227354563043,0.180303955078125,5–20%,yolov10s,copy_paste_augmentation
+75,179,6,Schistosoma,0,,0.31595458984375,20%+,yolov10s,copy_paste_augmentation
+184,180,3,Enterobius Vermicularis,1,0.9573464506413986,0.128515625,5–20%,yolov10s,copy_paste_augmentation
+184,181,3,Enterobius Vermicularis,1,0.9314994368189614,0.112467041015625,5–20%,yolov10s,copy_paste_augmentation
+133,182,5,Hymenolepis,1,0.7707360192642876,0.375087890625,20%+,yolov10s,copy_paste_augmentation
+197,183,6,Schistosoma,1,0.9234229827355737,0.3420703125,20%+,yolov10s,copy_paste_augmentation
+52,184,5,Hymenolepis,1,0.9682953146947294,0.2054315185546875,20%+,yolov10s,copy_paste_augmentation
+0,185,4,Fasciola Hepatica,0,,0.0303131103515625,1–5%,yolov10s,copy_paste_augmentation
+0,186,4,Fasciola Hepatica,1,0.8541665110127956,0.026484375,1–5%,yolov10s,copy_paste_augmentation
+126,187,7,Taenia Sp,1,0.9209978806995637,0.16781005859375,5–20%,yolov10s,copy_paste_augmentation
+153,188,8,Trichuris Trichiura,1,0.9116659302629312,0.0177520751953125,1–5%,yolov10s,copy_paste_augmentation
+153,189,8,Trichuris Trichiura,0,,0.0208953857421875,1–5%,yolov10s,copy_paste_augmentation
+74,190,6,Schistosoma,1,0.8298890485182387,0.13736572265625,5–20%,yolov10s,copy_paste_augmentation
+146,191,2,Ascaris Lumbricoides,1,0.9684353563225778,0.1206536865234375,5–20%,yolov10s,copy_paste_augmentation
+96,192,6,Schistosoma,0,,0.2411279296875,20%+,yolov10s,copy_paste_augmentation
+37,193,3,Enterobius Vermicularis,1,0.8453926584619196,0.011495361328125,1–5%,yolov10s,copy_paste_augmentation
+204,194,7,Taenia Sp,1,0.8365053784889386,0.052430419921875,5–20%,yolov10s,copy_paste_augmentation
+204,195,7,Taenia Sp,1,0.8932836307700472,0.0504962158203125,5–20%,yolov10s,copy_paste_augmentation
+204,196,7,Taenia Sp,1,0.8777433217142222,0.07387939453125,5–20%,yolov10s,copy_paste_augmentation
+156,197,1,Ancylostoma Spp,0,,0.423984375,20%+,yolov10s,copy_paste_augmentation
+156,198,1,Ancylostoma Spp,1,0.9843711920666556,0.314453125,20%+,yolov10s,copy_paste_augmentation
+76,199,7,Taenia Sp,1,0.9354990001193995,0.5705908203125,20%+,yolov10s,copy_paste_augmentation
+20,200,6,Schistosoma,0,,0.5505194091796874,20%+,yolov10s,copy_paste_augmentation
+89,201,5,Hymenolepis,1,0.9509835223804233,0.1041015625,5–20%,yolov10s,copy_paste_augmentation
+89,202,5,Hymenolepis,1,0.9673711985498736,0.134384765625,5–20%,yolov10s,copy_paste_augmentation
+89,203,5,Hymenolepis,0,,0.1248126220703125,5–20%,yolov10s,copy_paste_augmentation
+9,204,7,Taenia Sp,1,0.8867636403892285,0.017852783203125,1–5%,yolov10s,copy_paste_augmentation
+9,205,7,Taenia Sp,1,0.7948281891053043,0.02389892578125,1–5%,yolov10s,copy_paste_augmentation
+9,206,7,Taenia Sp,0,,0.018614501953125,1–5%,yolov10s,copy_paste_augmentation
+9,207,7,Taenia Sp,1,0.715022255610316,0.01639404296875,1–5%,yolov10s,copy_paste_augmentation
+9,208,7,Taenia Sp,1,0.854751383824181,0.01609375,1–5%,yolov10s,copy_paste_augmentation
+9,209,7,Taenia Sp,1,0.9310127638225456,0.017593994140625,1–5%,yolov10s,copy_paste_augmentation
+9,210,7,Taenia Sp,1,0.9026847932279469,0.0180810546875,1–5%,yolov10s,copy_paste_augmentation
+9,211,7,Taenia Sp,1,0.8165404047378089,0.01925048828125,1–5%,yolov10s,copy_paste_augmentation
+9,212,7,Taenia Sp,0,,0.0215234375,1–5%,yolov10s,copy_paste_augmentation
+9,213,7,Taenia Sp,1,0.7906919004740007,0.017098388671875,1–5%,yolov10s,copy_paste_augmentation
+144,214,2,Ascaris Lumbricoides,1,0.9261341344818168,0.096182861328125,5–20%,yolov10s,copy_paste_augmentation
+144,215,8,Trichuris Trichiura,1,0.8849813671892806,0.0393475341796875,1–5%,yolov10s,copy_paste_augmentation
+212,216,5,Hymenolepis,1,0.9498039648808556,0.16042236328125,5–20%,yolov10s,copy_paste_augmentation
+154,217,5,Hymenolepis,1,0.8900912092288268,0.06776123046875,5–20%,yolov10s,copy_paste_augmentation
+154,218,5,Hymenolepis,1,0.9423452847422308,0.0359307861328125,1–5%,yolov10s,copy_paste_augmentation
+154,219,5,Hymenolepis,1,0.9347499707457528,0.011077880859375,1–5%,yolov10s,copy_paste_augmentation
+154,220,5,Hymenolepis,1,0.9577219674543177,0.0217645263671875,1–5%,yolov10s,copy_paste_augmentation
+14,221,1,Ancylostoma Spp,0,,0.0477349853515625,1–5%,yolov10s,copy_paste_augmentation
+28,222,2,Ascaris Lumbricoides,1,0.9078949908928282,0.067974853515625,5–20%,yolov10s,copy_paste_augmentation
+168,223,2,Ascaris Lumbricoides,1,0.9224678075694928,0.107059326171875,5–20%,yolov10s,copy_paste_augmentation
+47,224,6,Schistosoma,1,0.9772959600031785,0.6976263427734375,20%+,yolov10s,copy_paste_augmentation
+45,225,3,Enterobius Vermicularis,0,,0.0920465087890625,5–20%,yolov10s,copy_paste_augmentation
+10,226,5,Hymenolepis,1,0.9316081463288939,0.251181640625,20%+,yolov10s,copy_paste_augmentation
+121,227,1,Ancylostoma Spp,0,,0.02329345703125,1–5%,yolov10s,copy_paste_augmentation
+191,228,2,Ascaris Lumbricoides,1,0.8993914663791734,0.2396929931640625,20%+,yolov10s,copy_paste_augmentation
+56,229,5,Hymenolepis,1,0.9663350131319666,0.27644287109375,20%+,yolov10s,copy_paste_augmentation
+12,230,1,Ancylostoma Spp,1,0.9682818755149833,0.0730535888671875,5–20%,yolov10s,copy_paste_augmentation
+122,231,1,Ancylostoma Spp,0,,0.0109100341796875,1–5%,yolov10s,copy_paste_augmentation
+122,232,1,Ancylostoma Spp,0,,0.018577880859375,1–5%,yolov10s,copy_paste_augmentation
+122,233,1,Ancylostoma Spp,0,,0.019012451171875,1–5%,yolov10s,copy_paste_augmentation
+122,234,7,Taenia Sp,0,,0.0024261474609375,<1%,yolov10s,copy_paste_augmentation
+122,235,7,Taenia Sp,0,,0.0031640625,<1%,yolov10s,copy_paste_augmentation
+122,236,7,Taenia Sp,1,0.8949482262054156,0.0045501708984375,<1%,yolov10s,copy_paste_augmentation
+122,237,7,Taenia Sp,0,,0.004486083984375,<1%,yolov10s,copy_paste_augmentation
+122,238,8,Trichuris Trichiura,0,,0.0131671142578125,1–5%,yolov10s,copy_paste_augmentation
+122,239,8,Trichuris Trichiura,0,,0.015096435546875,1–5%,yolov10s,copy_paste_augmentation
+122,240,8,Trichuris Trichiura,0,,0.0036834716796875,<1%,yolov10s,copy_paste_augmentation
+64,241,2,Ascaris Lumbricoides,1,0.9440171777928204,0.123876953125,5–20%,yolov10s,copy_paste_augmentation
+30,242,3,Enterobius Vermicularis,0,,0.00755859375,<1%,yolov10s,copy_paste_augmentation
+193,243,1,Ancylostoma Spp,1,0.8982003455301564,0.1223968505859375,5–20%,yolov10s,copy_paste_augmentation
+193,244,1,Ancylostoma Spp,1,0.872458083763797,0.0886456298828125,5–20%,yolov10s,copy_paste_augmentation
+193,245,1,Ancylostoma Spp,1,0.885194295400165,0.14240234375,5–20%,yolov10s,copy_paste_augmentation
+193,246,1,Ancylostoma Spp,0,,0.05486572265625,5–20%,yolov10s,copy_paste_augmentation
+193,247,1,Ancylostoma Spp,0,,0.0517132568359375,5–20%,yolov10s,copy_paste_augmentation
+193,248,1,Ancylostoma Spp,0,,0.10498046875,5–20%,yolov10s,copy_paste_augmentation
+38,249,8,Trichuris Trichiura,1,0.9521765922891258,0.182510986328125,5–20%,yolov10s,copy_paste_augmentation
+7,250,8,Trichuris Trichiura,1,0.9560206455132056,0.07130126953125,5–20%,yolov10s,copy_paste_augmentation
+7,251,5,Hymenolepis,1,0.8527299493060758,0.04410888671875,1–5%,yolov10s,copy_paste_augmentation
+7,252,1,Ancylostoma Spp,1,0.94573911675231,0.070537109375,5–20%,yolov10s,copy_paste_augmentation
+7,253,3,Enterobius Vermicularis,0,,0.066171875,5–20%,yolov10s,copy_paste_augmentation
+132,254,2,Ascaris Lumbricoides,1,0.9525714863260207,0.1271240234375,5–20%,yolov10s,copy_paste_augmentation
+72,255,2,Ascaris Lumbricoides,1,0.9074122704005264,0.0548541259765625,5–20%,yolov10s,copy_paste_augmentation
+34,256,8,Trichuris Trichiura,0,,0.0090771484375,<1%,yolov10s,copy_paste_augmentation
+34,257,6,Schistosoma,1,0.8413065619344396,0.034398193359375,1–5%,yolov10s,copy_paste_augmentation
+34,258,6,Schistosoma,1,0.7515533144333784,0.051361083984375,5–20%,yolov10s,copy_paste_augmentation
+34,259,7,Taenia Sp,0,,0.011309814453125,1–5%,yolov10s,copy_paste_augmentation
+48,260,2,Ascaris Lumbricoides,0,,0.4180902099609375,20%+,yolov10s,copy_paste_augmentation
+63,261,3,Enterobius Vermicularis,1,0.9370523126386583,0.19622314453125,5–20%,yolov10s,copy_paste_augmentation
+63,262,3,Enterobius Vermicularis,1,0.9755634821244913,0.21759033203125,20%+,yolov10s,copy_paste_augmentation
+23,263,2,Ascaris Lumbricoides,0,,0.5288726806640625,20%+,yolov10s,copy_paste_augmentation
+44,264,4,Fasciola Hepatica,1,0.9321499036373433,0.1135986328125,5–20%,yolov10s,copy_paste_augmentation
+106,265,3,Enterobius Vermicularis,1,0.9378830589424789,0.0744989013671875,5–20%,yolov10s,copy_paste_augmentation
+106,266,3,Enterobius Vermicularis,0,,0.0714556884765625,5–20%,yolov10s,copy_paste_augmentation
+106,267,3,Enterobius Vermicularis,0,,0.04287841796875,1–5%,yolov10s,copy_paste_augmentation
+106,268,3,Enterobius Vermicularis,0,,0.04554443359375,1–5%,yolov10s,copy_paste_augmentation
+106,269,3,Enterobius Vermicularis,0,,0.0666046142578125,5–20%,yolov10s,copy_paste_augmentation
+106,270,3,Enterobius Vermicularis,0,,0.0567138671875,5–20%,yolov10s,copy_paste_augmentation
+106,271,3,Enterobius Vermicularis,1,0.9339609375877009,0.068388671875,5–20%,yolov10s,copy_paste_augmentation
+106,272,3,Enterobius Vermicularis,0,,0.03572265625,1–5%,yolov10s,copy_paste_augmentation
+106,273,3,Enterobius Vermicularis,0,,0.04718994140625,1–5%,yolov10s,copy_paste_augmentation
+106,274,3,Enterobius Vermicularis,1,0.9326873988958525,0.07540283203125,5–20%,yolov10s,copy_paste_augmentation
+106,275,3,Enterobius Vermicularis,1,0.931915887786309,0.067479248046875,5–20%,yolov10s,copy_paste_augmentation
+106,276,3,Enterobius Vermicularis,0,,0.0606591796875,5–20%,yolov10s,copy_paste_augmentation
+106,277,3,Enterobius Vermicularis,1,0.844887892007204,0.0573486328125,5–20%,yolov10s,copy_paste_augmentation
+26,278,2,Ascaris Lumbricoides,1,0.9394306662002929,0.108392333984375,5–20%,yolov10s,copy_paste_augmentation
+136,279,3,Enterobius Vermicularis,1,0.9559507430322045,0.09333984375,5–20%,yolov10s,copy_paste_augmentation
+136,280,3,Enterobius Vermicularis,1,0.907435712921217,0.0877447509765625,5–20%,yolov10s,copy_paste_augmentation
+136,281,3,Enterobius Vermicularis,1,0.9064974532631037,0.0941015625,5–20%,yolov10s,copy_paste_augmentation
+22,282,5,Hymenolepis,1,0.9520122529532586,0.04518798828125,1–5%,yolov10s,copy_paste_augmentation
+22,283,5,Hymenolepis,1,0.8724529342229024,0.02796875,1–5%,yolov10s,copy_paste_augmentation
+88,284,5,Hymenolepis,1,0.9508311576567195,0.050269775390625,5–20%,yolov10s,copy_paste_augmentation
+53,285,4,Fasciola Hepatica,1,0.8271766683472646,0.0203753662109375,1–5%,yolov10s,copy_paste_augmentation
+53,286,4,Fasciola Hepatica,1,0.89723043135453,0.022930908203125,1–5%,yolov10s,copy_paste_augmentation
+112,287,3,Enterobius Vermicularis,1,0.8700562257649997,0.0130615234375,1–5%,yolov10s,copy_paste_augmentation
+112,288,3,Enterobius Vermicularis,1,0.7511804753283104,0.01168212890625,1–5%,yolov10s,copy_paste_augmentation
+112,289,3,Enterobius Vermicularis,1,0.7010201548696647,0.0128662109375,1–5%,yolov10s,copy_paste_augmentation
+112,290,3,Enterobius Vermicularis,1,0.9044223940106982,0.01415283203125,1–5%,yolov10s,copy_paste_augmentation
+112,291,3,Enterobius Vermicularis,1,0.8561322329710221,0.01571044921875,1–5%,yolov10s,copy_paste_augmentation
+112,292,3,Enterobius Vermicularis,1,0.9218420579166567,0.01418701171875,1–5%,yolov10s,copy_paste_augmentation
+112,293,3,Enterobius Vermicularis,1,0.8967585657796922,0.0141796875,1–5%,yolov10s,copy_paste_augmentation
+112,294,3,Enterobius Vermicularis,1,0.8783675655006613,0.01351318359375,1–5%,yolov10s,copy_paste_augmentation
+112,295,3,Enterobius Vermicularis,1,0.8403144411821799,0.01328125,1–5%,yolov10s,copy_paste_augmentation
+112,296,3,Enterobius Vermicularis,1,0.6903283682091349,0.01016845703125,1–5%,yolov10s,copy_paste_augmentation
+112,297,3,Enterobius Vermicularis,1,0.8694799182345135,0.01437255859375,1–5%,yolov10s,copy_paste_augmentation
+112,298,3,Enterobius Vermicularis,1,0.7102497770486579,0.01095703125,1–5%,yolov10s,copy_paste_augmentation
+112,299,3,Enterobius Vermicularis,1,0.7972565110321739,0.01,1–5%,yolov10s,copy_paste_augmentation
+112,300,3,Enterobius Vermicularis,1,0.9521852796389587,0.0112109375,1–5%,yolov10s,copy_paste_augmentation
+112,301,3,Enterobius Vermicularis,1,0.9264495621133558,0.01628173828125,1–5%,yolov10s,copy_paste_augmentation
+112,302,3,Enterobius Vermicularis,1,0.7914393198746097,0.01702880859375,1–5%,yolov10s,copy_paste_augmentation
+112,303,3,Enterobius Vermicularis,1,0.816031009761662,0.01375,1–5%,yolov10s,copy_paste_augmentation
+112,304,3,Enterobius Vermicularis,1,0.8398477749851337,0.013095703125,1–5%,yolov10s,copy_paste_augmentation
+181,305,2,Ascaris Lumbricoides,0,,0.08958740234375,5–20%,yolov10s,copy_paste_augmentation
+181,306,2,Ascaris Lumbricoides,1,0.9212291849633054,0.09220947265625,5–20%,yolov10s,copy_paste_augmentation
+77,307,6,Schistosoma,0,,0.190064697265625,5–20%,yolov10s,copy_paste_augmentation
+180,308,1,Ancylostoma Spp,1,0.9437114107835595,0.11151123046875,5–20%,yolov10s,copy_paste_augmentation
+180,309,1,Ancylostoma Spp,1,0.9823937566027475,0.189437255859375,5–20%,yolov10s,copy_paste_augmentation
+41,310,5,Hymenolepis,1,0.9219366884190754,0.190255126953125,5–20%,yolov10s,copy_paste_augmentation
+1,311,4,Fasciola Hepatica,1,0.8950390782742578,0.08765625,5–20%,yolov10s,copy_paste_augmentation
+86,312,5,Hymenolepis,1,0.9317127963983991,0.104359130859375,5–20%,yolov10s,copy_paste_augmentation
+125,313,8,Trichuris Trichiura,1,0.930229545000594,0.05754150390625,5–20%,yolov10s,copy_paste_augmentation
+119,314,6,Schistosoma,1,0.9651376667937424,0.16475830078125,5–20%,yolov10s,copy_paste_augmentation
+118,315,3,Enterobius Vermicularis,1,0.9262627249468287,0.0620703125,5–20%,yolov10s,copy_paste_augmentation
+5,316,1,Ancylostoma Spp,0,,0.544842529296875,20%+,yolov10s,copy_paste_augmentation
+98,317,6,Schistosoma,1,0.7412405073781105,0.77102783203125,20%+,yolov10s,copy_paste_augmentation
+4,318,7,Taenia Sp,1,0.8636742997821437,0.0477960205078125,1–5%,yolov10s,copy_paste_augmentation
+143,319,4,Fasciola Hepatica,1,0.9141997029824349,0.57191162109375,20%+,yolov10s,copy_paste_augmentation
+127,320,1,Ancylostoma Spp,1,0.9607930811799098,0.33482421875,20%+,yolov10s,copy_paste_augmentation
+130,321,1,Ancylostoma Spp,1,0.9300872404670546,0.1788671875,5–20%,yolov10s,copy_paste_augmentation
+2,322,6,Schistosoma,0,,0.201156005859375,20%+,yolov10s,copy_paste_augmentation
+2,323,6,Schistosoma,1,0.9199343194779837,0.119072265625,5–20%,yolov10s,copy_paste_augmentation
+2,324,6,Schistosoma,0,,0.09584716796875,5–20%,yolov10s,copy_paste_augmentation
+66,325,7,Taenia Sp,1,0.8907658163177342,0.06180908203125,5–20%,yolov10s,copy_paste_augmentation
+124,326,5,Hymenolepis,0,,0.2583343505859375,20%+,yolov10s,copy_paste_augmentation
+124,327,5,Hymenolepis,1,0.8338268068785671,0.34625,20%+,yolov10s,copy_paste_augmentation
+83,328,4,Fasciola Hepatica,1,0.9486131453168131,0.11378662109375,5–20%,yolov10s,copy_paste_augmentation
+83,329,4,Fasciola Hepatica,1,0.9307144015440584,0.12744140625,5–20%,yolov10s,copy_paste_augmentation
+83,330,4,Fasciola Hepatica,1,0.8435885431245161,0.147568359375,5–20%,yolov10s,copy_paste_augmentation
+84,331,2,Ascaris Lumbricoides,0,,0.070689697265625,5–20%,yolov10s,copy_paste_augmentation
+109,332,7,Taenia Sp,1,0.7057164940182227,0.0302435302734375,1–5%,yolov10s,copy_paste_augmentation
+109,333,7,Taenia Sp,1,0.8715218227215474,0.0305474853515625,1–5%,yolov10s,copy_paste_augmentation
+109,334,7,Taenia Sp,1,0.8912720484759343,0.0290057373046875,1–5%,yolov10s,copy_paste_augmentation
+92,335,2,Ascaris Lumbricoides,1,0.9672478412700143,0.2048944091796875,20%+,yolov10s,copy_paste_augmentation
+13,336,6,Schistosoma,1,0.9081432336089895,0.05342529296875,5–20%,yolov10s,copy_paste_augmentation
+13,337,6,Schistosoma,1,0.957357362314536,0.06919189453125,5–20%,yolov10s,copy_paste_augmentation
+13,338,6,Schistosoma,1,0.8828638199720474,0.0363922119140625,1–5%,yolov10s,copy_paste_augmentation
+81,339,7,Taenia Sp,1,0.9163158492739248,0.0688958740234375,5–20%,yolov10s,copy_paste_augmentation
+81,340,7,Taenia Sp,1,0.8894733270431958,0.06671875,5–20%,yolov10s,copy_paste_augmentation
+209,341,7,Taenia Sp,1,0.9385557814587749,0.0382464599609375,1–5%,yolov10s,copy_paste_augmentation
+19,342,2,Ascaris Lumbricoides,1,0.9619039794613796,0.069500732421875,5–20%,yolov10s,copy_paste_augmentation
+105,343,8,Trichuris Trichiura,1,0.9376563999158986,0.028607177734375,1–5%,yolov10s,copy_paste_augmentation
+105,344,8,Trichuris Trichiura,1,0.9051153642672785,0.025499267578125,1–5%,yolov10s,copy_paste_augmentation
+105,345,8,Trichuris Trichiura,1,0.9307516471706037,0.023548583984375,1–5%,yolov10s,copy_paste_augmentation
+105,346,8,Trichuris Trichiura,1,0.9181936067518749,0.0251513671875,1–5%,yolov10s,copy_paste_augmentation
+105,347,8,Trichuris Trichiura,1,0.807081199039044,0.027298583984375,1–5%,yolov10s,copy_paste_augmentation
+105,348,8,Trichuris Trichiura,1,0.8843638927889205,0.0266583251953125,1–5%,yolov10s,copy_paste_augmentation
+105,349,8,Trichuris Trichiura,0,,0.02806396484375,1–5%,yolov10s,copy_paste_augmentation
+105,350,8,Trichuris Trichiura,1,0.868333756478581,0.02860107421875,1–5%,yolov10s,copy_paste_augmentation
+105,351,8,Trichuris Trichiura,1,0.9548507853107382,0.023260498046875,1–5%,yolov10s,copy_paste_augmentation
+196,352,1,Ancylostoma Spp,1,0.9575266053274271,0.10191650390625,5–20%,yolov10s,copy_paste_augmentation
+196,353,1,Ancylostoma Spp,1,0.9498644105449221,0.18838623046875,5–20%,yolov10s,copy_paste_augmentation
+141,354,2,Ascaris Lumbricoides,1,0.8349225238827195,0.00685546875,<1%,yolov10s,copy_paste_augmentation
+198,355,7,Taenia Sp,1,0.8909337296942805,0.34989501953125,20%+,yolov10s,copy_paste_augmentation
+82,356,4,Fasciola Hepatica,1,0.8423712920352322,0.025806884765625,1–5%,yolov10s,copy_paste_augmentation
+95,357,2,Ascaris Lumbricoides,1,0.9210911774156113,0.145234375,5–20%,yolov10s,copy_paste_augmentation
+147,358,1,Ancylostoma Spp,1,0.8580383586571155,0.02194091796875,1–5%,yolov10s,copy_paste_augmentation
+147,359,1,Ancylostoma Spp,1,0.728178896084269,0.027493896484375,1–5%,yolov10s,copy_paste_augmentation
+6,360,3,Enterobius Vermicularis,1,0.8937509518963223,0.0234375,1–5%,yolov10s,copy_paste_augmentation
+6,361,1,Ancylostoma Spp,1,0.9570879611446844,0.0685546875,5–20%,yolov10s,copy_paste_augmentation
+6,362,8,Trichuris Trichiura,1,0.8513026046377774,0.03265869140625,1–5%,yolov10s,copy_paste_augmentation
+6,363,4,Fasciola Hepatica,0,,0.0794384765625,5–20%,yolov10s,copy_paste_augmentation
+57,364,6,Schistosoma,1,0.9240915121929192,0.112056884765625,5–20%,yolov10s,copy_paste_augmentation
+57,365,6,Schistosoma,1,0.796406938107185,0.15318603515625,5–20%,yolov10s,copy_paste_augmentation
+57,366,6,Schistosoma,1,0.9380789506125028,0.14505615234375,5–20%,yolov10s,copy_paste_augmentation
+57,367,6,Schistosoma,1,0.905485311025531,0.124871826171875,5–20%,yolov10s,copy_paste_augmentation
+57,368,6,Schistosoma,1,0.920628832976889,0.13269775390625,5–20%,yolov10s,copy_paste_augmentation
+182,369,1,Ancylostoma Spp,1,0.9458605601245212,0.5759088134765625,20%+,yolov10s,copy_paste_augmentation
+25,370,2,Ascaris Lumbricoides,0,,0.3882568359375,20%+,yolov10s,copy_paste_augmentation
+142,371,6,Schistosoma,1,0.9507151515223243,0.2597802734375,20%+,yolov10s,copy_paste_augmentation
+186,372,3,Enterobius Vermicularis,1,0.9566580586510318,0.060849609375,5–20%,yolov10s,copy_paste_augmentation
+24,373,7,Taenia Sp,1,0.9656254867624442,0.14853515625,5–20%,yolov10s,copy_paste_augmentation
+27,374,5,Hymenolepis,0,,0.64090576171875,20%+,yolov10s,copy_paste_augmentation
+113,375,3,Enterobius Vermicularis,0,,0.01922607421875,1–5%,yolov10s,copy_paste_augmentation
+113,376,3,Enterobius Vermicularis,1,0.9112659745657674,0.01856689453125,1–5%,yolov10s,copy_paste_augmentation
+113,377,3,Enterobius Vermicularis,1,0.8901403284738015,0.02021484375,1–5%,yolov10s,copy_paste_augmentation
+113,378,3,Enterobius Vermicularis,1,0.8539986757641601,0.0165252685546875,1–5%,yolov10s,copy_paste_augmentation
+113,379,3,Enterobius Vermicularis,1,0.8711793285147278,0.017208251953125,1–5%,yolov10s,copy_paste_augmentation
+113,380,3,Enterobius Vermicularis,1,0.917970292581371,0.014945068359375,1–5%,yolov10s,copy_paste_augmentation
+113,381,3,Enterobius Vermicularis,0,,0.004766845703125,<1%,yolov10s,copy_paste_augmentation
+113,382,3,Enterobius Vermicularis,0,,0.00595703125,<1%,yolov10s,copy_paste_augmentation
+113,383,3,Enterobius Vermicularis,1,0.8291813959985873,0.0045611572265625,<1%,yolov10s,copy_paste_augmentation
+113,384,3,Enterobius Vermicularis,1,0.7590914638127115,0.0048248291015625,<1%,yolov10s,copy_paste_augmentation
+113,385,3,Enterobius Vermicularis,1,0.7802131163443079,0.005802001953125,<1%,yolov10s,copy_paste_augmentation
+113,386,3,Enterobius Vermicularis,1,0.8228643532719316,0.004095458984375,<1%,yolov10s,copy_paste_augmentation
+113,387,3,Enterobius Vermicularis,0,,0.0055206298828125,<1%,yolov10s,copy_paste_augmentation
+113,388,3,Enterobius Vermicularis,1,0.9368398880961161,0.004730224609375,<1%,yolov10s,copy_paste_augmentation
+51,389,5,Hymenolepis,1,0.9575469934465425,0.4365087890625,20%+,yolov10s,copy_paste_augmentation
+85,390,4,Fasciola Hepatica,1,0.9170898820582672,0.5822998046875,20%+,yolov10s,copy_paste_augmentation
+206,391,7,Taenia Sp,1,0.9229682680691881,0.0072216796875,<1%,yolov10s,copy_paste_augmentation
+73,392,4,Fasciola Hepatica,0,,0.10107421875,5–20%,yolov10s,copy_paste_augmentation
+73,393,4,Fasciola Hepatica,0,,0.0940167236328125,5–20%,yolov10s,copy_paste_augmentation
+73,394,6,Schistosoma,1,0.8891898158820225,0.0896478271484375,5–20%,yolov10s,copy_paste_augmentation
+73,395,6,Schistosoma,1,0.9258953610430823,0.078431396484375,5–20%,yolov10s,copy_paste_augmentation
+73,396,6,Schistosoma,1,0.8476639699409309,0.0599908447265625,5–20%,yolov10s,copy_paste_augmentation
+214,397,1,Ancylostoma Spp,1,0.9648380216503666,0.3272003173828125,20%+,yolov10s,copy_paste_augmentation
+129,398,2,Ascaris Lumbricoides,1,0.7903976739825453,0.0476806640625,1–5%,yolov10s,copy_paste_augmentation
+107,399,8,Trichuris Trichiura,0,,0.31156494140625,20%+,yolov10s,copy_paste_augmentation
+107,400,8,Trichuris Trichiura,0,,0.30091552734375,20%+,yolov10s,copy_paste_augmentation
+107,401,8,Trichuris Trichiura,0,,0.280634765625,20%+,yolov10s,copy_paste_augmentation
+210,402,7,Taenia Sp,1,0.8609837530868117,0.060150146484375,5–20%,yolov10s,copy_paste_augmentation
+210,403,7,Taenia Sp,1,0.909880624037031,0.06802734375,5–20%,yolov10s,copy_paste_augmentation
+108,404,8,Trichuris Trichiura,1,0.7850032701978351,0.077261962890625,5–20%,yolov10s,copy_paste_augmentation
+108,405,2,Ascaris Lumbricoides,1,0.9179056406841806,0.073271484375,5–20%,yolov10s,copy_paste_augmentation
+108,406,2,Ascaris Lumbricoides,0,,0.081339111328125,5–20%,yolov10s,copy_paste_augmentation
+108,407,1,Ancylostoma Spp,1,0.9138681598630372,0.074033203125,5–20%,yolov10s,copy_paste_augmentation
+108,408,1,Ancylostoma Spp,1,0.8994126713592931,0.09459228515625,5–20%,yolov10s,copy_paste_augmentation
+192,409,3,Enterobius Vermicularis,1,0.7877188514508391,0.046845703125,1–5%,yolov10s,copy_paste_augmentation
+192,410,3,Enterobius Vermicularis,0,,0.0389404296875,1–5%,yolov10s,copy_paste_augmentation
+192,411,3,Enterobius Vermicularis,1,0.8550268737024904,0.05908203125,5–20%,yolov10s,copy_paste_augmentation
+192,412,3,Enterobius Vermicularis,1,0.9633760310780525,0.0731689453125,5–20%,yolov10s,copy_paste_augmentation
+192,413,3,Enterobius Vermicularis,1,0.9380440073508813,0.0505755615234375,5–20%,yolov10s,copy_paste_augmentation
+192,414,3,Enterobius Vermicularis,1,0.9551065423503888,0.08843994140625,5–20%,yolov10s,copy_paste_augmentation
+192,415,3,Enterobius Vermicularis,1,0.8581940737666625,0.0539208984375,5–20%,yolov10s,copy_paste_augmentation
+192,416,3,Enterobius Vermicularis,1,0.8934447279345279,0.0697906494140625,5–20%,yolov10s,copy_paste_augmentation
+192,417,3,Enterobius Vermicularis,1,0.9361064794241608,0.0601416015625,5–20%,yolov10s,copy_paste_augmentation
+192,418,3,Enterobius Vermicularis,1,0.873566375701264,0.08030517578125,5–20%,yolov10s,copy_paste_augmentation
+192,419,3,Enterobius Vermicularis,0,,0.02238037109375,1–5%,yolov10s,copy_paste_augmentation
+192,420,3,Enterobius Vermicularis,1,0.8950686174521115,0.0903558349609375,5–20%,yolov10s,copy_paste_augmentation
+192,421,3,Enterobius Vermicularis,0,,0.0898114013671875,5–20%,yolov10s,copy_paste_augmentation
+192,422,3,Enterobius Vermicularis,1,0.965415437241791,0.096156005859375,5–20%,yolov10s,copy_paste_augmentation
+192,423,3,Enterobius Vermicularis,1,0.8828025466175471,0.077197265625,5–20%,yolov10s,copy_paste_augmentation
+192,424,3,Enterobius Vermicularis,1,0.9652574745172301,0.0801220703125,5–20%,yolov10s,copy_paste_augmentation
+192,425,3,Enterobius Vermicularis,1,0.8963723506593754,0.074542236328125,5–20%,yolov10s,copy_paste_augmentation
+192,426,3,Enterobius Vermicularis,1,0.898703322784977,0.068560791015625,5–20%,yolov10s,copy_paste_augmentation
+192,427,3,Enterobius Vermicularis,0,,0.04425048828125,1–5%,yolov10s,copy_paste_augmentation
+192,428,3,Enterobius Vermicularis,1,0.9233505540278703,0.048797607421875,1–5%,yolov10s,copy_paste_augmentation
+207,429,5,Hymenolepis,0,,0.080859375,5–20%,yolov10s,copy_paste_augmentation
+104,430,6,Schistosoma,0,,0.030093994140625,1–5%,yolov10s,copy_paste_augmentation
+177,431,7,Taenia Sp,1,0.8800858000800724,0.73442138671875,20%+,yolov10s,copy_paste_augmentation
+138,432,1,Ancylostoma Spp,0,,0.56196533203125,20%+,yolov10s,copy_paste_augmentation
+163,433,3,Enterobius Vermicularis,1,0.9604247131012259,0.1667022705078125,5–20%,yolov10s,copy_paste_augmentation
+199,434,6,Schistosoma,0,,0.3629608154296875,20%+,yolov10s,copy_paste_augmentation
+18,435,7,Taenia Sp,1,0.963745669504791,0.3777154541015625,20%+,yolov10s,copy_paste_augmentation
+8,436,6,Schistosoma,0,,0.774075927734375,20%+,yolov10s,copy_paste_augmentation
+17,437,4,Fasciola Hepatica,1,0.9715641533434295,0.20234375,20%+,yolov10s,copy_paste_augmentation
+67,438,8,Trichuris Trichiura,1,0.8887199292917068,0.06031494140625,5–20%,yolov10s,copy_paste_augmentation
+67,439,4,Fasciola Hepatica,0,,0.052193603515625,5–20%,yolov10s,copy_paste_augmentation
+201,440,4,Fasciola Hepatica,0,,0.2582421875,20%+,yolov10s,copy_paste_augmentation
+58,441,6,Schistosoma,1,0.8953590249975619,0.07260009765625,5–20%,yolov10s,copy_paste_augmentation
+58,442,6,Schistosoma,1,0.9338434693818509,0.10134521484375,5–20%,yolov10s,copy_paste_augmentation
+58,443,6,Schistosoma,1,0.9735513331851235,0.113538818359375,5–20%,yolov10s,copy_paste_augmentation
+174,444,3,Enterobius Vermicularis,0,,0.187652587890625,5–20%,yolov10s,copy_paste_augmentation
+33,445,5,Hymenolepis,0,,0.028087158203125,1–5%,yolov10s,copy_paste_augmentation
+140,446,3,Enterobius Vermicularis,1,0.7710926492389938,0.003658447265625,<1%,yolov10s,copy_paste_augmentation
+167,447,8,Trichuris Trichiura,1,0.8749437098550689,0.0236480712890625,1–5%,yolov10s,copy_paste_augmentation
+167,448,8,Trichuris Trichiura,1,0.9508521674485717,0.025205078125,1–5%,yolov10s,copy_paste_augmentation
+157,449,2,Ascaris Lumbricoides,0,,0.17163330078125,5–20%,yolov10s,copy_paste_augmentation
+100,450,5,Hymenolepis,1,0.974170271084705,0.137386474609375,5–20%,yolov10s,copy_paste_augmentation
+115,451,1,Ancylostoma Spp,1,0.9335165913423545,0.331494140625,20%+,yolov10s,copy_paste_augmentation
+205,452,2,Ascaris Lumbricoides,1,0.9406383741650011,0.150390625,5–20%,yolov10s,copy_paste_augmentation
+145,453,8,Trichuris Trichiura,1,0.9131653006618856,0.0377020263671875,1–5%,yolov10s,copy_paste_augmentation
+145,454,8,Trichuris Trichiura,1,0.9279980903658575,0.03374267578125,1–5%,yolov10s,copy_paste_augmentation
+164,455,1,Ancylostoma Spp,1,0.975309815965876,0.076058349609375,5–20%,yolov10s,copy_paste_augmentation
+189,456,1,Ancylostoma Spp,1,0.9168650573416381,0.2149212646484375,20%+,yolov10s,copy_paste_augmentation
+94,457,3,Enterobius Vermicularis,0,,0.0272802734375,1–5%,yolov10s,copy_paste_augmentation
+94,458,3,Enterobius Vermicularis,1,0.7788288560839866,0.0415283203125,1–5%,yolov10s,copy_paste_augmentation
+94,459,3,Enterobius Vermicularis,0,,0.0274932861328125,1–5%,yolov10s,copy_paste_augmentation
+131,460,5,Hymenolepis,1,0.9293611459686826,0.06701171875,5–20%,yolov10s,copy_paste_augmentation

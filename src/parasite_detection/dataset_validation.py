@@ -96,6 +96,10 @@ def validate_loaded_image_paths(data_dir, split, loaded_paths):
 def _validate_train_membership(data_dir, train, expected_train_stems):
     expected = {Path(str(stem)).stem for stem in expected_train_stems}
     images = train["images"]
+    copy_paste_path = Path(data_dir) / "copy_paste.json"
+    if copy_paste_path.is_file():
+        _validate_copy_paste_membership(train, expected, copy_paste_path)
+        return
     augmentation_path = Path(data_dir) / "augmentation_config.json"
     if not augmentation_path.is_file():
         actual = {Path(image["file_name"]).stem for image in images}
@@ -174,6 +178,34 @@ def _validate_train_membership(data_dir, train, expected_train_stems):
         raise ValueError("Las variantes no tienen una correspondencia única con sus fuentes.")
     if include_originals and set(variants_by_source) != set(source_by_id):
         raise ValueError("Cada imagen original debe tener todas sus variantes.")
+
+
+def _validate_copy_paste_membership(train, expected, metadata_path):
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    originals = [image for image in train["images"] if "source_image_id" not in image]
+    variants = [image for image in train["images"] if "source_image_id" in image]
+    if {Path(image["file_name"]).stem for image in originals} != expected:
+        raise ValueError("El train Copy-Paste debe conservar todas las imágenes definitivas depuradas.")
+    source_ids = {image["id"] for image in originals}
+    limit = metadata.get("settings", {}).get("composition", {}).get("variants_per_destination")
+    if not isinstance(limit, int) or limit < 1:
+        raise ValueError("Los metadatos Copy-Paste deben indicar las variantes por destino.")
+    seen = set()
+    pasted = 0
+    for image in variants:
+        source_id = image["source_image_id"]
+        index = image.get("augmentation_index")
+        if source_id not in source_ids:
+            raise ValueError("Una composición Copy-Paste referencia una imagen fuente inexistente.")
+        if not isinstance(index, int) or not 1 <= index <= limit or (source_id, index) in seen:
+            raise ValueError("Índices de composición Copy-Paste inválidos o repetidos.")
+        seen.add((source_id, index))
+        cutouts = image.get("copy_paste")
+        if not isinstance(cutouts, list) or not cutouts:
+            raise ValueError("Una composición Copy-Paste debe registrar sus recortes.")
+        pasted += len(cutouts)
+    if not variants or metadata.get("generated_images") != len(variants) or metadata.get("pasted_objects") != pasted:
+        raise ValueError("Los totales del manifiesto Copy-Paste no coinciden con las composiciones.")
 
 
 def validate_yolo_dataset(data_dir, expected_train_stems=None, splits=("train", "val", "test")):

@@ -7,17 +7,25 @@ scripts/
 ├── data/
 │   ├── download_dataset.py
 │   ├── prepare_dataset.py
-│   └── deduplicate_train.py
+│   ├── deduplicate_train.py
+│   └── copy_paste.py
 ├── environment/
-│   └── setup_env.sh
+│   ├── setup_env.sh
+│   └── setup_sam.sh
 ├── models/
 │   └── download_weights.py
 ├── labeling/
 │   ├── order_train_images_by_similarity.py
 │   ├── classify_train_images.py
 │   ├── compare_train_augmentations.py
+│   ├── select_copy_paste_backgrounds.py
+│   ├── review_copy_paste_donors.py
+│   ├── review_clean_backgrounds.py
 │   ├── visual_labeler/
-│   └── augmentation_viewer/
+│   ├── augmentation_viewer/
+│   ├── copy_paste_selector/
+│   ├── donor_reviewer/
+│   └── background_reviewer/
 ├── training/
 │   ├── train_faster_rcnn.py
 │   └── train_yolo.py
@@ -26,6 +34,146 @@ scripts/
     ├── evaluate_yolo.py
     └── benchmark_latency.py
 ```
+
+## Análisis de errores de Copy-Paste frente a baseline
+
+La revisión de tipos visuales de **validación** usa el mismo labeler, con un archivo independiente de train:
+
+```bash
+python scripts/labeling/classify_train_images.py --split val --port 8768
+```
+
+Abre `http://127.0.0.1:8768`, muestra las 215 imágenes y guarda automáticamente en `results/visual-labels/val_dedup_labels.json`. Usa las teclas 1–5 para microscopía, collage, diapositiva, ilustración o dudosa. Los nombres e IDs se repiten entre splits: las etiquetas de train no sirven para clasificar val.
+
+Para generar las predicciones de los cuatro mejores checkpoints y el análisis:
+
+```bash
+python scripts/evaluation/analyze_copy_paste.py --infer --device cuda
+```
+
+El informe queda en `results/analysis/copy_paste/report.html`, con CSV, figuras PNG/SVG, matrices de confusión y comparativas de las imágenes con más errores. Incluye AP por clase, métricas por tipo visual y número de objetos, recall por tamaño relativo, y FP/FN por imagen. La AP usa todas las detecciones nativas; los recuentos usan confianza ≥ 0,25 e IoU ≥ 0,5. `--score-threshold` permite cambiar el umbral de diagnóstico.
+
+Las predicciones se guardan con huellas de los checkpoints y las anotaciones. Cuando avances con las etiquetas, regenera el informe sin repetir inferencia:
+
+```bash
+python scripts/evaluation/analyze_copy_paste.py
+```
+
+Los tipos aún pendientes aparecen como «Sin clasificar». El mAP de cada grupo promedia las clases presentes y no debe compararse entre tipos sin considerar su composición y tamaño. La reevaluación independiente de YOLO usa FP32 y puede variar ligeramente respecto a la evaluación final guardada durante entrenamiento. Los resultados originales se conservan. Las pruebas de emparejamiento y aislamiento de etiquetas se ejecutan con `python -m unittest discover -s tests -p test_diagnostics.py -v`.
+
+## Sankey de augmentación para la presentación
+
+```bash
+python scripts/evaluation/plot_augmentation_sankey.py
+```
+
+Exporta `augmentation_sankey.svg`, `augmentation_sankey.png` (16:9) y los flujos en CSV a `results/figures/augmentation/`. Usa los metadatos reales de `data/preprocessed/parasites-1s07h-augmented/annotations/instances_train.json` y las etiquetas de `results/visual-labels/train_dedup_labels.json`. Admite `--data-dir`, `--labels` y `--output-dir`.
+
+El flujo es **tipo visual de origen → familia de augmentación**. Cada variante generada se cuenta una vez: geometría y apariencia, solo geometría, solo apariencia o sin transformaciones seleccionadas. Los originales conservados y val/test quedan fuera del gráfico. La columna de origen cuenta variantes, no imágenes originales; las etiquetas ausentes aparecen como «Sin clasificar». El dataset aumentado predeterminado procede del train convertido, no del deduplicado. Vuelve a ejecutar el comando para reflejar nuevas etiquetas o un dataset aumentado distinto.
+
+## Selección de imágenes destino para Copy-Paste
+
+[`labeling/select_copy_paste_backgrounds.py`](labeling/select_copy_paste_backgrounds.py) abre un visor local para elegir imágenes destino para el aumento con SAM. Solo incluye imágenes de `annotations/instances_train.json` del dataset deduplicado que tengan la etiqueta manual `microscopy` en `results/visual-labels/train_dedup_labels.json`. Las imágenes pendientes de clasificación no entran en la selección.
+
+```bash
+source .venv/bin/activate
+python scripts/labeling/select_copy_paste_backgrounds.py
+```
+
+El navegador se abre en `http://127.0.0.1:8767`. Puedes cambiar el puerto con `--port` y evitar la apertura automática con `--no-browser`.
+
+Las candidatas aparecen ordenadas de mayor a menor superficie libre de bounding boxes. El cálculo usa la unión exacta de las cajas recortadas a los límites de la imagen, sin contar dos veces los solapamientos. Ese porcentaje incluye bordes negros, texto y otras zonas poco útiles, y no garantiza que exista un hueco continuo donde pegar un parásito. La decisión final requiere revisar la imagen.
+
+El visor permite filtrar por superficie libre, estado o identificador y ocultar las cajas. Marca cada imagen como **válida** con `1`, **descartada** con `2` o **pendiente** con `3`. Las flechas permiten navegar y una decisión guardada avanza a la siguiente candidata. Revisa que haya espacio útil dentro de la muestra, sin parásitos sin anotar y con una escala adecuada para futuros recortes.
+
+Cada decisión se guarda en `results/copy-paste/background_selection.json`, con el origen, los estados de revisión y la lista `selected` de imágenes aceptadas con sus cajas y superficie libre. Se recupera al abrir de nuevo el visor y no se crea hasta la primera decisión. Las rutas del proyecto se guardan relativas para poder compartir la selección. Las etiquetas manuales y las imágenes originales se conservan intactas. El filtro de superficie solo modifica la vista, no las decisiones guardadas.
+
+Puedes indicar otros archivos con `--data-dir`, `--labels` y `--output`. La interfaz está agrupada en `scripts/labeling/copy_paste_selector/` y la lectura y el cálculo de superficie en `src/parasite_detection/backgrounds.py`. Esta herramienta solo selecciona destinos. La extracción de donantes y la generación se ejecutan con el pipeline siguiente.
+
+## Dataset de Copy-Paste con SAM
+
+El dataset final queda en `data/preprocessed/parasites-1s07h-copy-paste/`. El generador usa únicamente los recortes aprobados manualmente y las imágenes destino seleccionadas del train deduplicado.
+
+```bash
+source .venv/bin/activate
+python scripts/data/copy_paste.py generate
+```
+
+Los parámetros están en [`configs/copy_paste.json`](../configs/copy_paste.json). La configuración actual intenta cinco variantes por destino y dos recortes distintos por composición, cada uno con una rotación aleatoria entre 0 y 360 grados. Si solo encuentra colocación para uno, conserva esa composición. Ajusta el tamaño respecto a las cajas del destino, aplica transferencia local de color en Lab y fusión de Poisson con intensidad 0,4. La degradación de detalle está desactivada. Los intentos sin una colocación válida se registran y no generan una imagen nueva.
+
+| Elemento | Ubicación |
+|---|---|
+| Dataset base | `data/preprocessed/parasites-1s07h-dedup/` |
+| Dataset final COCO y YOLO | `data/preprocessed/parasites-1s07h-copy-paste/` |
+| Banco de recortes conservado | `.cache/copy-paste/donors/` |
+| Decisiones sobre recortes | `results/copy-paste/donor_selection.json` |
+| Selección de imágenes destino | `results/copy-paste/background_selection.json` |
+
+El banco conserva los recortes y sus metadatos de SAM; la selección indica los 207 aprobados. Está fuera de `preprocessed` para que esa carpeta contenga datasets. Conserva el banco si quieres regenerar el resultado sin repetir la extracción. Los recortes no se pegan sobre su propia imagen de origen y no pueden ocultar objetos anotados. Los donantes y los destinos proceden únicamente de train.
+
+El dataset final incluye las imágenes y anotaciones originales de train y añade las composiciones en PNG. Conserva val/test y sus anotaciones. Contiene `images/`, `labels/`, `annotations/`, `class_mapping.json`, `dataset.yaml`, `copy_paste.json` con parámetros y procedencias, y vistas previas. COCO usa clases 1–8 y YOLO 0–7. El resumen registra la huella del banco y de la revisión manual. El generador rechaza una salida existente para evitar sobrescribirla.
+
+Los pilotos y las extracciones intermedias de esta sesión se retiraron de `preprocessed` después de verificar el dataset final. Los resúmenes ligeros de las pruebas anteriores permanecen en `results/copy-paste/`; sus rutas antiguas documentan aquellas ejecuciones.
+
+Para probar la eliminación de los parásitos de los fondos seleccionados con **Big-LaMa**:
+
+```bash
+python scripts/data/copy_paste.py inpaint --limit 20
+```
+
+Descarga el checkpoint TorchScript de [IOPaint](https://github.com/Sanster/IOPaint/blob/main/iopaint/model/lama.py), verifica su checksum y lo guarda en `models/pretrained/lama/`. Usa las dependencias existentes, incluido SAM. Compara máscaras de SAM dilatadas y cajas ampliadas sobre todos los objetos anotados de cada imagen; si SAM falla los filtros, usa la caja. Los márgenes están en `background_inpainting` dentro de la misma configuración. La muestra intenta cubrir las clases presentes en los destinos seleccionados.
+
+Las 20 imágenes producen 40 fondos de prueba y sus máscaras en `.cache/copy-paste/backgrounds-big-lama/`. El manifiesto `inpainting.json` registra procedencias, huellas, objetos, máscaras y casos de reserva con caja. Las comparativas están en `results/copy-paste/inpainting/index.html`, con una vista general en `preview.jpg`. Se comprueba que los píxeles fuera de cada máscara permanezcan intactos. Los resultados requieren revisión visual y todavía no se utilizan para generar el dataset. La prueba conserva los originales, sus anotaciones y las selecciones. Rechaza salidas existentes; `--output` y `--previews` permiten elegir otras ubicaciones.
+
+Para generar **todos los fondos seleccionados con cajas ampliadas** y revisarlos:
+
+```bash
+python scripts/data/copy_paste.py clean-backgrounds --device cpu --threads 2
+python scripts/labeling/review_clean_backgrounds.py
+```
+
+La generación usa Big-LaMa sin SAM, con un margen de ocho píxeles alrededor de todas las cajas anotadas. Por defecto emplea dos hilos de CPU para permitir que otro entrenamiento use la GPU. Guarda un PNG por imagen destino y su máscara en `.cache/copy-paste/backgrounds/`, junto a `backgrounds.json` con procedencias, parámetros y huellas. El comando reanuda trabajos incompletos y comprueba los archivos ya generados antes de omitirlos. No modifica los originales ni el dataset preliminar de entrenamiento.
+
+El visor abre `http://127.0.0.1:8769` y compara el original con el fondo limpio. Las teclas `1`, `2` y `3` marcan válido, descartado y pendiente; las flechas navegan. Permite filtrar por estado, clase de origen o identificador y resaltar la zona reconstruida. Las decisiones se guardan al revisar en `results/copy-paste/clean_background_selection.json`, separadas de la selección de destinos original. Se recuperan al volver a abrir el visor y solo pertenecen a ese banco. Descarta resultados con halos, manchas o parásitos sin anotar que no se hayan eliminado. El visor requiere que la generación haya terminado. La revisión todavía no cambia las composiciones del dataset preliminar.
+
+La versión que compone sobre los fondos limpios aprobados tiene su configuración en [`configs/copy_paste_clean.json`](../configs/copy_paste_clean.json):
+
+```bash
+python scripts/data/copy_paste.py --config configs/copy_paste_clean.json generate
+```
+
+Guarda el nuevo dataset en `data/preprocessed/parasites-1s07h-copy-paste-clean/`, disponible como `COPY_PASTE_CLEAN_DATA` en `parasite_detection.paths`. Conserva el dataset preliminar y sus resultados. Usa los 207 donantes revisados y únicamente los fondos que pasaron la segunda revisión de Big-LaMa, con diez variantes y hasta dos recortes por imagen.
+
+Para ampliar un dataset existente, aumenta `variants_per_destination` y ejecuta:
+
+```bash
+python scripts/data/copy_paste.py --config configs/copy_paste_clean.json generate --extend
+```
+
+La ampliación conserva imágenes, etiquetas e identificadores existentes y genera solo las variantes nuevas. Exige mantener los parámetros, bancos y selecciones de la generación anterior. Prepara la salida aparte, restaura el dataset anterior si falla la publicación y retira la copia temporal al terminar. El historial de ampliaciones queda en `copy_paste.json`.
+
+El muestreo `reference_classes` elige clases que ya aparecían en la imagen original. La escala `class_calibrated` compara las cajas originales de esa clase con la caja de origen del donante, teniendo en cuenta que el PNG de SAM está más ajustado que la anotación. La variación lineal es de ±10 %. Las cajas eliminadas solo sirven de referencia y no se copian como anotaciones de la composición.
+
+El ajuste de detalle `match_reference` mide los bordes de los parásitos originales antes del borrado, normaliza su contraste y busca una reducción con reescalado y suavizado que acerque la nitidez del recorte a esa referencia. Si detecta una cuadrícula repetida clara, emplea reescalado por vecino más próximo. No degrada un donante que ya resulta más suave que la referencia, salvo cuando debe reproducir una cuadrícula detectada. Mantiene el soporte de la máscara y suaviza su borde hacia dentro. Es una estimación visual de detalle y escala, no una recuperación de la resolución nativa ni de micras por píxel. Se conservan el ajuste de color y Poisson.
+
+Los parámetros generales se guardan en `copy_paste.json` y cada imagen COCO registra las referencias y transformaciones de sus recortes. La vista `appearance_preview.jpg` compara el original, color con Poisson, color con detalle y el resultado completo, manteniendo los mismos recortes y posiciones. El dataset incluye los originales de train y conserva val/test. En las composiciones nuevas solo se etiquetan los recortes pegados.
+
+Para volver a revisar tus selecciones:
+
+```bash
+python scripts/labeling/review_copy_paste_donors.py
+python scripts/labeling/select_copy_paste_backgrounds.py
+```
+
+Si necesitas extraer otro banco de SAM, instala la dependencia opcional con `bash scripts/environment/setup_sam.sh`, descarga los pesos con `python scripts/data/copy_paste.py download` y usa `extract --bank` con otra ubicación. La revisión de donantes sigue disponible y sus decisiones no modifican los PNG. Los comentarios, metadatos y funciones de extracción, revisión, composición y exportación están agrupados en `src/parasite_detection/copy_paste/`.
+
+Las pruebas del pipeline se ejecutan sin GPU:
+
+```bash
+python -m unittest discover -s tests -p test_copy_paste.py -v
+```
+
+El entrenador de YOLO admite el baseline depurado y variantes que conserven sus imágenes originales de train y añadan composiciones. Comprueba las imágenes y etiquetas COCO/YOLO de los tres splits y exige que val/test conserven las anotaciones, imágenes y etiquetas del dataset depurado. El dataloader debe cargar todo el train elegido. Los aumentos aleatorios de Ultralytics siguen desactivados para evaluar el efecto del dataset generado.
 
 ## Entorno y pesos de los modelos
 

@@ -1,0 +1,52 @@
+{
+  "dataset": "data/preprocessed/parasites-1s07h-copy-paste-clean",
+  "config": "configs/copy_paste_clean.json",
+  "accepted_backgrounds": 247,
+  "generated_images": 2470,
+  "train_images": 3627,
+  "train_annotations": 7902,
+  "pasted_objects": 4887,
+  "compositions_by_object_count": {
+    "1": 53,
+    "2": 2417
+  },
+  "pasted_per_class": {
+    "1": 531,
+    "2": 1367,
+    "3": 360,
+    "4": 158,
+    "5": 465,
+    "6": 495,
+    "7": 583,
+    "8": 928
+  },
+  "quality": {
+    "adjusted": 4329,
+    "unchanged": 484,
+    "donor_already_soft_enough": 74
+  },
+  "size_references": {
+    "same_class_original_boxes": 4887
+  },
+  "pixel_grid_references": 20,
+  "quality_score_improved_or_unchanged": 4809,
+  "quality_score_evaluated": 4813,
+  "preserved_val_test_files": 1254,
+  "verification": {
+    "only_approved_backgrounds_and_donors": true,
+    "only_pasted_objects_labeled_in_compositions": true,
+    "same_class_size_reference_for_all_objects": true,
+    "relative_scale_within_ten_percent": true,
+    "outside_pasted_boxes_unchanged": true,
+    "coco_yolo_boxes_match": true,
+    "original_train_preserved": true,
+    "val_test_preserved_byte_for_byte": true
+  },
+  "extension": {
+    "previous_train_images": 2392,
+    "added_compositions": 1235,
+    "previous_images_and_labels_preserved": 6036,
+    "previous_coco_records_preserved": true,
+    "variants_per_destination": 10
+  }
+}

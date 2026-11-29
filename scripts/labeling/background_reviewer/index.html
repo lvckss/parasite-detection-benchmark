@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revisión de fondos limpios · Parasites</title>
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><div><span class="eyebrow">PARASITES · COPY PASTE</span><h1>Fondos sin parásitos</h1></div><span id="saveStatus" role="status">Sin cambios</span></header>
+  <main>
+    <p class="intro">Conserva los fondos donde la eliminación resulte natural y no queden parásitos, contornos ni manchas extrañas</p>
+    <div id="summary" class="summary" aria-live="polite">Cargando fondos…</div>
+    <section class="toolbar" aria-label="Filtros de fondos">
+      <label>Revisión<select id="filter"><option value="pending">Pendientes</option><option value="all">Todos</option><option value="accepted">Válidos</option><option value="rejected">Descartados</option></select></label>
+      <label>Clase de origen<select id="category"><option value="all">Todas las clases</option></select></label>
+      <label>Buscar imagen<input id="search" type="search" placeholder="Identificador"></label>
+      <label class="toggle"><input id="showMask" type="checkbox"> Resaltar zona reconstruida</label>
+    </section>
+    <p id="error" class="error" role="alert" hidden></p>
+    <div class="workspace">
+      <section class="review" aria-label="Revisión de fondo">
+        <div class="review-heading"><h2 id="imageTitle">Selecciona un fondo</h2><span id="position"></span></div>
+        <div class="decisions"><button id="accept" class="accept" disabled>1 · Válido</button><button id="reject" disabled>2 · Descartar</button><button id="reset" disabled>3 · Pendiente</button></div>
+        <div class="comparison">
+          <figure><figcaption>Original</figcaption><a id="originalLink" target="_blank" rel="noopener"><div class="image-panel"><img id="originalImage" alt="Imagen original" hidden></div></a></figure>
+          <figure><figcaption>Fondo limpio · Big-LaMa con cajas ampliadas</figcaption><a id="cleanLink" target="_blank" rel="noopener"><div class="image-panel"><img id="cleanImage" alt="Fondo reconstruido" hidden><img id="maskImage" class="mask-overlay" alt="" hidden></div></a></figure>
+        </div>
+        <p id="imageDetails" class="details"></p>
+        <p class="details">Haz clic en una imagen para abrirla a tamaño completo</p>
+        <div class="navigation"><button id="previous" disabled>← Anterior</button><span>1–3 revisan y avanzan · ← → navegan</span><button id="next" disabled>Siguiente →</button></div>
+      </section>
+      <aside><h2 id="visibleCount">Fondos</h2><div id="candidates" class="candidates"></div></aside>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

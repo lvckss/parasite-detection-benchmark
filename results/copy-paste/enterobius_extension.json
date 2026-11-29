@@ -1,0 +1,52 @@
+{
+  "status": "20_new_cutouts_ready_for_manual_review",
+  "bank": "data/preprocessed/copy-paste/donors-review-enterobius-plus20-diverse",
+  "selection": "results/copy-paste/donor_selection_enterobius_plus20_diverse.json",
+  "extension": {
+    "base_bank_sha256": "0c58fc19cd3f0ddef9709ddba65682afc4f3265388466d3e303cc05e6306e466",
+    "base_selection_sha256": "4d89217acf33938536ce782ef744ba4a0d8ae97e324ead5539db7fb120528bd2",
+    "extraction_bank_sha256": "5e80a5c8121f9b599cf72d4053ee8ecbc28c5bb4a209d13cbcf599cd9658e717",
+    "category_id": 3,
+    "requested": 20,
+    "max_new_per_image": 2,
+    "added_annotation_ids": [
+      385,
+      392,
+      755,
+      850,
+      853,
+      1248,
+      1329,
+      1330,
+      1748,
+      1750,
+      2161,
+      2187,
+      2618,
+      2619,
+      2960,
+      2964,
+      3408,
+      3410,
+      3464,
+      3465
+    ]
+  },
+  "new_source_images": {
+    "90": 2,
+    "174": 2,
+    "371": 2,
+    "565": 2,
+    "576": 2,
+    "656": 2,
+    "672": 2,
+    "983": 1,
+    "1353": 2,
+    "1372": 2,
+    "1476": 1
+  },
+  "previous_decisions_preserved": true,
+  "accepted_before_extension": 191,
+  "rejected_before_extension": 18,
+  "new_pending": 20
+}

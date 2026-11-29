@@ -1,0 +1,9 @@
+{
+  "run_name": "copy_paste_augmentation",
+  "split": "val",
+  "batch_size": 2,
+  "rounded_predictions": false,
+  "checkpoint": "models/trained/fasterrcnn_v2/copy_paste_augmentation/best_model.pth",
+  "map": 0.6703992081314277,
+  "map50": 0.8118131284085539
+}

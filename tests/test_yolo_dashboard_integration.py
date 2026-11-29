@@ -39,7 +39,7 @@ class YoloDashboardIntegrationTests(unittest.TestCase):
                 data = root / "data"
                 (data / "annotations").mkdir(parents=True)
                 shutil.copy2(yolo.DEDUP_DATA / "class_mapping.json", data / "class_mapping.json")
-                for split in ("train", "val"):
+                for split in ("train", "val", "test"):
                     (data / "images" / split).mkdir(parents=True)
                     shutil.copytree(yolo.DEDUP_DATA / "labels" / split, data / "labels" / split)
                     shutil.copy2(yolo.DEDUP_DATA / "annotations" / f"instances_{split}.json",
