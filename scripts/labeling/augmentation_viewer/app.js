@@ -18,7 +18,43 @@ const transformNames = {
   dropout: 'Dropout',
 };
 
-const state = { images: [], labels: {}, filtered: [], rendered: 0 };
+const state = { images: [], labels: {}, categories: {}, filtered: [], rendered: 0 };
+const boxColors = ['#ff6b3d', '#3db5ff', '#b7ee78', '#ffd23d', '#d98cff', '#3dffd2', '#ff5c9a', '#ffffff'];
+const svgNS = 'http://www.w3.org/2000/svg';
+
+// imagen con sus cajas COCO [x, y, ancho, alto, clase] dibujadas encima, en coordenadas de píxel de la imagen
+function makeFigure(imageId, alt, view) {
+  const figure = document.createElement('div');
+  figure.className = 'figure';
+  const image = document.createElement('img');
+  image.src = `/image/${encodeURIComponent(imageId)}`;
+  image.alt = alt;
+  image.loading = 'lazy';
+  figure.append(image);
+  if (view && view.size) {
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('class', 'box-layer');
+    svg.setAttribute('viewBox', `0 0 ${view.size[0]} ${view.size[1]}`);
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    for (const [x, y, w, h, category] of view.boxes) {
+      const rect = document.createElementNS(svgNS, 'rect');
+      Object.entries({ x, y, width: w, height: h }).forEach(([k, v]) => rect.setAttribute(k, v));
+      rect.setAttribute('stroke', boxColors[(category - 1) % boxColors.length]);
+      const title = document.createElementNS(svgNS, 'title');
+      title.textContent = state.categories[category] || `Clase ${category}`;
+      rect.append(title);
+      svg.append(rect);
+    }
+    figure.append(svg);
+  }
+  return figure;
+}
+
+function setShowBoxes(show) {
+  document.body.classList.toggle('hide-boxes', !show);
+  $('showBoxes').checked = show;
+  $('showBoxesDialog').checked = show;
+}
 const $ = (id) => document.getElementById(id);
 const gallery = $('gallery');
 const sentinel = $('sentinel');
@@ -37,6 +73,7 @@ async function refreshLabels() {
     const data = await response.json();
     state.images = data.images;
     state.labels = data.labels;
+    state.categories = data.categories || {};
     $('imageCount').textContent = state.images.length.toLocaleString('es');
     $('classifiedCount').textContent = state.images.filter((image) => image.label).length.toLocaleString('es');
     $('error').hidden = true;
@@ -95,10 +132,7 @@ function makeCard(record) {
   card.type = 'button';
   card.addEventListener('click', () => openComparison(record));
 
-  const image = document.createElement('img');
-  image.src = `/image/${encodeURIComponent(record.id)}`;
-  image.alt = `Original ${record.stem}`;
-  image.loading = 'lazy';
+  const image = makeFigure(record.id, `Original ${record.stem}`, record);
 
   const info = document.createElement('span');
   info.className = 'card-info';
@@ -124,24 +158,22 @@ function openComparison(record) {
 
   const grid = $('comparisonGrid');
   grid.replaceChildren();
-  grid.append(makeComparisonPanel('Original', record.id, []));
+  grid.append(makeComparisonPanel('Original', record.id, [], record));
   for (const variant of record.variants) {
-    grid.append(makeComparisonPanel(`Variante ${variant.index}`, variant.id, variant.transforms));
+    grid.append(makeComparisonPanel(`Variante ${variant.index}`, variant.id, variant.transforms, variant));
   }
   $('compareDialog').showModal();
 }
 
-function makeComparisonPanel(title, imageId, transforms) {
+function makeComparisonPanel(title, imageId, transforms, view) {
   const panel = document.createElement('article');
   panel.className = 'comparison-panel';
   const heading = document.createElement('h3');
   heading.textContent = title;
-  const image = document.createElement('img');
-  image.src = `/image/${encodeURIComponent(imageId)}`;
-  image.alt = `${title}: ${imageId}`;
-  image.loading = 'lazy';
+  const image = makeFigure(imageId, `${title}: ${imageId}`, view);
   const caption = document.createElement('small');
-  caption.textContent = imageId;
+  const n = view && view.boxes ? view.boxes.length : 0;
+  caption.textContent = `${imageId} · ${n} ${n === 1 ? 'caja' : 'cajas'}`;
   const badges = document.createElement('div');
   badges.className = 'transform-list';
   if (transforms.length) {
@@ -170,6 +202,8 @@ $('refreshLabels').addEventListener('click', () => {
     $('error').hidden = false;
   });
 });
+$('showBoxes').addEventListener('change', (event) => setShowBoxes(event.target.checked));
+$('showBoxesDialog').addEventListener('change', (event) => setShowBoxes(event.target.checked));
 $('dialogClose').addEventListener('click', () => $('compareDialog').close());
 $('compareDialog').addEventListener('click', (event) => {
   if (event.target === $('compareDialog')) $('compareDialog').close();

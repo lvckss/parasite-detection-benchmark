@@ -24,6 +24,7 @@
         <select id="categoryFilter"><option value="all">Todas</option></select>
       </label>
       <button id="refreshLabels" class="refresh-button" type="button">Actualizar etiquetas</button>
+      <label class="box-toggle"><input id="showBoxes" type="checkbox" checked> Mostrar cajas</label>
       <span id="visibleCount"></span>
     </section>
     <div id="error" class="error" hidden></div>
@@ -34,7 +35,10 @@
   <dialog id="compareDialog" class="compare-dialog">
     <div class="dialog-header">
       <div><span class="eyebrow">COMPARACIÓN</span><h2 id="dialogTitle"></h2></div>
-      <button id="dialogClose" class="close-button" aria-label="Cerrar">✕</button>
+      <div class="dialog-actions">
+        <label class="box-toggle"><input id="showBoxesDialog" type="checkbox" checked> Mostrar cajas</label>
+        <button id="dialogClose" class="close-button" aria-label="Cerrar">✕</button>
+      </div>
     </div>
     <div id="classification" class="classification"></div>
     <div id="comparisonGrid" class="comparison-grid"></div>

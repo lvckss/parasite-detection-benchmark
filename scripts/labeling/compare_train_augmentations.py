@@ -26,6 +26,11 @@ LABELS = {
 }
 
 
+def load_categories(data_dir: Path = DEFAULT_DATA_DIR) -> dict[int, str]:
+    coco = json.loads((Path(data_dir) / "annotations/instances_train.json").read_text(encoding="utf-8"))
+    return {category["id"]: category["name"] for category in coco["categories"]}
+
+
 def load_records(data_dir: Path = DEFAULT_DATA_DIR) -> tuple[list[dict], dict[str, Path]]:
     data_dir = Path(data_dir)
     annotations_file = data_dir / "annotations/instances_train.json"
@@ -36,6 +41,15 @@ def load_records(data_dir: Path = DEFAULT_DATA_DIR) -> tuple[list[dict], dict[st
         )
 
     coco = json.loads(annotations_file.read_text(encoding="utf-8"))
+    # cajas de cada imagen en píxeles [x, y, ancho, alto] con su clase, para dibujarlas sobre la imagen
+    boxes = {}
+    for annotation in coco["annotations"]:
+        boxes.setdefault(annotation["image_id"], []).append(
+            [*(round(v, 1) for v in annotation["bbox"]), annotation["category_id"]])
+
+    def view(image: dict) -> dict:
+        return {"size": [image["width"], image["height"]], "boxes": boxes.get(image["id"], [])}
+
     originals = {}
     variants_by_source = {}
     image_paths = {}
@@ -74,11 +88,13 @@ def load_records(data_dir: Path = DEFAULT_DATA_DIR) -> tuple[list[dict], dict[st
         records.append({
             "id": original["file_name"],
             "stem": Path(original["file_name"]).stem,
+            **view(original),
             "variants": [
                 {
                     "id": variant["file_name"],
                     "index": variant["augmentation_index"],
                     "transforms": variant["applied_transforms"],
+                    **view(variant),
                 }
                 for variant in variants
             ],
@@ -90,6 +106,7 @@ def load_records(data_dir: Path = DEFAULT_DATA_DIR) -> tuple[list[dict], dict[st
 class Handler(BaseHTTPRequestHandler):
     records: list[dict] = []
     image_paths: dict[str, Path] = {}
+    categories: dict[int, str] = {}
 
     def log_message(self, fmt: str, *args: object) -> None:
         print(f"[{self.log_date_time_string()}] {fmt % args}")
@@ -126,7 +143,7 @@ class Handler(BaseHTTPRequestHandler):
                 {**record, "label": labels.get(record["stem"])}
                 for record in self.records
             ]
-            self.send_json({"images": records, "labels": LABELS})
+            self.send_json({"images": records, "labels": LABELS, "categories": self.categories})
             return
 
         if route.path.startswith("/image/"):
@@ -167,6 +184,7 @@ def main() -> None:
     args = parser.parse_args()
 
     Handler.records, Handler.image_paths = load_records(args.data_dir)
+    Handler.categories = load_categories(args.data_dir)
     server = ThreadingHTTPServer((args.host, args.port), Handler)
     url = f"http://{args.host}:{args.port}"
     print(f"Comparador listo: {url}")
