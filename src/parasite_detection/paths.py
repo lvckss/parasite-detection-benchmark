@@ -35,5 +35,17 @@ DEDUP_DATA = ROOT / "data/preprocessed/parasites-1s07h-dedup"
 COPY_PASTE_DATA = ROOT / "data/preprocessed/parasites-1s07h-copy-paste"
 COPY_PASTE_CLEAN_DATA = ROOT / "data/preprocessed/parasites-1s07h-copy-paste-clean"
 COPY_PASTE_V2_DATA = COPY_PASTE_CLEAN_DATA
+TRAIN_MANIFEST = ROOT / "results/visual-labels/dinov2_train_order.json"
 MODELS = ROOT / "models"
 RESULTS = ROOT / "results"
+
+
+def get_experiment_data_dir(default=DEDUP_DATA) -> Path:
+    """Resolve the selected dataset, allowing cloud notebooks to override it."""
+    configured = os.environ.get("PARASITE_DATA_DIR")
+    return Path(configured).expanduser().resolve() if configured else Path(default)
+
+
+def get_experiment_run_name(default: str) -> str:
+    """Resolve the run name, allowing repeated cloud experiments to stay separate."""
+    return os.environ.get("PARASITE_RUN_NAME", default)

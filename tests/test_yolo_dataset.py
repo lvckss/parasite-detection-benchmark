@@ -41,16 +41,23 @@ class YoloDatasetTests(unittest.TestCase):
                 coco["annotations"].append({"id": image_id, "image_id": image_id, "category_id": 1,
                                             "bbox": [12, 12, 8, 8], "area": 64, "iscrowd": 0})
             self.write_split(self.baseline, split, coco)
-        mapping = [{"yolo_id": c["id"] - 1, "coco_id": c["id"], "name": c["name"]} for c in self.categories]
+        mapping = [{"yolo_id": c["id"] - 1, "coco_id": c["id"], "torchvision_label": c["id"],
+                    "name": c["name"]} for c in self.categories]
         (self.baseline / "class_mapping.json").write_text(json.dumps(mapping))
         shutil.copytree(self.baseline, self.augmented)
         coco = self.read_split(self.augmented, "train")
-        coco["images"].append({"id": 5, "file_name": "copy_paste_000001.png", "width": 32, "height": 32})
+        coco["images"].append({"id": 5, "file_name": "copy_paste_000001.png", "width": 32, "height": 32,
+                               "source_image_id": 1, "augmentation_index": 1,
+                               "copy_paste": [{"category_id": 1, "bbox": [12, 12, 8, 8]}]})
         coco["annotations"].append({"id": 5, "image_id": 5, "category_id": 1,
                                     "bbox": [12, 12, 8, 8], "area": 64, "iscrowd": 0})
         self.write_split(self.augmented, "train", coco)
         Image.new("RGB", (32, 32), "white").save(self.augmented / "images/train/copy_paste_000001.png")
         (self.augmented / "labels/train/copy_paste_000001.txt").write_text("0 0.5 0.5 0.25 0.25\n")
+        (self.augmented / "copy_paste.json").write_text(json.dumps({
+            "settings": {"composition": {"variants_per_destination": 1}},
+            "generated_images": 1, "pasted_objects": 1,
+        }))
 
     def read_split(self, directory, split):
         return json.loads((directory / "annotations" / f"instances_{split}.json").read_text())
@@ -78,6 +85,9 @@ class YoloDatasetTests(unittest.TestCase):
     def test_augmented_train_cannot_omit_original_images(self):
         coco = self.read_split(self.augmented, "train")
         coco["images"] = coco["images"][1:]
+        coco["annotations"] = [a for a in coco["annotations"] if a["image_id"] != 1]
+        (self.augmented / "images/train/000001.png").unlink()
+        (self.augmented / "labels/train/000001.txt").unlink()
         self.write_split(self.augmented, "train", coco)
         with self.assertRaisesRegex(ValueError, "conservar todas"):
             yolo._check_dataset(self.augmented)
@@ -103,16 +113,34 @@ class YoloDatasetTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "imágenes y etiquetas de test"):
             yolo._check_dataset(self.augmented)
 
-    def test_loader_rejects_generated_image_discarded_for_invalid_label(self):
+    def test_invalid_generated_label_is_rejected_before_loading(self):
         (self.augmented / "labels/train/copy_paste_000001.txt").write_text("8 0.5 0.5 0.25 0.25\n")
-        with self.assertRaisesRegex(ValueError, "dataloader debe conservar todas"):
+        with self.assertRaisesRegex(ValueError, "Etiqueta fuera de rango"):
             self.build_train()
+
+    def test_coco_and_yolo_validate_copy_paste_sources_and_manifest_totals(self):
+        from parasite_detection.dataset_validation import validate_coco_dataset
+
+        validate_coco_dataset(self.augmented, expected_train_stems={"000001", "000002"})
+        coco = self.read_split(self.augmented, "train")
+        coco["images"][-1]["source_image_id"] = 999
+        self.write_split(self.augmented, "train", coco)
+        with self.assertRaisesRegex(ValueError, "fuente inexistente"):
+            yolo._check_dataset(self.augmented)
+        coco["images"][-1]["source_image_id"] = 1
+        self.write_split(self.augmented, "train", coco)
+        path = self.augmented / "copy_paste.json"
+        metadata = json.loads(path.read_text())
+        metadata["generated_images"] = 2
+        path.write_text(json.dumps(metadata))
+        with self.assertRaisesRegex(ValueError, "totales del manifiesto"):
+            validate_coco_dataset(self.augmented, expected_train_stems={"000001", "000002"})
 
     def test_duplicate_images_and_extra_baseline_images_are_rejected(self):
         coco = self.read_split(self.augmented, "train")
         coco["images"].append(coco["images"][0])
         self.write_split(self.augmented, "train", coco)
-        with self.assertRaisesRegex(ValueError, "repetidos"):
+        with self.assertRaisesRegex(ValueError, "únicos"):
             yolo._check_dataset(self.augmented)
         coco = self.read_split(self.baseline, "train")
         coco["images"].append({"id": 5, "file_name": "extra.png", "width": 32, "height": 32})

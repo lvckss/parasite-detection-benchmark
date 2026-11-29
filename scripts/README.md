@@ -17,18 +17,22 @@ scripts/
 ├── labeling/
 │   ├── order_train_images_by_similarity.py
 │   ├── classify_train_images.py
+│   ├── compare_train_augmentations.py
 │   ├── select_copy_paste_backgrounds.py
 │   ├── review_copy_paste_donors.py
 │   ├── review_clean_backgrounds.py
 │   ├── visual_labeler/
+│   ├── augmentation_viewer/
 │   ├── copy_paste_selector/
-│   └── donor_reviewer/
+│   ├── donor_reviewer/
+│   └── background_reviewer/
 ├── training/
 │   ├── train_faster_rcnn.py
 │   └── train_yolo.py
 └── evaluation/
     ├── evaluate_faster_rcnn.py
-    └── evaluate_yolo.py
+    ├── evaluate_yolo.py
+    └── benchmark_latency.py
 ```
 
 ## Análisis de errores de Copy-Paste frente a baseline
@@ -235,7 +239,7 @@ Por defecto usa el dataset deduplicado, cuyo val y test coinciden con los origin
 python scripts/training/train_yolo.py --device cuda
 ```
 
-El nombre predeterminado es `baseline_ultralytics`, separado del baseline anterior con el bucle personalizado. Antes de entrenar se comprueba que el train contiene exactamente las 1.157 imágenes depuradas del manifiesto y sus etiquetas. El dataloader vuelve a comprobar los IDs después de cargar las imágenes. Train y validation necesitan imágenes, anotaciones YOLO y anotaciones COCO.
+El nombre predeterminado es `baseline_ultralytics`, separado del baseline anterior con el bucle personalizado. Antes de entrenar se comprueba que las imágenes, anotaciones COCO y etiquetas YOLO coincidan en train y validation, incluidas las cajas y clases. Test se valida al evaluarlo. El train debe ser el del manifiesto depurado o una variante creada por `create_augmented_dataset.py`, con sus imágenes fuente y `augmentation_config.json` coherentes. El dataloader comprueba además que Ultralytics conserve todos los archivos anotados. Puedes seleccionar el mismo dataset para ambos entrenadores con `PARASITE_DATA_DIR` o indicar `--data-dir`.
 
 El baseline no aplica aumentos aleatorios. El dataloader de train usa exclusivamente `LetterBox` y `Format`, y se comprueba esa lista de transformaciones. Los parámetros de augmentations se guardan a cero en los argumentos de la ejecución.
 
@@ -267,7 +271,7 @@ python scripts/training/train_yolo.py \
 
 Ultralytics recupera optimizador, scaler y EMA. Al finalizar normalmente, el motor retira el optimizador de los checkpoints: esos archivos sirven para inferencia, pero no para reanudar esta misma ejecución. Para otro experimento, usa un nuevo `run_name`. Los antiguos `.pth` se pueden leer con `load_trained_model` para evaluar sus pesos, pero no reanudar con el nuevo motor.
 
-Desde [`04_yolov10s_training.ipynb`](../notebooks/04_yolov10s_training.ipynb), reinicia el kernel para cargar el módulo actualizado:
+Desde [`05_yolov10s_training.ipynb`](../notebooks/05_yolov10s_training.ipynb), reinicia el kernel para cargar el módulo actualizado:
 
 ```python
 from parasite_detection.yolo import TrainConfig, train_model
@@ -296,7 +300,18 @@ python scripts/evaluation/evaluate_yolo.py --split val
 python scripts/evaluation/evaluate_yolo.py --split test
 ```
 
-Las predicciones salen de `CocoValidator`, el mismo letterbox cuadrado y la misma salida one-to-one sin NMS (confianza `0.001`, 100 detecciones) con los que se eligió el checkpoint, así que el mAP de val debe coincidir con `best_validation.json`. La latencia se mide en una pasada aparte con lote 1: preprocesado, red y postprocesado, sin la lectura de la imagen y sin las 3 primeras imágenes. Usa los mismos hilos de CPU que torch por defecto (Ultralytics los limita a 8), para compararla con Faster R-CNN medido en la misma máquina. [`05_yolov10s_test_analysis.ipynb`](../notebooks/05_yolov10s_test_analysis.ipynb) genera las figuras en `results/figures/yolov10s/<run_name>/`.
+Las predicciones salen de `CocoValidator`, el mismo letterbox cuadrado y la misma salida one-to-one sin NMS (confianza `0.001`, 100 detecciones) con los que se eligió el checkpoint, así que el mAP de val debe coincidir con `best_validation.json`. La latencia se mide en una pasada aparte con lote 1: preprocesado, red y postprocesado, sin la lectura de la imagen y sin las 3 primeras imágenes. Usa los mismos hilos de CPU que torch por defecto (Ultralytics los limita a 8), para compararla con Faster R-CNN medido en la misma máquina. [`06_yolov10s_test_analysis.ipynb`](../notebooks/06_yolov10s_test_analysis.ipynb) genera las figuras en `results/figures/yolov10s/<run_name>/`.
+
+## Comparación de latencias
+
+La latencia de las pasadas de evaluación varía mucho en un portátil (energía, temperatura). Para comparar modelos, [`evaluation/benchmark_latency.py`](evaluation/benchmark_latency.py) carga varios detectores y los alterna imagen a imagen, cambiando el orden en cada imagen, sobre las mismas imágenes de test (50 por defecto, semilla 42, más 3 de calentamiento). Todos usan los mismos hilos de CPU, lote 1 y la imagen ya en memoria. Guarda la mediana, p25, p75, p95 y media en `results/metrics/latency/<split>_<device>.json` y el tiempo de cada imagen en un CSV con el mismo nombre.
+
+```bash
+python scripts/evaluation/benchmark_latency.py
+python scripts/evaluation/benchmark_latency.py --model fasterrcnn_v2:baseline --model yolov10s:baseline --images 100
+```
+
+Entrena cada experimento donde quieras, pero mide todas las latencias en la misma máquina. Las mejoras que no cambian la arquitectura ni la inferencia (aumentos, muestreo, pérdidas) tienen la misma latencia que su baseline.
 
 ## Dashboard de entrenamiento
 
@@ -306,7 +321,7 @@ Las predicciones salen de `CocoValidator`, el mismo letterbox cuadrado y la mism
 python scripts/training/demo_dashboard.py --output /tmp/dashboard-demo --delay 0
 ```
 
-Abre `/tmp/dashboard-demo/report.html` directamente en un navegador. La carpeta debe estar vacía. Para probar el modo LIVE, usa [`05_training_dashboard_demo.ipynb`](../notebooks/05_training_dashboard_demo.ipynb). Ambos entrenadores admiten `train_model(config, dashboard=dashboard)`; el historial CSV y los checkpoints siguen siendo los originales. [API, persistencia y pruebas](../src/parasite_detection/dashboard/README.md).
+Abre `/tmp/dashboard-demo/report.html` directamente en un navegador. La carpeta debe estar vacía. El modo LIVE se ve al entrenar desde los notebooks de cada modelo. Ambos entrenadores admiten `train_model(config, dashboard=dashboard)`; el historial CSV y los checkpoints siguen siendo los originales. [API, persistencia y pruebas](../src/parasite_detection/dashboard/README.md).
 
 ## Descarga y preparación del dataset
 
@@ -315,6 +330,7 @@ Abre `/tmp/dashboard-demo/report.html` directamente en un navegador. La carpeta 
 | [`download_dataset.py`](data/download_dataset.py) | Descarga los Parquet originales de Hugging Face según la revisión y los checksums fijados en `configs/dataset.json`. Los guarda en `data/raw/parasites-1s07h/`. | `just dataset` |
 | [`prepare_dataset.py`](data/prepare_dataset.py) | Extrae las imágenes y exporta las anotaciones a formatos COCO y YOLO en `data/converted/parasites-1s07h/`. Conserva las particiones originales. | `just prepare` |
 | [`deduplicate_train.py`](data/deduplicate_train.py) | Genera `data/preprocessed/parasites-1s07h-dedup/`, quitando del train imágenes casi duplicadas de validation o test. Mantiene validation y test y guarda el registro en `results/metrics/deduplication/train_removed_near_duplicates.csv`. El umbral predeterminado es `0.90`. | `python scripts/data/deduplicate_train.py` |
+| [`create_augmented_dataset.py`](create_augmented_dataset.py) | Genera `data/preprocessed/parasites-1s07h-augmented-v1/` desde el train deduplicado, conserva los originales, añade las variantes de `configs/augmentation.json` y deja val/test intactos. | `python scripts/create_augmented_dataset.py` |
 
 Flujo inicial: `just dataset` → `just prepare`.
 
@@ -324,9 +340,11 @@ Flujo inicial: `just dataset` → `just prepare`.
 |---|---|---|
 | [`order_train_images_by_similarity.py`](labeling/order_train_images_by_similarity.py) | Extrae embeddings DINOv2 ViT-S/14 del train depurado, calcula un recorrido por similitud visual y lo reparte entre Alejandro, Rodrigo y Lucas. Requiere exactamente las 1.157 imágenes depuradas; usa CUDA por defecto. Guarda los embeddings en `.cache/visual-labels/` y el orden y lotes en `results/visual-labels/dinov2_train_order.json`. | `python scripts/labeling/order_train_images_by_similarity.py` |
 | [`classify_train_images.py`](labeling/classify_train_images.py) | Inicia el servidor local de la herramienta de etiquetado. Lee únicamente las imágenes del train depurado y requiere que exista el manifiesto de ordenación. | `just label` |
+| [`compare_train_augmentations.py`](labeling/compare_train_augmentations.py) | Abre la web local para revisar originales y variantes de una carpeta aumentada que incluya `applied_transforms`. | `python scripts/labeling/compare_train_augmentations.py --data-dir data/preprocessed/parasites-1s07h-augmented-v1` |
 | [`visual_labeler/`](labeling/visual_labeler/) | Contiene la página, la lógica de interacción y los estilos que sirve el clasificador. No se ejecutan directamente. | Se cargan al iniciar `classify_train_images.py`. |
+| [`augmentation_viewer/`](labeling/augmentation_viewer/) | Contiene la página, la lógica de comparación y los estilos del visor de augmentaciones. No se ejecutan directamente. | Se sirven al iniciar `compare_train_augmentations.py`. |
 
-Para cambiar los parámetros de la ordenación, consulta `python scripts/labeling/order_train_images_by_similarity.py --help`. La primera ejecución descarga el código y los pesos preentrenados de DINOv2 mediante Torch Hub.
+Para cambiar los parámetros de la ordenación, consulta `python scripts/labeling/order_train_images_by_similarity.py --help`. La primera ejecución descarga el código y los pesos preentrenados de DINOv2 mediante Torch Hub. Ambos servidores se detienen con `Ctrl+C`; puedes consultar sus opciones con `--help`.
 
 ## Preparación y notebooks
 

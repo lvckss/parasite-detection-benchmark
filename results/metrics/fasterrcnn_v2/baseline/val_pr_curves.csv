@@ -37,15 +37,15 @@ iou,category_id,name,recall,precision
 0.5,1,Ancylostoma Spp,0.35,1.0
 0.5,1,Ancylostoma Spp,0.36,1.0
 0.5,1,Ancylostoma Spp,0.37,1.0
-0.5,1,Ancylostoma Spp,0.38,0.9047619047619048
-0.5,1,Ancylostoma Spp,0.39,0.9047619047619048
-0.5,1,Ancylostoma Spp,0.4,0.9047619047619048
-0.5,1,Ancylostoma Spp,0.41,0.9047619047619048
-0.5,1,Ancylostoma Spp,0.42,0.9047619047619048
-0.5,1,Ancylostoma Spp,0.43,0.9047619047619048
-0.5,1,Ancylostoma Spp,0.44,0.9047619047619048
-0.5,1,Ancylostoma Spp,0.45,0.88
-0.5,1,Ancylostoma Spp,0.46,0.88
+0.5,1,Ancylostoma Spp,0.38,0.9090909090909091
+0.5,1,Ancylostoma Spp,0.39,0.9090909090909091
+0.5,1,Ancylostoma Spp,0.4,0.9090909090909091
+0.5,1,Ancylostoma Spp,0.41,0.9090909090909091
+0.5,1,Ancylostoma Spp,0.42,0.9090909090909091
+0.5,1,Ancylostoma Spp,0.43,0.9090909090909091
+0.5,1,Ancylostoma Spp,0.44,0.9090909090909091
+0.5,1,Ancylostoma Spp,0.45,0.9090909090909091
+0.5,1,Ancylostoma Spp,0.46,0.9090909090909091
 0.5,1,Ancylostoma Spp,0.47,0.88
 0.5,1,Ancylostoma Spp,0.48,0.88
 0.5,1,Ancylostoma Spp,0.49,0.88
@@ -246,14 +246,14 @@ iou,category_id,name,recall,precision
 0.5,3,Enterobius Vermicularis,0.42,0.94
 0.5,3,Enterobius Vermicularis,0.43,0.94
 0.5,3,Enterobius Vermicularis,0.44,0.94
-0.5,3,Enterobius Vermicularis,0.45,0.9333333333333333
-0.5,3,Enterobius Vermicularis,0.46,0.9333333333333333
-0.5,3,Enterobius Vermicularis,0.47,0.9333333333333333
-0.5,3,Enterobius Vermicularis,0.48,0.9333333333333333
-0.5,3,Enterobius Vermicularis,0.49,0.9333333333333333
-0.5,3,Enterobius Vermicularis,0.5,0.9333333333333333
-0.5,3,Enterobius Vermicularis,0.51,0.9333333333333333
-0.5,3,Enterobius Vermicularis,0.52,0.9333333333333333
+0.5,3,Enterobius Vermicularis,0.45,0.9322033898305084
+0.5,3,Enterobius Vermicularis,0.46,0.9322033898305084
+0.5,3,Enterobius Vermicularis,0.47,0.9322033898305084
+0.5,3,Enterobius Vermicularis,0.48,0.9322033898305084
+0.5,3,Enterobius Vermicularis,0.49,0.9322033898305084
+0.5,3,Enterobius Vermicularis,0.5,0.9322033898305084
+0.5,3,Enterobius Vermicularis,0.51,0.9322033898305084
+0.5,3,Enterobius Vermicularis,0.52,0.9206349206349206
 0.5,3,Enterobius Vermicularis,0.53,0.9206349206349206
 0.5,3,Enterobius Vermicularis,0.54,0.9206349206349206
 0.5,3,Enterobius Vermicularis,0.55,0.9117647058823529
@@ -274,8 +274,8 @@ iou,category_id,name,recall,precision
 0.5,3,Enterobius Vermicularis,0.7,0.8522727272727273
 0.5,3,Enterobius Vermicularis,0.71,0.8444444444444444
 0.5,3,Enterobius Vermicularis,0.72,0.8105263157894737
-0.5,3,Enterobius Vermicularis,0.73,0.8061224489795918
-0.5,3,Enterobius Vermicularis,0.74,0.8061224489795918
+0.5,3,Enterobius Vermicularis,0.73,0.8041237113402062
+0.5,3,Enterobius Vermicularis,0.74,0.797979797979798
 0.5,3,Enterobius Vermicularis,0.75,0.7941176470588235
 0.5,3,Enterobius Vermicularis,0.76,0.7941176470588235
 0.5,3,Enterobius Vermicularis,0.77,0.7884615384615384
@@ -291,10 +291,10 @@ iou,category_id,name,recall,precision
 0.5,3,Enterobius Vermicularis,0.87,0.6503496503496503
 0.5,3,Enterobius Vermicularis,0.88,0.6064516129032258
 0.5,3,Enterobius Vermicularis,0.89,0.5900621118012422
-0.5,3,Enterobius Vermicularis,0.9,0.5853658536585366
+0.5,3,Enterobius Vermicularis,0.9,0.5818181818181818
 0.5,3,Enterobius Vermicularis,0.91,0.5808383233532934
 0.5,3,Enterobius Vermicularis,0.92,0.5536723163841808
-0.5,3,Enterobius Vermicularis,0.93,0.5
+0.5,3,Enterobius Vermicularis,0.93,0.5025380710659898
 0.5,3,Enterobius Vermicularis,0.94,0.0
 0.5,3,Enterobius Vermicularis,0.95,0.0
 0.5,3,Enterobius Vermicularis,0.96,0.0
@@ -363,13 +363,13 @@ iou,category_id,name,recall,precision
 0.5,4,Fasciola Hepatica,0.58,0.8
 0.5,4,Fasciola Hepatica,0.59,0.8
 0.5,4,Fasciola Hepatica,0.6,0.8
-0.5,4,Fasciola Hepatica,0.61,0.6578947368421053
-0.5,4,Fasciola Hepatica,0.62,0.6578947368421053
+0.5,4,Fasciola Hepatica,0.61,0.6944444444444444
+0.5,4,Fasciola Hepatica,0.62,0.6944444444444444
 0.5,4,Fasciola Hepatica,0.63,0.65
 0.5,4,Fasciola Hepatica,0.64,0.65
 0.5,4,Fasciola Hepatica,0.65,0.65
-0.5,4,Fasciola Hepatica,0.66,0.5869565217391305
-0.5,4,Fasciola Hepatica,0.67,0.5869565217391305
+0.5,4,Fasciola Hepatica,0.66,0.5833333333333334
+0.5,4,Fasciola Hepatica,0.67,0.5833333333333334
 0.5,4,Fasciola Hepatica,0.68,0.5833333333333334
 0.5,4,Fasciola Hepatica,0.69,0.5833333333333334
 0.5,4,Fasciola Hepatica,0.7,0.5769230769230769
@@ -571,20 +571,20 @@ iou,category_id,name,recall,precision
 0.5,6,Schistosoma,0.64,0.8269230769230769
 0.5,6,Schistosoma,0.65,0.8269230769230769
 0.5,6,Schistosoma,0.66,0.8148148148148148
-0.5,6,Schistosoma,0.67,0.796875
-0.5,6,Schistosoma,0.68,0.796875
-0.5,6,Schistosoma,0.69,0.796875
-0.5,6,Schistosoma,0.7,0.796875
-0.5,6,Schistosoma,0.71,0.796875
-0.5,6,Schistosoma,0.72,0.796875
-0.5,6,Schistosoma,0.73,0.796875
-0.5,6,Schistosoma,0.74,0.796875
-0.5,6,Schistosoma,0.75,0.796875
-0.5,6,Schistosoma,0.76,0.796875
-0.5,6,Schistosoma,0.77,0.796875
-0.5,6,Schistosoma,0.78,0.7536231884057971
-0.5,6,Schistosoma,0.79,0.6973684210526315
-0.5,6,Schistosoma,0.8,0.6973684210526315
+0.5,6,Schistosoma,0.67,0.7966101694915254
+0.5,6,Schistosoma,0.68,0.7966101694915254
+0.5,6,Schistosoma,0.69,0.7966101694915254
+0.5,6,Schistosoma,0.7,0.7966101694915254
+0.5,6,Schistosoma,0.71,0.7966101694915254
+0.5,6,Schistosoma,0.72,0.7936507936507936
+0.5,6,Schistosoma,0.73,0.7936507936507936
+0.5,6,Schistosoma,0.74,0.7936507936507936
+0.5,6,Schistosoma,0.75,0.7936507936507936
+0.5,6,Schistosoma,0.76,0.7846153846153846
+0.5,6,Schistosoma,0.77,0.7846153846153846
+0.5,6,Schistosoma,0.78,0.7647058823529411
+0.5,6,Schistosoma,0.79,0.6923076923076923
+0.5,6,Schistosoma,0.8,0.6923076923076923
 0.5,6,Schistosoma,0.81,0.6923076923076923
 0.5,6,Schistosoma,0.82,0.6790123456790124
 0.5,6,Schistosoma,0.83,0.6790123456790124
@@ -655,11 +655,11 @@ iou,category_id,name,recall,precision
 0.5,7,Taenia Sp,0.47,0.9629629629629629
 0.5,7,Taenia Sp,0.48,0.9629629629629629
 0.5,7,Taenia Sp,0.49,0.9629629629629629
-0.5,7,Taenia Sp,0.5,0.9333333333333333
-0.5,7,Taenia Sp,0.51,0.9333333333333333
-0.5,7,Taenia Sp,0.52,0.9333333333333333
-0.5,7,Taenia Sp,0.53,0.9166666666666666
-0.5,7,Taenia Sp,0.54,0.9166666666666666
+0.5,7,Taenia Sp,0.5,0.9354838709677419
+0.5,7,Taenia Sp,0.51,0.9354838709677419
+0.5,7,Taenia Sp,0.52,0.9354838709677419
+0.5,7,Taenia Sp,0.53,0.9354838709677419
+0.5,7,Taenia Sp,0.54,0.9354838709677419
 0.5,7,Taenia Sp,0.55,0.9166666666666666
 0.5,7,Taenia Sp,0.56,0.9166666666666666
 0.5,7,Taenia Sp,0.57,0.9166666666666666
@@ -845,15 +845,15 @@ iou,category_id,name,recall,precision
 0.75,1,Ancylostoma Spp,0.35,1.0
 0.75,1,Ancylostoma Spp,0.36,1.0
 0.75,1,Ancylostoma Spp,0.37,1.0
-0.75,1,Ancylostoma Spp,0.38,0.9047619047619048
-0.75,1,Ancylostoma Spp,0.39,0.9047619047619048
-0.75,1,Ancylostoma Spp,0.4,0.9047619047619048
-0.75,1,Ancylostoma Spp,0.41,0.9047619047619048
-0.75,1,Ancylostoma Spp,0.42,0.9047619047619048
-0.75,1,Ancylostoma Spp,0.43,0.9047619047619048
-0.75,1,Ancylostoma Spp,0.44,0.9047619047619048
-0.75,1,Ancylostoma Spp,0.45,0.88
-0.75,1,Ancylostoma Spp,0.46,0.88
+0.75,1,Ancylostoma Spp,0.38,0.9090909090909091
+0.75,1,Ancylostoma Spp,0.39,0.9090909090909091
+0.75,1,Ancylostoma Spp,0.4,0.9090909090909091
+0.75,1,Ancylostoma Spp,0.41,0.9090909090909091
+0.75,1,Ancylostoma Spp,0.42,0.9090909090909091
+0.75,1,Ancylostoma Spp,0.43,0.9090909090909091
+0.75,1,Ancylostoma Spp,0.44,0.9090909090909091
+0.75,1,Ancylostoma Spp,0.45,0.9090909090909091
+0.75,1,Ancylostoma Spp,0.46,0.9090909090909091
 0.75,1,Ancylostoma Spp,0.47,0.88
 0.75,1,Ancylostoma Spp,0.48,0.88
 0.75,1,Ancylostoma Spp,0.49,0.88
@@ -1052,14 +1052,14 @@ iou,category_id,name,recall,precision
 0.75,3,Enterobius Vermicularis,0.4,0.9
 0.75,3,Enterobius Vermicularis,0.41,0.9
 0.75,3,Enterobius Vermicularis,0.42,0.9
-0.75,3,Enterobius Vermicularis,0.43,0.9
-0.75,3,Enterobius Vermicularis,0.44,0.9
-0.75,3,Enterobius Vermicularis,0.45,0.9
-0.75,3,Enterobius Vermicularis,0.46,0.9
-0.75,3,Enterobius Vermicularis,0.47,0.9
-0.75,3,Enterobius Vermicularis,0.48,0.9
-0.75,3,Enterobius Vermicularis,0.49,0.9
-0.75,3,Enterobius Vermicularis,0.5,0.9
+0.75,3,Enterobius Vermicularis,0.43,0.8983050847457628
+0.75,3,Enterobius Vermicularis,0.44,0.8983050847457628
+0.75,3,Enterobius Vermicularis,0.45,0.8983050847457628
+0.75,3,Enterobius Vermicularis,0.46,0.8983050847457628
+0.75,3,Enterobius Vermicularis,0.47,0.8983050847457628
+0.75,3,Enterobius Vermicularis,0.48,0.8983050847457628
+0.75,3,Enterobius Vermicularis,0.49,0.8983050847457628
+0.75,3,Enterobius Vermicularis,0.5,0.8983050847457628
 0.75,3,Enterobius Vermicularis,0.51,0.8888888888888888
 0.75,3,Enterobius Vermicularis,0.52,0.8888888888888888
 0.75,3,Enterobius Vermicularis,0.53,0.8823529411764706
@@ -1079,8 +1079,8 @@ iou,category_id,name,recall,precision
 0.75,3,Enterobius Vermicularis,0.67,0.8181818181818182
 0.75,3,Enterobius Vermicularis,0.68,0.8111111111111111
 0.75,3,Enterobius Vermicularis,0.69,0.7789473684210526
-0.75,3,Enterobius Vermicularis,0.7,0.7755102040816326
-0.75,3,Enterobius Vermicularis,0.71,0.7755102040816326
+0.75,3,Enterobius Vermicularis,0.7,0.7731958762886598
+0.75,3,Enterobius Vermicularis,0.71,0.7676767676767676
 0.75,3,Enterobius Vermicularis,0.72,0.7647058823529411
 0.75,3,Enterobius Vermicularis,0.73,0.7647058823529411
 0.75,3,Enterobius Vermicularis,0.74,0.7596153846153846
@@ -1097,7 +1097,7 @@ iou,category_id,name,recall,precision
 0.75,3,Enterobius Vermicularis,0.85,0.5870967741935483
 0.75,3,Enterobius Vermicularis,0.86,0.5508982035928144
 0.75,3,Enterobius Vermicularis,0.87,0.5254237288135594
-0.75,3,Enterobius Vermicularis,0.88,0.47474747474747475
+0.75,3,Enterobius Vermicularis,0.88,0.47715736040609136
 0.75,3,Enterobius Vermicularis,0.89,0.0
 0.75,3,Enterobius Vermicularis,0.9,0.0
 0.75,3,Enterobius Vermicularis,0.91,0.0
@@ -1171,13 +1171,13 @@ iou,category_id,name,recall,precision
 0.75,4,Fasciola Hepatica,0.58,0.8
 0.75,4,Fasciola Hepatica,0.59,0.8
 0.75,4,Fasciola Hepatica,0.6,0.8
-0.75,4,Fasciola Hepatica,0.61,0.6578947368421053
-0.75,4,Fasciola Hepatica,0.62,0.6578947368421053
+0.75,4,Fasciola Hepatica,0.61,0.6944444444444444
+0.75,4,Fasciola Hepatica,0.62,0.6944444444444444
 0.75,4,Fasciola Hepatica,0.63,0.65
 0.75,4,Fasciola Hepatica,0.64,0.65
 0.75,4,Fasciola Hepatica,0.65,0.65
-0.75,4,Fasciola Hepatica,0.66,0.5869565217391305
-0.75,4,Fasciola Hepatica,0.67,0.5869565217391305
+0.75,4,Fasciola Hepatica,0.66,0.5833333333333334
+0.75,4,Fasciola Hepatica,0.67,0.5833333333333334
 0.75,4,Fasciola Hepatica,0.68,0.5833333333333334
 0.75,4,Fasciola Hepatica,0.69,0.5833333333333334
 0.75,4,Fasciola Hepatica,0.7,0.5769230769230769
@@ -1376,20 +1376,20 @@ iou,category_id,name,recall,precision
 0.75,6,Schistosoma,0.61,0.7884615384615384
 0.75,6,Schistosoma,0.62,0.7884615384615384
 0.75,6,Schistosoma,0.63,0.7777777777777778
-0.75,6,Schistosoma,0.64,0.765625
-0.75,6,Schistosoma,0.65,0.765625
-0.75,6,Schistosoma,0.66,0.765625
-0.75,6,Schistosoma,0.67,0.765625
-0.75,6,Schistosoma,0.68,0.765625
-0.75,6,Schistosoma,0.69,0.765625
-0.75,6,Schistosoma,0.7,0.765625
-0.75,6,Schistosoma,0.71,0.765625
-0.75,6,Schistosoma,0.72,0.765625
-0.75,6,Schistosoma,0.73,0.765625
-0.75,6,Schistosoma,0.74,0.765625
-0.75,6,Schistosoma,0.75,0.7246376811594203
-0.75,6,Schistosoma,0.76,0.6710526315789473
-0.75,6,Schistosoma,0.77,0.6710526315789473
+0.75,6,Schistosoma,0.64,0.7627118644067796
+0.75,6,Schistosoma,0.65,0.7627118644067796
+0.75,6,Schistosoma,0.66,0.7627118644067796
+0.75,6,Schistosoma,0.67,0.7627118644067796
+0.75,6,Schistosoma,0.68,0.7627118644067796
+0.75,6,Schistosoma,0.69,0.7619047619047619
+0.75,6,Schistosoma,0.7,0.7619047619047619
+0.75,6,Schistosoma,0.71,0.7619047619047619
+0.75,6,Schistosoma,0.72,0.7619047619047619
+0.75,6,Schistosoma,0.73,0.7538461538461538
+0.75,6,Schistosoma,0.74,0.7538461538461538
+0.75,6,Schistosoma,0.75,0.7352941176470589
+0.75,6,Schistosoma,0.76,0.6666666666666666
+0.75,6,Schistosoma,0.77,0.6666666666666666
 0.75,6,Schistosoma,0.78,0.6666666666666666
 0.75,6,Schistosoma,0.79,0.654320987654321
 0.75,6,Schistosoma,0.8,0.654320987654321
@@ -1463,11 +1463,11 @@ iou,category_id,name,recall,precision
 0.75,7,Taenia Sp,0.47,0.9629629629629629
 0.75,7,Taenia Sp,0.48,0.9629629629629629
 0.75,7,Taenia Sp,0.49,0.9629629629629629
-0.75,7,Taenia Sp,0.5,0.9333333333333333
-0.75,7,Taenia Sp,0.51,0.9333333333333333
-0.75,7,Taenia Sp,0.52,0.9333333333333333
-0.75,7,Taenia Sp,0.53,0.9166666666666666
-0.75,7,Taenia Sp,0.54,0.9166666666666666
+0.75,7,Taenia Sp,0.5,0.9354838709677419
+0.75,7,Taenia Sp,0.51,0.9354838709677419
+0.75,7,Taenia Sp,0.52,0.9354838709677419
+0.75,7,Taenia Sp,0.53,0.9354838709677419
+0.75,7,Taenia Sp,0.54,0.9354838709677419
 0.75,7,Taenia Sp,0.55,0.9166666666666666
 0.75,7,Taenia Sp,0.56,0.9166666666666666
 0.75,7,Taenia Sp,0.57,0.9166666666666666

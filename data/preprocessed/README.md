@@ -18,11 +18,11 @@ Los recortes de trabajo se conservan en `.cache/copy-paste/donors/` y las decisi
 
 ## `parasites-1s07h-copy-paste-clean/` · Fondos limpios con escala y detalle ajustados
 
-Usa los 247 fondos aprobados después de eliminar sus parásitos con Big-LaMa y los 207 recortes donantes revisados. Intenta cinco variantes por fondo y dos recortes por composición. Mantiene las clases que aparecían en el original, ajusta la escala a sus cajas con una variación de ±10 % y aproxima el detalle del recorte al de los parásitos anteriores al borrado. Aplica transferencia local de color y Poisson.
+Usa los 247 fondos aprobados después de eliminar sus parásitos con Big-LaMa y los 207 recortes donantes revisados. Intenta diez variantes por fondo y dos recortes por composición. Mantiene las clases que aparecían en el original, ajusta la escala a sus cajas con una variación de ±10 % y aproxima el detalle del recorte al de los parásitos anteriores al borrado. Aplica transferencia local de color y Poisson.
 
 Incluye el train original y las nuevas composiciones. Los objetos borrados no se etiquetan en las composiciones; solo sirven como referencia de tamaño y detalle. Val y test se conservan. La configuración es `configs/copy_paste_clean.json`, y la ruta compartida es `COPY_PASTE_CLEAN_DATA`.
 
-La generación contiene **1.235 composiciones nuevas**, con **2.446 recortes**. Hay 1.211 composiciones con dos recortes y 24 con uno. Train tiene **2.392 imágenes y 5.461 anotaciones**; val y test conservan 215 y 411 imágenes. El ajuste de detalle se aplicó a 2.160 recortes; los demás conservaron la opción más cercana a la referencia. La verificación completa está en `results/copy-paste/clean_dataset.json`.
+La generación inicial de cinco variantes contenía 1.235 composiciones. Tras ampliarla a diez, contiene **2.470 composiciones nuevas**, con **4.887 recortes**. Hay 2.417 composiciones con dos recortes y 53 con uno. Train tiene **3.627 imágenes y 7.902 anotaciones**; val y test conservan 215 y 411 imágenes. El ajuste de detalle se aplicó a 4.329 recortes. La verificación y la ampliación están en `results/copy-paste/clean_dataset.json`. `COPY_PASTE_V2_DATA` apunta al mismo dataset.
 
 ```bash
 python scripts/data/copy_paste.py --config configs/copy_paste_clean.json generate
@@ -31,19 +31,27 @@ python scripts/data/copy_paste.py --config configs/copy_paste_clean.json generat
 > [!NOTE]
 > Los experimentos de aumentación offline se generan en `parasites-1s07h-augmented/`.
 
-Para generar el dataset de augmentación:
+Genera primero la variante deduplicada para no reintroducir en train casi duplicados de val/test. Después crea la aumentación desde esa variante:
 
 ```bash
 python scripts/data/prepare_dataset.py
+python scripts/data/deduplicate_train.py
 python scripts/create_augmented_dataset.py
 ```
 
-El primer comando es necesario si `data/converted/parasites-1s07h/` aún no
-contiene las imágenes de las tres particiones. El generador lee
-`configs/augmentation.json`, conserva los originales de `train`,
-añade las variantes configuradas y copia `val`/`test` sin alteraciones. Las
-imágenes y anotaciones originales de `data/converted/` no se modifican. El
-script no entrena ningún modelo.
+La preparación solo hace falta si `data/converted/parasites-1s07h/` aún no
+contiene las imágenes de las tres particiones. El generador usa por defecto
+`data/preprocessed/parasites-1s07h-dedup/` como origen y crea
+`data/preprocessed/parasites-1s07h-augmented-v1/`. Lee
+`configs/augmentation.json`, conserva los originales de `train`, añade las
+variantes configuradas y copia `val`/`test` sin alteraciones. Para otro
+experimento, guarda la configuración y el resultado en rutas nuevas; no
+sobrescribe datasets existentes. El script no entrena ningún modelo.
+
+La carpeta `parasites-1s07h-augmented/` creada con versiones anteriores del
+generador puede contener aumentaciones de las 1.484 imágenes originales de
+train. No la uses para los experimentos sin duplicados: vuelve a generarla
+desde `parasites-1s07h-dedup/` en una carpeta nueva.
 ## `parasites-1s07h-dedup/` · Train sin casi duplicados
 
 En [`01_dataset_overview.ipynb`](../../notebooks/01_dataset_overview.ipynb) vimos que ≈ 35–38 % de val y test son casi duplicados de imágenes de train. Esta variante quita de **train** esas imágenes para que val y test midan imágenes que el modelo no ha visto. **Val y test no cambian.**
