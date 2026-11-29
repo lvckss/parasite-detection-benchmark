@@ -38,7 +38,14 @@ select { min-width: 220px; height: 40px; padding: 0 10px; border: 1px solid var(
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
 .image-card { overflow: hidden; padding: 0; border: 1px solid var(--line); border-radius: 12px; text-align: left; background: var(--panel); cursor: pointer; transition: border-color .15s, transform .15s; }
 .image-card:hover { transform: translateY(-2px); border-color: #72876c; }
-.image-card img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #080a08; }
+.figure { position: relative; background: #080a08; }
+.figure img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.box-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.box-layer rect { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; pointer-events: visibleStroke; }
+.hide-boxes .box-layer { display: none; }
+.box-toggle { display: flex; align-items: center; gap: 6px; height: 40px; color: var(--text); font-size: 13px; cursor: pointer; }
+.dialog-actions { display: flex; align-items: center; gap: 14px; }
+.image-card .figure { aspect-ratio: 1; }
 .card-info { display: grid; grid-template-columns: 1fr auto; gap: 7px; align-items: center; padding: 10px; }
 .card-info b { font-size: 13px; }
 .card-info small { grid-column: 1 / -1; color: var(--muted); font-size: 11px; }
@@ -64,7 +71,7 @@ select { min-width: 220px; height: 40px; padding: 0 10px; border: 1px solid var(
 .comparison-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .comparison-panel { overflow: hidden; display: flex; flex-direction: column; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel); }
 .comparison-panel h3 { margin: 0 0 8px; font-size: 13px; }
-.comparison-panel img { width: 100%; height: min(34vh, 360px); object-fit: contain; border-radius: 6px; background: #080a08; }
+.comparison-panel .figure { width: 100%; height: min(34vh, 360px); border-radius: 6px; overflow: hidden; }
 .comparison-panel > small { margin: 6px 0; color: var(--muted); }
 .transform-list { display: flex; flex-wrap: wrap; gap: 5px; }
 .transform-badge, .no-transforms { padding: 3px 7px; border: 1px solid var(--line); border-radius: 99px; color: #d6e8c5; background: #273024; font-size: 10px; }
@@ -85,5 +92,5 @@ select { min-width: 220px; height: 40px; padding: 0 10px; border: 1px solid var(
   #visibleCount { align-self: end; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
   .comparison-grid { grid-template-columns: 1fr; }
-  .comparison-panel img { height: 34vh; }
+  .comparison-panel .figure { height: 34vh; }
 }
