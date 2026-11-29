@@ -1,0 +1,9 @@
+{
+  "run_name": "baseline",
+  "split": "val",
+  "batch_size": 2,
+  "rounded_predictions": false,
+  "checkpoint": "models/trained/fasterrcnn_v2/baseline/best_model.pth",
+  "map": 0.6633137432636818,
+  "map50": 0.8092917731299019
+}

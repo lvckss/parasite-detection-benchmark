@@ -101,21 +101,38 @@ def _check_dataset(data_dir):
     data_dir = Path(data_dir).resolve()
     spec = _data_spec(data_dir)
     expected = set(json.loads(TRAIN_MANIFEST.read_text())["ordered_ids"])
-    for split in ("train", "val"):
+    for split in ("train", "val", "test"):
         coco = json.loads((data_dir / "annotations" / f"instances_{split}.json").read_text())
         if sorted(c["id"] for c in coco["categories"]) != list(range(1, 9)):
             raise ValueError(f"Las clases COCO de {split} deben ser 1–8.")
         names = {Path(r["file_name"]).stem for r in coco["images"]}
-        if split == "train" and (len(coco["images"]) != 1157 or names != expected):
-            raise ValueError("El train debe contener las 1.157 imágenes definitivas depuradas.")
-        actual = {p.stem for p in (data_dir / "images" / split).iterdir()
+        if len(names) != len(coco["images"]) or len({r["id"] for r in coco["images"]}) != len(coco["images"]):
+            raise ValueError(f"Hay identificadores o nombres de imagen repetidos en {split}.")
+        if split == "train":
+            # las variantes conservan el train depurado y pueden añadir composiciones
+            if not expected.issubset(names):
+                raise ValueError("El train debe conservar todas las imágenes definitivas depuradas.")
+            if data_dir == DEDUP_DATA.resolve() and names != expected:
+                raise ValueError("El baseline debe coincidir exactamente con el train depurado.")
+        elif data_dir != DEDUP_DATA.resolve():
+            reference = DEDUP_DATA / "annotations" / f"instances_{split}.json"
+            if coco != json.loads(reference.read_text()):
+                raise ValueError(f"Las anotaciones de {split} deben conservarse como en el dataset depurado.")
+        actual = {p.name for p in (data_dir / "images" / split).iterdir()
                   if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}}
-        if actual != names:
+        if actual != {r["file_name"] for r in coco["images"]}:
             raise ValueError(f"Las imágenes de {split} no coinciden con sus anotaciones COCO.")
         for record in coco["images"]:
             label = data_dir / "labels" / split / f"{Path(record['file_name']).stem}.txt"
             if not label.is_file():
                 raise FileNotFoundError(f"Falta la anotación YOLO: {label}")
+            if split != "train" and data_dir != DEDUP_DATA.resolve():
+                # la evaluación usa las mismas imágenes y etiquetas en todas las variantes
+                image = data_dir / "images" / split / record["file_name"]
+                reference_image = DEDUP_DATA / "images" / split / record["file_name"]
+                reference_label = DEDUP_DATA / "labels" / split / label.name
+                if image.read_bytes() != reference_image.read_bytes() or label.read_bytes() != reference_label.read_bytes():
+                    raise ValueError(f"Las imágenes y etiquetas de {split} deben conservarse como en el dataset depurado.")
     return spec
 
 
@@ -187,10 +204,13 @@ class ParasiteTrainer(DetectionTrainer):
             dataset.augment = False
             dataset.transforms = dataset.build_transforms(hyp=copy(self.args))
             if not all(isinstance(t, (LetterBox, Format)) for t in dataset.transforms.transforms):
-                raise RuntimeError("El baseline solo admite letterbox y formateo de targets.")
-            expected = set(json.loads(TRAIN_MANIFEST.read_text())["ordered_ids"])
-            if len(dataset) != 1157 or {Path(p).stem for p in dataset.im_files} != expected:
-                raise ValueError("El dataloader debe conservar las 1.157 imágenes depuradas.")
+                raise RuntimeError("El entrenamiento solo admite letterbox y formateo de targets.")
+            # comprobamos el train elegido para detectar imágenes descartadas por ultralytics
+            annotation_file = Path(self.data["path"]) / "annotations/instances_train.json"
+            records = json.loads(annotation_file.read_text())["images"]
+            expected = {r["file_name"] for r in records}
+            if len(dataset) != len(records) or {Path(p).name for p in dataset.im_files} != expected:
+                raise ValueError("El dataloader debe conservar todas las imágenes del train elegido.")
         return dataset
 
     def get_validator(self):
