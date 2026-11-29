@@ -1,6 +1,6 @@
-# Guion de la presentación · Secciones 1, 2 y 3 (ensemble)
+# Guion de la presentación · Secciones 1, 2 y 3 (ensemble y aumentación)
 
-Diapositivas: [`presentacion.pptx`](presentacion.pptx) (editable) y [`presentacion.pdf`](presentacion.pdf) (formato de entrega). Este guion cubre las secciones **1. Descripción del dataset y modelos** y **2. Metodología y resultados del baseline** del guion de la práctica y, de la sección **3. Estrategias de mejora**, las diapositivas del ensemble (Alejandro). Faltan las de aumentación (Rodrigo) y copy-paste (Lucas), y la sección 4 (evolución y comparativa).
+Diapositivas: [`presentacion.pptx`](presentacion.pptx) (editable) y [`presentacion.pdf`](presentacion.pdf) (formato de entrega). Este guion cubre las secciones **1. Descripción del dataset y modelos** y **2. Metodología y resultados del baseline** del guion de la práctica y, de la sección **3. Estrategias de mejora**, las diapositivas del ensemble (Alejandro) y de la aumentación `aug_v1` (Rodrigo). Faltan las de copy-paste (Lucas), las siguientes variantes de aumentación y la sección 4 (evolución y comparativa).
 
 Para cada diapositiva hay cinco partes:
 
@@ -25,7 +25,7 @@ Las mejoras pesan más en la nota (30 %) que la metodología y el baseline (15 %
 | Portada | 1 | 0:10 |
 | 1. Dataset y modelos | 2–5 | 2:15 |
 | 2. Metodología y baseline | 6–10 | 2:30 |
-| 3. Estrategias de mejora | 11–12 (ensemble); faltan A y B | ≈ 3:45 (ensemble 1:20) |
+| 3. Estrategias de mejora | 11–12 (ensemble), 13–14 (aumentación); falta B | ≈ 3:45 (ensemble 1:20, aumentación 1:20) |
 | 4. Evolución y comparativa | por hacer | ≈ 2:45 |
 | **Total** | | **≈ 11:30** |
 
@@ -327,13 +327,13 @@ Los ocho círculos son huevos reales del train, uno por especie y en el mismo or
 - *¿Por qué los umbrales de 0,90 y 0,30?* Son el máximo F1 en validación. Solo se usan para la matriz de confusión y los ejemplos visuales, no para el mAP. Faster da confianzas muy altas, también a muchos falsos positivos; YOLO da confianzas más bajas.
 - *¿Por qué YOLOv10 tiene duplicados si es «sin NMS»?* La cabeza one-to-one aprende a dar una sola caja por objeto, pero no es perfecta: sobre algunos huevos deja dos cajas.
 
-**Transición a la sección 3:** «De aquí salen nuestras tres propuestas de mejora…» (por completar con las mejoras A y B; el ensemble va en las diapositivas 11 y 12).
+**Transición a la sección 3:** «De aquí salen nuestras tres propuestas de mejora…» (por completar con la mejora B; el ensemble va en las diapositivas 11 y 12 y la aumentación en la 13 y 14).
 
 ---
 
 # Sección 3 · Estrategias de mejora
 
-Faltan las diapositivas de aumentación (A, Rodrigo) y copy-paste (B, Lucas). Las del ensemble son de momento la 11 y la 12, justo después del baseline; si las de A y B van antes, cambia la numeración. Todo el detalle del ensemble está en [`docs/decisiones-mejora-ensemble.md`](../decisiones-mejora-ensemble.md).
+Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y la 12, justo después del baseline, y las de aumentación (A, Rodrigo) la 13 y la 14; si se reordenan, cambia la numeración. Todo el detalle del ensemble está en [`docs/decisiones-mejora-ensemble.md`](../decisiones-mejora-ensemble.md).
 
 ## Diapositiva 11 · Ensemble: YOLO encuentra huevos que Faster R-CNN no ve (0:45)
 
@@ -417,6 +417,67 @@ Faltan las diapositivas de aumentación (A, Rodrigo) y copy-paste (B, Lucas). La
 - *¿Por qué +0,022 en val y +0,012 en test?* Los parámetros se eligieron en val, así que la cifra de val es optimista. La de test es la honesta.
 - *¿Se puede combinar con las otras mejoras?* Sí: el ensemble solo necesita las predicciones guardadas de cada modelo, así que se aplica igual sobre los modelos mejorados de A y B (`scripts/evaluation/evaluate_ensemble.py --member ...`). A y B actúan en el entrenamiento, y el ensemble, en la inferencia.
 
+## Diapositiva 13 · Aumentación offline: cada imagen de train, cuatro veces (0:40)
+
+**Mensaje:** la aumentación de datos multiplica por cuatro el train con siete transformaciones conservadoras inspiradas en un artículo de microscopía; solo cambia el train, todo lo demás es igual que en el baseline.
+
+**Qué decir:**
+> Mi mejora es la aumentación de datos. La generamos offline, antes de entrenar: cada una de las 1157 imágenes del train deduplicado se guarda tal cual y con tres variantes, así que pasamos a 4628 imágenes. Aquí veis un ejemplo: la original y sus tres variantes. De las 17 transformaciones que tiene nuestro generador activamos siete, con rangos conservadores tomados del artículo de referencia: volteos horizontal y vertical, rotación de hasta 45 grados, escala, brillo, contraste y desenfoque gaussiano. Las cajas se transforman junto con la imagen, y si de un huevo queda visible menos de un 25 % se descarta. Todo lo demás es igual que en el baseline: los mismos hiperparámetros, la semilla 42, los aumentos de Ultralytics desactivados, y val y test sin tocar. La hipótesis era que, como los huevos no tienen una orientación ni una iluminación fijas, más variedad en el train ayudaría a generalizar y a reducir el sobreajuste, sobre todo en Faster R-CNN, que casi memoriza el train.
+
+**Versión corta:** train ×4 (1157 → 4628) con volteos, rotación, escala, brillo, contraste y desenfoque; solo cambia el train. Hipótesis: más variedad, menos sobreajuste.
+
+**Qué se hizo exactamente:**
+- **Generador:** [`scripts/create_augmented_dataset.py`](../../scripts/create_augmented_dataset.py), con OpenCV. La configuración de `aug_v1` es [`configs/augmentation.json`](../../configs/augmentation.json) (`paper-inspired-conservative-v1`), inspirada en el artículo [`docs/journal.pone.0313734.pdf`](../journal.pone.0313734.pdf). Del artículo solo se toma la probabilidad de `channel_shuffle` (0,35, que en `aug_v1` está desactivado) y algunos rangos; el resto de probabilidades son nuestras.
+- **Variantes:** 3 por imagen más la original (`variants_per_image: 3`, `include_originals: true`), semilla 42, solo sobre el train. Cada variante aplica cada transformación activa con su probabilidad, así que una variante puede llevar varias a la vez.
+- **Transformaciones activas (7 de 17):**
+
+  | Transformación | Probabilidad | Rango en `aug_v1` | Rango del artículo |
+  |---|---|---|---|
+  | Volteo horizontal | 50 % | — | — |
+  | Volteo vertical | 50 % | — | — |
+  | Rotación | 50 % | −45° a +45° | −45° a +45° |
+  | Escala | 50 % | 0,8× a 1,2× | 0,5× a 1,5× |
+  | Brillo | 50 % | 0,8× a 1,2× | 0,8× a 1,2× |
+  | Contraste | 50 % | 0,8× a 1,2× | 0,8× a 1,2× |
+  | Desenfoque gaussiano | 25 % | σ 0,1 a 1,0 | σ 0 a 3 |
+
+  Desactivadas: cizalla, recorte, deformación elástica, perspectiva, tono y saturación, mezcla de canales, ruido gaussiano, desenfoque promedio, enfoque y dropout.
+- **Cajas:** las transformaciones geométricas mueven las cuatro esquinas de cada caja y se toma el rectángulo que las envuelve; se recorta a la imagen y se descarta si queda visible menos del 25 % (`min_box_visibility`). Los bordes que quedan vacíos al rotar o escalar se rellenan por reflejo.
+- **Entrenamiento:** mismos hiperparámetros que cada baseline (Faster: 20 épocas, lote 2, lr 0,0025, paciencia 10; YOLO: 100 épocas, lote 8, lr 0,01, paciencia 20), en Google Colab con GPU. Los aumentos en línea de Ultralytics siguen desactivados: la única aumentación es la que está en el dataset.
+- **Revisión visual:** el comparador `scripts/labeling/compare_train_augmentations.py` muestra cada original junto a sus variantes y las transformaciones aplicadas.
+
+**Preguntas posibles:**
+- *¿Por qué offline y no en línea?* Así las dos bibliotecas (torchvision y Ultralytics) ven exactamente las mismas imágenes aumentadas, y la comparación entre los dos modelos sigue siendo justa. La contrapartida es que las variantes son siempre las mismas en cada época.
+- *¿Por qué esas transformaciones?* Son las del artículo de referencia sobre microscopía con rangos conservadores. Volteos y rotación porque un huevo no tiene orientación canónica; brillo, contraste y desenfoque porque las imágenes vienen de microscopios y tinciones distintos.
+- *¿Por qué no tocar val y test?* Medimos la generalización sobre las imágenes reales; aumentar val o test cambiaría lo que medimos.
+- *¿Se puede usar esto con el ensemble?* Sí: el ensemble solo necesita las predicciones guardadas de cada modelo, así que se aplica igual sobre los modelos entrenados con aumentación.
+
+## Diapositiva 14 · aug_v1 mantiene el mAP@0.5 y baja el mAP@[50:95] (0:40)
+
+**Mensaje:** en validación, `aug_v1` no mejora a ninguno de los dos modelos: el mAP@0.5 queda igual y el mAP@[.5:.95] baja unas dos centésimas en los dos.
+
+**Qué decir:**
+> Comparamos en validación cada modelo con su baseline, quedándonos con la mejor época por mAP@[.5:.95]. El resultado no es el que esperábamos. En Faster R-CNN el mAP@[.5:.95] baja de 0,663 a 0,641, y en YOLO de 0,613 a 0,590: unas dos centésimas menos en los dos. Pero el mAP@0.5 queda prácticamente igual: 0,809 frente a 0,808 en Faster y 0,764 frente a 0,764 en YOLO. Es decir, los modelos siguen encontrando los mismos huevos, pero puntúan peor con los umbrales de IoU exigentes. Hay que tener en cuenta que, con el train multiplicado por cuatro, cada época tiene cuatro veces más iteraciones. El test de aug_v1 todavía no está evaluado.
+
+**Versión corta:** en val, mAP@0.5 igual (0,809 → 0,808 y 0,764 → 0,764) y mAP@[.5:.95] −0,022 en Faster y −0,023 en YOLO. Test pendiente.
+
+**Qué se hizo exactamente:**
+- **Métricas** de validación por época (`training.csv` de cada ejecución, COCOeval con pycocotools). Baseline en `results/metrics/<modelo>/baseline/` y `aug_v1` en `results/parasites-runs-augmentation-001/metrics/<modelo>/aug_v1/`:
+
+  | Modelo | val mAP@[.5:.95] | val mAP@0.5 | Mejor época (baseline · aug_v1) |
+  |---|---|---|---|
+  | Faster R-CNN v2 | 0,663 → 0,641 (−0,022) | 0,809 → 0,808 (−0,002) | 16 de 20 · 16 de 20 |
+  | YOLOv10-S | 0,613 → 0,590 (−0,023) | 0,764 → 0,764 (0,000) | 40 de 60 · 30 de 50 (early stopping) |
+
+- **Pérdidas de Faster R-CNN** en la última época: train 0,037 → 0,030 y validación 0,168 → 0,191.
+- **Iteraciones:** con 4628 imágenes, cada época tiene 4 veces más iteraciones que en el baseline; en YOLO la paciencia de 20 épocas equivale también a 4 veces más pasos.
+- **Ruido entre entrenamientos idénticos:** ≈ 0,006 de mAP en Faster (repetición del baseline), así que −0,022 es unas 3 veces el ruido. Es una sola ejecución por modelo.
+- **Test:** `aug_v1` aún no se ha evaluado en test (`evaluate_faster_rcnn.py` / `evaluate_yolo.py --run-name aug_v1`), así que tampoco se ha combinado con el ensemble.
+
+**Preguntas posibles:**
+- *¿Por qué el título dice mAP@[50:95] y la tabla mAP@[.5:.95]?* Es la misma métrica: la media del AP con umbrales de IoU de 0,50 a 0,95.
+- *¿Por qué no mejora?* Pendiente: la explicación se está revisando antes de añadirla a las diapositivas.
+
 ---
 
 ## Chuleta de cifras
@@ -439,6 +500,8 @@ Faltan las diapositivas de aumentación (A, Rodrigo) y copy-paste (B, Lucas). La
 | Error principal (TIDE, test) | clasificación: +0,088 Faster, +0,119 YOLO |
 | Ensemble en test | mAP 0,635 (+0,012 sobre Faster, IC 95 % [0,000; 0,026]); 3507 ms (+8 %) |
 | Ensemble elegido en val | peso de YOLO 0,75, IoU 0,7, confianza ≥ 0,05; el mismo peso en los dos tipos |
+| Aumentación `aug_v1` | train ×4 (1157 → 4628), 7 de 17 transformaciones, semilla 42 |
+| `aug_v1` en val (mAP@[.5:.95] · mAP@0.5) | Faster 0,641 (−0,022) · 0,808 · YOLO 0,590 (−0,023) · 0,764; test pendiente |
 
 ## Glosario rápido
 
@@ -474,5 +537,6 @@ El PDF se exporta desde PowerPoint («Guardar como PDF»). Si alguien edita el `
 
 ## Pendiente para las secciones 3 y 4
 
-- **Sección 3:** el ensemble ya está (diapositivas 11 y 12). Faltan A (aumentación, Rodrigo) y B (copy-paste, Lucas): se añaden en `diapositivas.js` con `content("s3", ...)`, antes o después del bloque del ensemble.
+- **Sección 3:** el ensemble (diapositivas 11 y 12) y la aumentación `aug_v1` (13 y 14) ya están. Faltan B (copy-paste, Lucas), la explicación de por qué `aug_v1` no mejora, el test de `aug_v1` y las siguientes variantes de aumentación.
+- **Diapositivas 13 y 14 solo están en el `.pptx`:** se terminaron a mano en PowerPoint (imágenes de ejemplo, «mAP@[50:95]» en el título y los gráficos de la 14, etiqueta de sección y «early stopping») y no están en `diapositivas.js`. Regenerar la presentación desde el código las borraría: avisar antes.
 - **Sección 4:** tabla y gráfico del baseline frente a cada mejora (mAP@0.5, mAP@[.5:.95] y latencia), ejemplos visuales de aciertos y fallos (ya hay figuras en `results/figures/<modelo>/baseline/examples_*.jpg`) y el sistema final combinado.
