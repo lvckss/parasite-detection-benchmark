@@ -1,0 +1,13 @@
+{
+  "split": "val",
+  "images": 215,
+  "objects": 460,
+  "score_threshold": 0.25,
+  "iou_threshold": 0.5,
+  "labels": "/home/lvcks/Documents/CUARTO/VISION1/PRACTICAS/P5/parasite-detection-benchmark/results/visual-labels/val_dedup_labels.json",
+  "classified_images": 0,
+  "class_distribution_by_type": "Subgroup mAP averages only classes present; compare runs within a subgroup.",
+  "size_definition": "bbox area / image area; recall only, not AP by size",
+  "error_definition": "FP causes approximated with mapviz.classify_errors; FN may share a cause with FP.",
+  "prediction_protocol": "Reevaluation of best checkpoints; YOLO standalone FP32 may differ slightly from training final validation."
+}

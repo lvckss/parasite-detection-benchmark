@@ -1,0 +1,29 @@
+error,count,model,run
+TP,392,fasterrcnn_v2,baseline
+Localización,6,fasterrcnn_v2,baseline
+Clase incorrecta,165,fasterrcnn_v2,baseline
+Duplicado,0,fasterrcnn_v2,baseline
+Fondo,102,fasterrcnn_v2,baseline
+FN totales,68,fasterrcnn_v2,baseline
+FN sin detección cercana que lo explique,25,fasterrcnn_v2,baseline
+TP,389,fasterrcnn_v2,copy_paste_augmentation
+Localización,9,fasterrcnn_v2,copy_paste_augmentation
+Clase incorrecta,122,fasterrcnn_v2,copy_paste_augmentation
+Duplicado,1,fasterrcnn_v2,copy_paste_augmentation
+Fondo,103,fasterrcnn_v2,copy_paste_augmentation
+FN totales,71,fasterrcnn_v2,copy_paste_augmentation
+FN sin detección cercana que lo explique,25,fasterrcnn_v2,copy_paste_augmentation
+TP,328,yolov10s,baseline
+Localización,3,yolov10s,baseline
+Clase incorrecta,49,yolov10s,baseline
+Duplicado,13,yolov10s,baseline
+Fondo,23,yolov10s,baseline
+FN totales,132,yolov10s,baseline
+FN sin detección cercana que lo explique,88,yolov10s,baseline
+TP,328,yolov10s,copy_paste_augmentation
+Localización,1,yolov10s,copy_paste_augmentation
+Clase incorrecta,45,yolov10s,copy_paste_augmentation
+Duplicado,9,yolov10s,copy_paste_augmentation
+Fondo,24,yolov10s,copy_paste_augmentation
+FN totales,132,yolov10s,copy_paste_augmentation
+FN sin detección cercana que lo explique,90,yolov10s,copy_paste_augmentation

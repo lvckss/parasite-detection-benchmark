@@ -5,7 +5,8 @@ const categories = [
   { key: 'illustration', label: 'Ilustración', detail: 'Dibujo o esquema digital' },
   { key: 'uncertain', label: 'Dudosa', detail: 'Revisar más tarde' },
 ];
-const people = ['Alejandro', 'Rodrigo', 'Lucas'];
+let people = ['Alejandro', 'Rodrigo', 'Lucas'];
+let split = 'train';
 const state = { images: [], batches: {}, labels: {}, rater: null, filter: 'all', query: '', selected: new Set(), lastClicked: null, rendered: 0, undo: [], quickIndex: 0, quickOrder: [], classifying: false };
 const $ = (id) => document.getElementById(id);
 const gallery = $('gallery');
@@ -18,9 +19,19 @@ async function init() {
   const imageData = await imagesResponse.json();
   state.images = imageData.images;
   state.batches = imageData.batches;
+  split = imageData.split || 'train';
+  people = Object.keys(state.batches);
   state.labels = (await labelsResponse.json()).labels;
   buildPeopleChoices(); buildBulkChoices();
-  $('welcomeDialog').showModal();
+  if (split === 'val') {
+    document.title = 'Clasificador de validación · Parasites';
+    gallery.setAttribute('aria-label', 'Imágenes del split val');
+    $('welcomeDialog').querySelector('.welcome-brand small').textContent = 'VALIDACIÓN · REVISIÓN VISUAL';
+    $('welcomeDialog').querySelector('h1').textContent = 'Revisar validación';
+    $('welcomeDialog').querySelector('p').textContent = 'Clasifica las imágenes de validación para analizar los fallos por tipo visual.';
+    $('welcomeDialog').querySelector('.welcome-note').textContent = 'Etiquetas de validación guardadas por separado de train.';
+    startAs(people[0]);
+  } else $('welcomeDialog').showModal();
 }
 function assignedImages(person = state.rater) {
   if (!person) return [];
@@ -189,7 +200,7 @@ $('switchPerson').addEventListener('click', () => { if ($('quickDialog').open) $
 $('welcomeDialog').addEventListener('cancel', (event) => event.preventDefault());
 $('quickClose').addEventListener('click', () => $('quickDialog').close()); $('quickPrev').addEventListener('click', () => quickMove(-1)); $('quickNext').addEventListener('click', () => quickMove(1));
 $('lightboxClose').addEventListener('click', () => $('lightbox').close()); $('lightbox').addEventListener('click', (event) => { if (event.target === $('lightbox')) $('lightbox').close(); });
-$('exportBtn').addEventListener('click', () => { const blob = new Blob([JSON.stringify({ dataset: 'Francesco/parasites-1s07h', variant: 'deduplicated', split: 'train', categories: categories.map((c) => c.key), items: state.images.map((image) => ({ id: image.id, path: image.path, category: state.labels[image.id] ?? null })) }, null, 2)], { type: 'application/json' }); const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'parasites_train_dedup_visual_labels.json'; link.click(); URL.revokeObjectURL(link.href); });
+$('exportBtn').addEventListener('click', () => { const blob = new Blob([JSON.stringify({ dataset: 'Francesco/parasites-1s07h', variant: 'deduplicated', split, categories: categories.map((c) => c.key), labels: state.labels, items: state.images.map((image) => ({ id: image.id, path: image.path, category: state.labels[image.id] ?? null })) }, null, 2)], { type: 'application/json' }); const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `parasites_${split}_dedup_visual_labels.json`; link.click(); URL.revokeObjectURL(link.href); });
 document.addEventListener('keydown', (event) => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') { event.preventDefault(); undo(); return; }
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'a' && !$('quickDialog').open) { event.preventDefault(); currentImages().forEach((image) => state.selected.add(image.id)); syncCards(); updateBulk(); return; }
