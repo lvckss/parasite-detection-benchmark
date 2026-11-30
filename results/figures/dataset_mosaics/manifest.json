@@ -1,0 +1,66 @@
+{
+  "split": "train",
+  "cell_size_px": 64,
+  "seed": 42,
+  "one_cell_per_image": true,
+  "cropped": false,
+  "augmentation_selection": "Baseline originals and variants with source_image_id in baseline train IDs",
+  "datasets": [
+    {
+      "title": "Baseline",
+      "file": "baseline.jpg",
+      "source_dataset": "data/preprocessed/parasites-1s07h-dedup",
+      "images": 1157,
+      "originals": 1157,
+      "variants": 0,
+      "baseline_ratio": 1.0,
+      "columns": 35,
+      "rows": 34,
+      "empty_cells": 33,
+      "width_px": 2240,
+      "height_px": 2176
+    },
+    {
+      "title": "Aumentación normal",
+      "file": "augmentation.jpg",
+      "source_dataset": "data/preprocessed/parasites-1s07h-augmented",
+      "images": 4628,
+      "originals": 1157,
+      "variants": 3471,
+      "baseline_ratio": 4.0,
+      "columns": 69,
+      "rows": 68,
+      "empty_cells": 64,
+      "width_px": 4416,
+      "height_px": 4352
+    },
+    {
+      "title": "Copy-Paste v1",
+      "file": "copy_paste_v1.jpg",
+      "source_dataset": "data/preprocessed/parasites-1s07h-copy-paste",
+      "images": 2450,
+      "originals": 1157,
+      "variants": 1293,
+      "baseline_ratio": 2.1175453759723424,
+      "columns": 50,
+      "rows": 49,
+      "empty_cells": 0,
+      "width_px": 3200,
+      "height_px": 3136
+    },
+    {
+      "title": "Copy-Paste v2",
+      "file": "copy_paste_v2.jpg",
+      "source_dataset": "data/preprocessed/parasites-1s07h-copy-paste-clean",
+      "images": 3627,
+      "originals": 1157,
+      "variants": 2470,
+      "baseline_ratio": 3.134831460674157,
+      "columns": 61,
+      "rows": 60,
+      "empty_cells": 33,
+      "width_px": 3904,
+      "height_px": 3840
+    }
+  ]
+}

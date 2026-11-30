@@ -1,0 +1,53 @@
+{
+  "split": "train",
+  "cell_size_px": 64,
+  "seed": 42,
+  "originals_counted_once": true,
+  "one_cell_per_image": true,
+  "components": [
+    {
+      "title": "Baseline",
+      "source_dataset": "data/preprocessed/parasites-1s07h-dedup",
+      "images_added": 1157
+    },
+    {
+      "title": "Aumentación normal",
+      "source_dataset": "data/preprocessed/parasites-1s07h-augmented",
+      "images_added": 3471
+    },
+    {
+      "title": "Copy-Paste v1",
+      "source_dataset": "data/preprocessed/parasites-1s07h-copy-paste",
+      "images_added": 1293
+    },
+    {
+      "title": "Copy-Paste v2",
+      "source_dataset": "data/preprocessed/parasites-1s07h-copy-paste-clean",
+      "images_added": 2470
+    }
+  ],
+  "datasets": [
+    {
+      "title": "Baseline",
+      "file": "baseline.jpg",
+      "images": 1157,
+      "baseline_ratio": 1.0,
+      "columns": 35,
+      "rows": 34,
+      "empty_cells": 33,
+      "width_px": 2240,
+      "height_px": 2176
+    },
+    {
+      "title": "Todas las aumentaciones",
+      "file": "all_augmentations.jpg",
+      "images": 8391,
+      "baseline_ratio": 7.2523768366465,
+      "columns": 92,
+      "rows": 92,
+      "empty_cells": 73,
+      "width_px": 5888,
+      "height_px": 5888
+    }
+  ]
+}
