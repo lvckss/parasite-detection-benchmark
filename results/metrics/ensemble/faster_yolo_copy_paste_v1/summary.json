@@ -1,0 +1,73 @@
+{
+  "members": [
+    "fasterrcnn_v2:copy_paste_augmentation",
+    "yolov10s:copy_paste_augmentation"
+  ],
+  "type_classifier": {
+    "loo_accuracy_4_types": 0.7887445887445887,
+    "loo_accuracy_microscopy_vs_rest": 0.8597402597402597
+  },
+  "selection": "map@[.5:.95] en validación",
+  "chosen": {
+    "ensemble_fijo": {
+      "peso_2": 1.0,
+      "iou_thr": 0.55,
+      "skip_thr": 0.01
+    },
+    "ensemble_tipo": {
+      "peso_2_microscopia": 0.75,
+      "peso_2_resto": 1.0,
+      "iou_thr": 0.55,
+      "skip_thr": 0.01
+    }
+  },
+  "val": {
+    "ensemble_fijo": {
+      "map": 0.6905967277305929,
+      "map50": 0.8411703446039797
+    },
+    "ensemble_tipo": {
+      "map": 0.6912510088090893,
+      "map50": 0.8404244573960423
+    }
+  },
+  "test": {
+    "ensemble_fijo": {
+      "map": 0.6445464779004683,
+      "map50": 0.7988059845603552,
+      "ic95_frente_a_fasterrcnn_v2:copy_paste_augmentation": {
+        "low": -0.0064544194482606095,
+        "high": 0.019974666850580775,
+        "p_not_better": 0.165
+      }
+    },
+    "ensemble_tipo": {
+      "map": 0.6456295789617911,
+      "map50": 0.7994790179071286,
+      "ic95_frente_a_ensemble_fijo": {
+        "low": -0.000849372467947479,
+        "high": 0.00341878041481142,
+        "p_not_better": 0.175
+      }
+    },
+    "fasterrcnn_v2:copy_paste_augmentation": {
+      "map": 0.6400817000173402,
+      "map50": 0.7941919399758177
+    },
+    "yolov10s:copy_paste_augmentation": {
+      "map": 0.5615181498852618,
+      "map50": 0.7086754509836534
+    }
+  },
+  "fusion_ms_por_imagen": {
+    "ensemble_fijo": 0.179230128953456,
+    "ensemble_tipo": 0.1797970778597652
+  },
+  "bootstrap": {
+    "resamples": 200,
+    "seed": 42,
+    "confidence": 0.95,
+    "unit": "image",
+    "paired": true
+  }
+}

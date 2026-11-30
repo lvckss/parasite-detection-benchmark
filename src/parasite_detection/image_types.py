@@ -76,6 +76,14 @@ def split_embeddings(split, data_dir=DEDUP_DATA, device="cpu"):
         np.savez_compressed(cache, ids=np.array([r["id"] for r in records]),
                             stems=np.array([p.stem for p in paths]), features=extract_embeddings(paths, device))
     data = np.load(cache)
+    if "stems" not in data:
+        # el ordenador visual guardaba los nombres de archivo en ids, sin los IDs COCO
+        coco = json.loads((Path(data_dir) / "annotations" / f"instances_{split}.json").read_text(encoding="utf-8"))
+        by_stem = {Path(image["file_name"]).stem: image["id"] for image in coco["images"]}
+        stems = data["ids"].astype(str)
+        if len(stems) != len(by_stem) or set(stems) != set(by_stem):
+            raise ValueError(f"La caché de embeddings no coincide con las imágenes de {split}.")
+        return np.array([by_stem[stem] for stem in stems]), stems, data["features"]
     return data["ids"], data["stems"], data["features"]
 
 

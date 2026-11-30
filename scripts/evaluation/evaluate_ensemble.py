@@ -47,6 +47,7 @@ def main():
                         help="Primero el modelo de referencia. Por defecto fasterrcnn_v2:baseline y yolov10s:baseline.")
     parser.add_argument("--name", default="faster_yolo_baseline", help="Carpeta en results/metrics/ensemble/.")
     parser.add_argument("--data-dir", type=Path, default=DEDUP_DATA)
+    parser.add_argument("--device", default="cpu", help="Dispositivo para los embeddings del clasificador de tipo.")
     parser.add_argument("--bootstrap", type=int, default=200, help="Remuestreos para el intervalo en test.")
     options = parser.parse_args()
     members = options.member or ["fasterrcnn_v2:baseline", "yolov10s:baseline"]
@@ -59,8 +60,8 @@ def main():
     preds = {s: [load_member(m, s) for m in members] for s in ("val", "test")}
 
     # tipo de imagen predicho por el clasificador: es lo que el sistema tendría en un caso real
-    accuracy, grouped_accuracy, _, _ = leave_one_out_accuracy(options.data_dir)
-    types = {s: predict_split_types(s, options.data_dir) for s in ("val", "test")}
+    accuracy, grouped_accuracy, _, _ = leave_one_out_accuracy(options.data_dir, device=options.device)
+    types = {s: predict_split_types(s, options.data_dir, device=options.device) for s in ("val", "test")}
     groups = {s: {i: group_of(t) for i, (t, _) in types[s].items()} for s in ("val", "test")}
     print(f"Clasificador de tipo (train, dejando una fuera): {accuracy:.3f} en 4 tipos, "
           f"{grouped_accuracy:.3f} en microscopía frente al resto")
@@ -129,7 +130,10 @@ def main():
 
     summary = {"members": members, "type_classifier": {"loo_accuracy_4_types": accuracy,
                                                        "loo_accuracy_microscopy_vs_rest": grouped_accuracy},
-               "selection": "map@[.5:.95] en validación", "chosen": {}, "val": {}, "test": {}}
+               "selection": "map@[.5:.95] en validación",
+               "bootstrap": {"resamples": options.bootstrap, "seed": 42, "confidence": 0.95,
+                             "unit": "image", "paired": True},
+               "chosen": {}, "val": {}, "test": {}}
     # cada variante se compara con el paso anterior: el ensemble fijo con el modelo de referencia,
     # y el ensemble por tipo con el fijo (lo único que cambia es usar el tipo de imagen)
     baselines = {"fijo": (preds["test"][0], members[0]), "tipo": (build("test", "fijo"), "ensemble_fijo")}
@@ -150,7 +154,7 @@ def main():
             summary[split][name] = {"map": m, "map50": m50}
         reference, reference_name = baselines[variant]
         ci = paired_bootstrap(coco["test"], build("test", variant), reference, sorted(coco["test"].imgs),
-                              resamples=options.bootstrap)
+                              resamples=options.bootstrap, seed=42)
         summary["test"][name][f"ic95_frente_a_{reference_name}"] = ci
         print(f"{name}: test mAP {summary['test'][name]['map']:.4f} | IC95 frente a {reference_name}: "
               f"[{ci['low']:+.4f}, {ci['high']:+.4f}]")
