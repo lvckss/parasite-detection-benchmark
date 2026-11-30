@@ -11,10 +11,11 @@ Las carpetas siguen `results/metrics/<modelo>/<ejecución>/`. Los nombres de las
 | `baseline` | Referencia sin aumentos aleatorios | Train deduplicado: 1.157 imágenes |
 | `aug_v1` | Aumentación clásica conservadora | [augmentation.json](../../configs/augmentation.json): tres variantes por original |
 | `aug_v2` | Aumentación clásica con todas las transformaciones activadas | [augmentation_v2.json](../../configs/augmentation_v2.json) |
+| `aug_v3` | Aumentación con cajas preservadas, sin rotación libre y con escala de acercamiento | [augmentation_v3.json](../../configs/augmentation_v3.json) |
 | `copy_paste_augmentation` | Copy-Paste inicial; conserva los objetos originales de los destinos | [copy_paste.json](../../configs/copy_paste.json): 1.293 composiciones, 2.450 imágenes de train |
 | `copy_paste_augmentation_v2` | Copy-Paste sobre fondos limpios, con escala y detalle ajustados | [copy_paste_clean.json](../../configs/copy_paste_clean.json): 2.470 composiciones, 3.627 imágenes de train |
 
-`aug_v2` y `copy_paste_augmentation_v2` son experimentos diferentes. La configuración [augmentation_v3.json](../../configs/augmentation_v3.json) y su notebook están preparados, pero no hay resultados de esa variante registrados en esta carpeta.
+`aug_v2` y `copy_paste_augmentation_v2` son experimentos diferentes. Aug v3 tiene resultados de ambos detectores y sus ensembles.
 
 ## Detectores: resultados disponibles
 
@@ -27,11 +28,13 @@ En val se enlaza la evaluación independiente cuando existe, la validación fina
 | Faster R-CNN v2 | [baseline](fasterrcnn_v2/baseline/report.html) | 20 | [0,6632](fasterrcnn_v2/baseline/val_metrics.json) | [0,6230](fasterrcnn_v2/baseline/test_metrics.json) |
 | Faster R-CNN v2 | [aug_v1](fasterrcnn_v2/aug_v1/report.html) | 20 | [0,6412](fasterrcnn_v2/aug_v1/training.csv) | Sin archivo |
 | Faster R-CNN v2 | [aug_v2](fasterrcnn_v2/aug_v2/report.html) | 20 | [0,6234](fasterrcnn_v2/aug_v2/val_metrics.json) | [0,5837](fasterrcnn_v2/aug_v2/test_metrics.json) |
+| Faster R-CNN v2 | [aug_v3](fasterrcnn_v2/aug_v3/report.html) | 20 | [0,6822](fasterrcnn_v2/aug_v3/val_metrics.json) | [0,6399](fasterrcnn_v2/aug_v3/test_metrics.json) |
 | Faster R-CNN v2 | [copy_paste_augmentation](fasterrcnn_v2/copy_paste_augmentation/report.html) | 20 | [0,6702](fasterrcnn_v2/copy_paste_augmentation/val_metrics.json) | [0,6401](fasterrcnn_v2/copy_paste_augmentation/test_metrics.json) |
 | Faster R-CNN v2 | [copy_paste_augmentation_v2](fasterrcnn_v2/copy_paste_augmentation_v2/report.html) | 20 | [0,6462](fasterrcnn_v2/copy_paste_augmentation_v2/val_metrics.json) | [0,6257](fasterrcnn_v2/copy_paste_augmentation_v2/test_metrics.json) |
 | YOLOv10-S | [baseline](yolov10s/baseline/report.html) | 60 | [0,6120](yolov10s/baseline/val_metrics.json) | [0,5371](yolov10s/baseline/test_metrics.json) |
 | YOLOv10-S | [aug_v1](yolov10s/aug_v1/report.html) | 50 | [0,5903](yolov10s/aug_v1/best_validation.json) | Sin archivo |
 | YOLOv10-S | [aug_v2](yolov10s/aug_v2/report.html) | 86 | [0,5710](yolov10s/aug_v2/val_metrics.json) | [0,5075](yolov10s/aug_v2/test_metrics.json) |
+| YOLOv10-S | [aug_v3](yolov10s/aug_v3/report.html) | 57 | [0,6490](yolov10s/aug_v3/val_metrics.json) | [0,5628](yolov10s/aug_v3/test_metrics.json) |
 | YOLOv10-S | [copy_paste_augmentation](yolov10s/copy_paste_augmentation/report.html) | 64 | [0,6339](yolov10s/copy_paste_augmentation/val_metrics.json) | [0,5615](yolov10s/copy_paste_augmentation/test_metrics.json) |
 | YOLOv10-S | [copy_paste_augmentation_v2](yolov10s/copy_paste_augmentation_v2/report.html) | 57 | [0,5983](yolov10s/copy_paste_augmentation_v2/val_metrics.json) | [0,5068](yolov10s/copy_paste_augmentation_v2/test_metrics.json) |
 
@@ -49,6 +52,8 @@ Se combinan predicciones de Faster R-CNN y YOLO mediante Weighted Boxes Fusion. 
 | Baselines | [Por tipo](ensemble/faster_yolo_baseline/ensemble_tipo/) | 0,6855 | 0,6346 | [summary.json](ensemble/faster_yolo_baseline/summary.json) |
 | `aug_v2` | [Fija](ensemble/faster_yolo_aug_v2/ensemble_fijo/) | 0,6473 | 0,6059 | [summary.json](ensemble/faster_yolo_aug_v2/summary.json) |
 | `aug_v2` | [Por tipo](ensemble/faster_yolo_aug_v2/ensemble_tipo/) | 0,6493 | 0,6059 | [summary.json](ensemble/faster_yolo_aug_v2/summary.json) |
+| `aug_v3` | [Fija](ensemble/faster_yolo_aug_v3/ensemble_fijo/) | 0,7016 | 0,6549 | [summary.json](ensemble/faster_yolo_aug_v3/summary.json) |
+| `aug_v3` | [Por tipo](ensemble/faster_yolo_aug_v3/ensemble_tipo/) | 0,7025 | 0,6577 | [summary.json](ensemble/faster_yolo_aug_v3/summary.json) |
 | Copy-Paste v1 | [Fija](ensemble/faster_yolo_copy_paste_v1/ensemble_fijo/) | 0,6906 | 0,6445 | [summary.json](ensemble/faster_yolo_copy_paste_v1/summary.json) |
 | Copy-Paste v1 | [Por tipo](ensemble/faster_yolo_copy_paste_v1/ensemble_tipo/) | 0,6913 | 0,6456 | [summary.json](ensemble/faster_yolo_copy_paste_v1/summary.json) |
 | Copy-Paste v2 | [Fija](ensemble/faster_yolo_copy_paste_v2/ensemble_fijo/) | 0,6795 | 0,6274 | [summary.json](ensemble/faster_yolo_copy_paste_v2/summary.json) |

@@ -9,7 +9,7 @@ La lectura principal de los entrenamientos está en [los cinco notebooks unifica
 | [aug_v2 en Kaggle](06_kaggle_aug_v2_training.ipynb) | Kaggle | Plantilla sin salidas guardadas |
 | [aug_v2 en Colab](entrenamiento_aug_v2_colab.ipynb) | Google Colab | Plantilla sin salidas guardadas |
 | [aug_v2 en PC](08_pc_aug_v2_training.ipynb) | PC con GPU NVIDIA | Plantilla sin salidas guardadas |
-| [aug_v3 en PC](09_pc_aug_v3_training.ipynb) | PC con GPU NVIDIA | Propuesta sin resultados registrados |
+| [aug_v3 en PC](09_pc_aug_v3_training.ipynb) | PC con GPU NVIDIA | Lanzador sin salidas; ejecución completada en `results/metrics/` |
 
 Estos lanzadores incluyen preparación del entorno, copias de seguridad o exportaciones. Se conservan como soporte técnico; los resultados existentes se consultan en los notebooks unificados. La localización de la raíz del repositorio de los dos lanzadores de PC se adapta a su nueva carpeta.
 

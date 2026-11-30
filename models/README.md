@@ -36,7 +36,7 @@ La mejor época corresponde al máximo de `map` en el `training.csv` de la ejecu
 | YOLOv10-S | [copy_paste_augmentation](../results/metrics/yolov10s/copy_paste_augmentation/) | 44 | `trained/yolov10s/copy_paste_augmentation/weights/{best,last}.pt` | Solo local |
 | YOLOv10-S | [copy_paste_augmentation_v2](../results/metrics/yolov10s/copy_paste_augmentation_v2/) | 37 | `trained/yolov10s/copy_paste_augmentation_v2/weights/{best,last}.pt` | Solo local |
 
-Los resultados de `aug_v1` y `aug_v2` están guardados en el [índice de métricas](../results/metrics/README.md). Sus checkpoints no están compartidos ni presentes en este inventario local. Tampoco están los pesos de la repetición `baseline_rerun_lucas`. La configuración `aug_v3` no tiene una ejecución registrada en el índice.
+Los resultados de `aug_v1`, `aug_v2` y `aug_v3` están guardados en el [índice de métricas](../results/metrics/README.md). Sus checkpoints no están compartidos ni presentes en este inventario local. Tampoco están los pesos de la repetición `baseline_rerun_lucas`.
 
 ## Selección y procedencia
 

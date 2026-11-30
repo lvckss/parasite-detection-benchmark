@@ -1,0 +1,1617 @@
+iou,category_id,name,recall,precision
+0.5,1,Ancylostoma Spp,0.0,1.0
+0.5,1,Ancylostoma Spp,0.01,1.0
+0.5,1,Ancylostoma Spp,0.02,1.0
+0.5,1,Ancylostoma Spp,0.03,1.0
+0.5,1,Ancylostoma Spp,0.04,1.0
+0.5,1,Ancylostoma Spp,0.05,1.0
+0.5,1,Ancylostoma Spp,0.06,1.0
+0.5,1,Ancylostoma Spp,0.07,1.0
+0.5,1,Ancylostoma Spp,0.08,1.0
+0.5,1,Ancylostoma Spp,0.09,1.0
+0.5,1,Ancylostoma Spp,0.1,1.0
+0.5,1,Ancylostoma Spp,0.11,1.0
+0.5,1,Ancylostoma Spp,0.12,1.0
+0.5,1,Ancylostoma Spp,0.13,1.0
+0.5,1,Ancylostoma Spp,0.14,1.0
+0.5,1,Ancylostoma Spp,0.15,1.0
+0.5,1,Ancylostoma Spp,0.16,1.0
+0.5,1,Ancylostoma Spp,0.17,1.0
+0.5,1,Ancylostoma Spp,0.18,1.0
+0.5,1,Ancylostoma Spp,0.19,1.0
+0.5,1,Ancylostoma Spp,0.2,1.0
+0.5,1,Ancylostoma Spp,0.21,1.0
+0.5,1,Ancylostoma Spp,0.22,1.0
+0.5,1,Ancylostoma Spp,0.23,1.0
+0.5,1,Ancylostoma Spp,0.24,1.0
+0.5,1,Ancylostoma Spp,0.25,1.0
+0.5,1,Ancylostoma Spp,0.26,1.0
+0.5,1,Ancylostoma Spp,0.27,1.0
+0.5,1,Ancylostoma Spp,0.28,1.0
+0.5,1,Ancylostoma Spp,0.29,1.0
+0.5,1,Ancylostoma Spp,0.3,1.0
+0.5,1,Ancylostoma Spp,0.31,1.0
+0.5,1,Ancylostoma Spp,0.32,1.0
+0.5,1,Ancylostoma Spp,0.33,1.0
+0.5,1,Ancylostoma Spp,0.34,1.0
+0.5,1,Ancylostoma Spp,0.35,1.0
+0.5,1,Ancylostoma Spp,0.36,1.0
+0.5,1,Ancylostoma Spp,0.37,1.0
+0.5,1,Ancylostoma Spp,0.38,1.0
+0.5,1,Ancylostoma Spp,0.39,1.0
+0.5,1,Ancylostoma Spp,0.4,1.0
+0.5,1,Ancylostoma Spp,0.41,1.0
+0.5,1,Ancylostoma Spp,0.42,0.9523809523809523
+0.5,1,Ancylostoma Spp,0.43,0.9523809523809523
+0.5,1,Ancylostoma Spp,0.44,0.9523809523809523
+0.5,1,Ancylostoma Spp,0.45,0.9523809523809523
+0.5,1,Ancylostoma Spp,0.46,0.9523809523809523
+0.5,1,Ancylostoma Spp,0.47,0.8518518518518519
+0.5,1,Ancylostoma Spp,0.48,0.8518518518518519
+0.5,1,Ancylostoma Spp,0.49,0.8518518518518519
+0.5,1,Ancylostoma Spp,0.5,0.8518518518518519
+0.5,1,Ancylostoma Spp,0.51,0.8518518518518519
+0.5,1,Ancylostoma Spp,0.52,0.8518518518518519
+0.5,1,Ancylostoma Spp,0.53,0.8518518518518519
+0.5,1,Ancylostoma Spp,0.54,0.8275862068965517
+0.5,1,Ancylostoma Spp,0.55,0.8275862068965517
+0.5,1,Ancylostoma Spp,0.56,0.7575757575757576
+0.5,1,Ancylostoma Spp,0.57,0.7575757575757576
+0.5,1,Ancylostoma Spp,0.58,0.7575757575757576
+0.5,1,Ancylostoma Spp,0.59,0.7222222222222222
+0.5,1,Ancylostoma Spp,0.6,0.7222222222222222
+0.5,1,Ancylostoma Spp,0.61,0.627906976744186
+0.5,1,Ancylostoma Spp,0.62,0.627906976744186
+0.5,1,Ancylostoma Spp,0.63,0.6
+0.5,1,Ancylostoma Spp,0.64,0.6
+0.5,1,Ancylostoma Spp,0.65,0.6
+0.5,1,Ancylostoma Spp,0.66,0.6
+0.5,1,Ancylostoma Spp,0.67,0.6
+0.5,1,Ancylostoma Spp,0.68,0.6
+0.5,1,Ancylostoma Spp,0.69,0.6
+0.5,1,Ancylostoma Spp,0.7,0.5344827586206896
+0.5,1,Ancylostoma Spp,0.71,0.5344827586206896
+0.5,1,Ancylostoma Spp,0.72,0.5344827586206896
+0.5,1,Ancylostoma Spp,0.73,0.5230769230769231
+0.5,1,Ancylostoma Spp,0.74,0.5230769230769231
+0.5,1,Ancylostoma Spp,0.75,0.5230769230769231
+0.5,1,Ancylostoma Spp,0.76,0.5230769230769231
+0.5,1,Ancylostoma Spp,0.77,0.5230769230769231
+0.5,1,Ancylostoma Spp,0.78,0.5230769230769231
+0.5,1,Ancylostoma Spp,0.79,0.5230769230769231
+0.5,1,Ancylostoma Spp,0.8,0.5223880597014925
+0.5,1,Ancylostoma Spp,0.81,0.5223880597014925
+0.5,1,Ancylostoma Spp,0.82,0.43902439024390244
+0.5,1,Ancylostoma Spp,0.83,0.43902439024390244
+0.5,1,Ancylostoma Spp,0.84,0.42045454545454547
+0.5,1,Ancylostoma Spp,0.85,0.42045454545454547
+0.5,1,Ancylostoma Spp,0.86,0.42045454545454547
+0.5,1,Ancylostoma Spp,0.87,0.0
+0.5,1,Ancylostoma Spp,0.88,0.0
+0.5,1,Ancylostoma Spp,0.89,0.0
+0.5,1,Ancylostoma Spp,0.9,0.0
+0.5,1,Ancylostoma Spp,0.91,0.0
+0.5,1,Ancylostoma Spp,0.92,0.0
+0.5,1,Ancylostoma Spp,0.93,0.0
+0.5,1,Ancylostoma Spp,0.94,0.0
+0.5,1,Ancylostoma Spp,0.95,0.0
+0.5,1,Ancylostoma Spp,0.96,0.0
+0.5,1,Ancylostoma Spp,0.97,0.0
+0.5,1,Ancylostoma Spp,0.98,0.0
+0.5,1,Ancylostoma Spp,0.99,0.0
+0.5,1,Ancylostoma Spp,1.0,0.0
+0.5,2,Ascaris Lumbricoides,0.0,1.0
+0.5,2,Ascaris Lumbricoides,0.01,1.0
+0.5,2,Ascaris Lumbricoides,0.02,1.0
+0.5,2,Ascaris Lumbricoides,0.03,1.0
+0.5,2,Ascaris Lumbricoides,0.04,1.0
+0.5,2,Ascaris Lumbricoides,0.05,1.0
+0.5,2,Ascaris Lumbricoides,0.06,1.0
+0.5,2,Ascaris Lumbricoides,0.07,1.0
+0.5,2,Ascaris Lumbricoides,0.08,1.0
+0.5,2,Ascaris Lumbricoides,0.09,1.0
+0.5,2,Ascaris Lumbricoides,0.1,1.0
+0.5,2,Ascaris Lumbricoides,0.11,1.0
+0.5,2,Ascaris Lumbricoides,0.12,1.0
+0.5,2,Ascaris Lumbricoides,0.13,1.0
+0.5,2,Ascaris Lumbricoides,0.14,1.0
+0.5,2,Ascaris Lumbricoides,0.15,1.0
+0.5,2,Ascaris Lumbricoides,0.16,1.0
+0.5,2,Ascaris Lumbricoides,0.17,1.0
+0.5,2,Ascaris Lumbricoides,0.18,1.0
+0.5,2,Ascaris Lumbricoides,0.19,1.0
+0.5,2,Ascaris Lumbricoides,0.2,1.0
+0.5,2,Ascaris Lumbricoides,0.21,1.0
+0.5,2,Ascaris Lumbricoides,0.22,1.0
+0.5,2,Ascaris Lumbricoides,0.23,1.0
+0.5,2,Ascaris Lumbricoides,0.24,1.0
+0.5,2,Ascaris Lumbricoides,0.25,1.0
+0.5,2,Ascaris Lumbricoides,0.26,1.0
+0.5,2,Ascaris Lumbricoides,0.27,1.0
+0.5,2,Ascaris Lumbricoides,0.28,1.0
+0.5,2,Ascaris Lumbricoides,0.29,1.0
+0.5,2,Ascaris Lumbricoides,0.3,1.0
+0.5,2,Ascaris Lumbricoides,0.31,1.0
+0.5,2,Ascaris Lumbricoides,0.32,1.0
+0.5,2,Ascaris Lumbricoides,0.33,1.0
+0.5,2,Ascaris Lumbricoides,0.34,1.0
+0.5,2,Ascaris Lumbricoides,0.35,1.0
+0.5,2,Ascaris Lumbricoides,0.36,1.0
+0.5,2,Ascaris Lumbricoides,0.37,1.0
+0.5,2,Ascaris Lumbricoides,0.38,1.0
+0.5,2,Ascaris Lumbricoides,0.39,1.0
+0.5,2,Ascaris Lumbricoides,0.4,1.0
+0.5,2,Ascaris Lumbricoides,0.41,1.0
+0.5,2,Ascaris Lumbricoides,0.42,1.0
+0.5,2,Ascaris Lumbricoides,0.43,1.0
+0.5,2,Ascaris Lumbricoides,0.44,1.0
+0.5,2,Ascaris Lumbricoides,0.45,1.0
+0.5,2,Ascaris Lumbricoides,0.46,1.0
+0.5,2,Ascaris Lumbricoides,0.47,1.0
+0.5,2,Ascaris Lumbricoides,0.48,1.0
+0.5,2,Ascaris Lumbricoides,0.49,1.0
+0.5,2,Ascaris Lumbricoides,0.5,1.0
+0.5,2,Ascaris Lumbricoides,0.51,1.0
+0.5,2,Ascaris Lumbricoides,0.52,1.0
+0.5,2,Ascaris Lumbricoides,0.53,1.0
+0.5,2,Ascaris Lumbricoides,0.54,1.0
+0.5,2,Ascaris Lumbricoides,0.55,1.0
+0.5,2,Ascaris Lumbricoides,0.56,1.0
+0.5,2,Ascaris Lumbricoides,0.57,1.0
+0.5,2,Ascaris Lumbricoides,0.58,1.0
+0.5,2,Ascaris Lumbricoides,0.59,1.0
+0.5,2,Ascaris Lumbricoides,0.6,0.967741935483871
+0.5,2,Ascaris Lumbricoides,0.61,0.967741935483871
+0.5,2,Ascaris Lumbricoides,0.62,0.9444444444444444
+0.5,2,Ascaris Lumbricoides,0.63,0.9444444444444444
+0.5,2,Ascaris Lumbricoides,0.64,0.9444444444444444
+0.5,2,Ascaris Lumbricoides,0.65,0.9444444444444444
+0.5,2,Ascaris Lumbricoides,0.66,0.9444444444444444
+0.5,2,Ascaris Lumbricoides,0.67,0.9444444444444444
+0.5,2,Ascaris Lumbricoides,0.68,0.9444444444444444
+0.5,2,Ascaris Lumbricoides,0.69,0.9444444444444444
+0.5,2,Ascaris Lumbricoides,0.7,0.8974358974358975
+0.5,2,Ascaris Lumbricoides,0.71,0.8974358974358975
+0.5,2,Ascaris Lumbricoides,0.72,0.8780487804878049
+0.5,2,Ascaris Lumbricoides,0.73,0.8780487804878049
+0.5,2,Ascaris Lumbricoides,0.74,0.8604651162790697
+0.5,2,Ascaris Lumbricoides,0.75,0.8604651162790697
+0.5,2,Ascaris Lumbricoides,0.76,0.8444444444444444
+0.5,2,Ascaris Lumbricoides,0.77,0.8444444444444444
+0.5,2,Ascaris Lumbricoides,0.78,0.8297872340425532
+0.5,2,Ascaris Lumbricoides,0.79,0.8297872340425532
+0.5,2,Ascaris Lumbricoides,0.8,0.7547169811320755
+0.5,2,Ascaris Lumbricoides,0.81,0.7547169811320755
+0.5,2,Ascaris Lumbricoides,0.82,0.6612903225806451
+0.5,2,Ascaris Lumbricoides,0.83,0.6612903225806451
+0.5,2,Ascaris Lumbricoides,0.84,0.6461538461538462
+0.5,2,Ascaris Lumbricoides,0.85,0.6461538461538462
+0.5,2,Ascaris Lumbricoides,0.86,0.5180722891566265
+0.5,2,Ascaris Lumbricoides,0.87,0.5180722891566265
+0.5,2,Ascaris Lumbricoides,0.88,0.5176470588235295
+0.5,2,Ascaris Lumbricoides,0.89,0.5176470588235295
+0.5,2,Ascaris Lumbricoides,0.9,0.5
+0.5,2,Ascaris Lumbricoides,0.91,0.5
+0.5,2,Ascaris Lumbricoides,0.92,0.0
+0.5,2,Ascaris Lumbricoides,0.93,0.0
+0.5,2,Ascaris Lumbricoides,0.94,0.0
+0.5,2,Ascaris Lumbricoides,0.95,0.0
+0.5,2,Ascaris Lumbricoides,0.96,0.0
+0.5,2,Ascaris Lumbricoides,0.97,0.0
+0.5,2,Ascaris Lumbricoides,0.98,0.0
+0.5,2,Ascaris Lumbricoides,0.99,0.0
+0.5,2,Ascaris Lumbricoides,1.0,0.0
+0.5,3,Enterobius Vermicularis,0.0,1.0
+0.5,3,Enterobius Vermicularis,0.01,1.0
+0.5,3,Enterobius Vermicularis,0.02,1.0
+0.5,3,Enterobius Vermicularis,0.03,1.0
+0.5,3,Enterobius Vermicularis,0.04,1.0
+0.5,3,Enterobius Vermicularis,0.05,1.0
+0.5,3,Enterobius Vermicularis,0.06,1.0
+0.5,3,Enterobius Vermicularis,0.07,1.0
+0.5,3,Enterobius Vermicularis,0.08,1.0
+0.5,3,Enterobius Vermicularis,0.09,1.0
+0.5,3,Enterobius Vermicularis,0.1,1.0
+0.5,3,Enterobius Vermicularis,0.11,1.0
+0.5,3,Enterobius Vermicularis,0.12,1.0
+0.5,3,Enterobius Vermicularis,0.13,1.0
+0.5,3,Enterobius Vermicularis,0.14,1.0
+0.5,3,Enterobius Vermicularis,0.15,1.0
+0.5,3,Enterobius Vermicularis,0.16,1.0
+0.5,3,Enterobius Vermicularis,0.17,1.0
+0.5,3,Enterobius Vermicularis,0.18,1.0
+0.5,3,Enterobius Vermicularis,0.19,1.0
+0.5,3,Enterobius Vermicularis,0.2,1.0
+0.5,3,Enterobius Vermicularis,0.21,1.0
+0.5,3,Enterobius Vermicularis,0.22,1.0
+0.5,3,Enterobius Vermicularis,0.23,1.0
+0.5,3,Enterobius Vermicularis,0.24,1.0
+0.5,3,Enterobius Vermicularis,0.25,1.0
+0.5,3,Enterobius Vermicularis,0.26,1.0
+0.5,3,Enterobius Vermicularis,0.27,1.0
+0.5,3,Enterobius Vermicularis,0.28,1.0
+0.5,3,Enterobius Vermicularis,0.29,1.0
+0.5,3,Enterobius Vermicularis,0.3,1.0
+0.5,3,Enterobius Vermicularis,0.31,1.0
+0.5,3,Enterobius Vermicularis,0.32,1.0
+0.5,3,Enterobius Vermicularis,0.33,1.0
+0.5,3,Enterobius Vermicularis,0.34,1.0
+0.5,3,Enterobius Vermicularis,0.35,1.0
+0.5,3,Enterobius Vermicularis,0.36,1.0
+0.5,3,Enterobius Vermicularis,0.37,1.0
+0.5,3,Enterobius Vermicularis,0.38,1.0
+0.5,3,Enterobius Vermicularis,0.39,0.9827586206896551
+0.5,3,Enterobius Vermicularis,0.4,0.9827586206896551
+0.5,3,Enterobius Vermicularis,0.41,0.9827586206896551
+0.5,3,Enterobius Vermicularis,0.42,0.9827586206896551
+0.5,3,Enterobius Vermicularis,0.43,0.9827586206896551
+0.5,3,Enterobius Vermicularis,0.44,0.9827586206896551
+0.5,3,Enterobius Vermicularis,0.45,0.9827586206896551
+0.5,3,Enterobius Vermicularis,0.46,0.9827586206896551
+0.5,3,Enterobius Vermicularis,0.47,0.9827586206896551
+0.5,3,Enterobius Vermicularis,0.48,0.9827586206896551
+0.5,3,Enterobius Vermicularis,0.49,0.9827586206896551
+0.5,3,Enterobius Vermicularis,0.5,0.9827586206896551
+0.5,3,Enterobius Vermicularis,0.51,0.9827586206896551
+0.5,3,Enterobius Vermicularis,0.52,0.9827586206896551
+0.5,3,Enterobius Vermicularis,0.53,0.9827586206896551
+0.5,3,Enterobius Vermicularis,0.54,0.9701492537313433
+0.5,3,Enterobius Vermicularis,0.55,0.9701492537313433
+0.5,3,Enterobius Vermicularis,0.56,0.9701492537313433
+0.5,3,Enterobius Vermicularis,0.57,0.9701492537313433
+0.5,3,Enterobius Vermicularis,0.58,0.9701492537313433
+0.5,3,Enterobius Vermicularis,0.59,0.9701492537313433
+0.5,3,Enterobius Vermicularis,0.6,0.9701492537313433
+0.5,3,Enterobius Vermicularis,0.61,0.9701492537313433
+0.5,3,Enterobius Vermicularis,0.62,0.96
+0.5,3,Enterobius Vermicularis,0.63,0.96
+0.5,3,Enterobius Vermicularis,0.64,0.96
+0.5,3,Enterobius Vermicularis,0.65,0.96
+0.5,3,Enterobius Vermicularis,0.66,0.96
+0.5,3,Enterobius Vermicularis,0.67,0.96
+0.5,3,Enterobius Vermicularis,0.68,0.9487179487179487
+0.5,3,Enterobius Vermicularis,0.69,0.9487179487179487
+0.5,3,Enterobius Vermicularis,0.7,0.9397590361445783
+0.5,3,Enterobius Vermicularis,0.71,0.9397590361445783
+0.5,3,Enterobius Vermicularis,0.72,0.9397590361445783
+0.5,3,Enterobius Vermicularis,0.73,0.9397590361445783
+0.5,3,Enterobius Vermicularis,0.74,0.9318181818181818
+0.5,3,Enterobius Vermicularis,0.75,0.9318181818181818
+0.5,3,Enterobius Vermicularis,0.76,0.9318181818181818
+0.5,3,Enterobius Vermicularis,0.77,0.9318181818181818
+0.5,3,Enterobius Vermicularis,0.78,0.8865979381443299
+0.5,3,Enterobius Vermicularis,0.79,0.8865979381443299
+0.5,3,Enterobius Vermicularis,0.8,0.8865979381443299
+0.5,3,Enterobius Vermicularis,0.81,0.8865979381443299
+0.5,3,Enterobius Vermicularis,0.82,0.8613861386138614
+0.5,3,Enterobius Vermicularis,0.83,0.8571428571428571
+0.5,3,Enterobius Vermicularis,0.84,0.8571428571428571
+0.5,3,Enterobius Vermicularis,0.85,0.8053097345132744
+0.5,3,Enterobius Vermicularis,0.86,0.7863247863247863
+0.5,3,Enterobius Vermicularis,0.87,0.7815126050420168
+0.5,3,Enterobius Vermicularis,0.88,0.76
+0.5,3,Enterobius Vermicularis,0.89,0.76
+0.5,3,Enterobius Vermicularis,0.9,0.7559055118110236
+0.5,3,Enterobius Vermicularis,0.91,0.7461538461538462
+0.5,3,Enterobius Vermicularis,0.92,0.7368421052631579
+0.5,3,Enterobius Vermicularis,0.93,0.717391304347826
+0.5,3,Enterobius Vermicularis,0.94,0.6289308176100629
+0.5,3,Enterobius Vermicularis,0.95,0.6121212121212121
+0.5,3,Enterobius Vermicularis,0.96,0.0
+0.5,3,Enterobius Vermicularis,0.97,0.0
+0.5,3,Enterobius Vermicularis,0.98,0.0
+0.5,3,Enterobius Vermicularis,0.99,0.0
+0.5,3,Enterobius Vermicularis,1.0,0.0
+0.5,4,Fasciola Hepatica,0.0,1.0
+0.5,4,Fasciola Hepatica,0.01,1.0
+0.5,4,Fasciola Hepatica,0.02,1.0
+0.5,4,Fasciola Hepatica,0.03,1.0
+0.5,4,Fasciola Hepatica,0.04,1.0
+0.5,4,Fasciola Hepatica,0.05,1.0
+0.5,4,Fasciola Hepatica,0.06,1.0
+0.5,4,Fasciola Hepatica,0.07,1.0
+0.5,4,Fasciola Hepatica,0.08,1.0
+0.5,4,Fasciola Hepatica,0.09,1.0
+0.5,4,Fasciola Hepatica,0.1,1.0
+0.5,4,Fasciola Hepatica,0.11,1.0
+0.5,4,Fasciola Hepatica,0.12,1.0
+0.5,4,Fasciola Hepatica,0.13,1.0
+0.5,4,Fasciola Hepatica,0.14,1.0
+0.5,4,Fasciola Hepatica,0.15,1.0
+0.5,4,Fasciola Hepatica,0.16,1.0
+0.5,4,Fasciola Hepatica,0.17,1.0
+0.5,4,Fasciola Hepatica,0.18,1.0
+0.5,4,Fasciola Hepatica,0.19,1.0
+0.5,4,Fasciola Hepatica,0.2,1.0
+0.5,4,Fasciola Hepatica,0.21,1.0
+0.5,4,Fasciola Hepatica,0.22,1.0
+0.5,4,Fasciola Hepatica,0.23,1.0
+0.5,4,Fasciola Hepatica,0.24,1.0
+0.5,4,Fasciola Hepatica,0.25,1.0
+0.5,4,Fasciola Hepatica,0.26,1.0
+0.5,4,Fasciola Hepatica,0.27,1.0
+0.5,4,Fasciola Hepatica,0.28,1.0
+0.5,4,Fasciola Hepatica,0.29,1.0
+0.5,4,Fasciola Hepatica,0.3,1.0
+0.5,4,Fasciola Hepatica,0.31,1.0
+0.5,4,Fasciola Hepatica,0.32,1.0
+0.5,4,Fasciola Hepatica,0.33,1.0
+0.5,4,Fasciola Hepatica,0.34,1.0
+0.5,4,Fasciola Hepatica,0.35,1.0
+0.5,4,Fasciola Hepatica,0.36,1.0
+0.5,4,Fasciola Hepatica,0.37,1.0
+0.5,4,Fasciola Hepatica,0.38,1.0
+0.5,4,Fasciola Hepatica,0.39,1.0
+0.5,4,Fasciola Hepatica,0.4,1.0
+0.5,4,Fasciola Hepatica,0.41,1.0
+0.5,4,Fasciola Hepatica,0.42,1.0
+0.5,4,Fasciola Hepatica,0.43,1.0
+0.5,4,Fasciola Hepatica,0.44,1.0
+0.5,4,Fasciola Hepatica,0.45,1.0
+0.5,4,Fasciola Hepatica,0.46,0.9090909090909091
+0.5,4,Fasciola Hepatica,0.47,0.9090909090909091
+0.5,4,Fasciola Hepatica,0.48,0.9090909090909091
+0.5,4,Fasciola Hepatica,0.49,0.9090909090909091
+0.5,4,Fasciola Hepatica,0.5,0.9090909090909091
+0.5,4,Fasciola Hepatica,0.51,0.875
+0.5,4,Fasciola Hepatica,0.52,0.875
+0.5,4,Fasciola Hepatica,0.53,0.8333333333333334
+0.5,4,Fasciola Hepatica,0.54,0.8333333333333334
+0.5,4,Fasciola Hepatica,0.55,0.8333333333333334
+0.5,4,Fasciola Hepatica,0.56,0.8333333333333334
+0.5,4,Fasciola Hepatica,0.57,0.8333333333333334
+0.5,4,Fasciola Hepatica,0.58,0.8333333333333334
+0.5,4,Fasciola Hepatica,0.59,0.8333333333333334
+0.5,4,Fasciola Hepatica,0.6,0.8333333333333334
+0.5,4,Fasciola Hepatica,0.61,0.8333333333333334
+0.5,4,Fasciola Hepatica,0.62,0.8333333333333334
+0.5,4,Fasciola Hepatica,0.63,0.7878787878787878
+0.5,4,Fasciola Hepatica,0.64,0.7878787878787878
+0.5,4,Fasciola Hepatica,0.65,0.7878787878787878
+0.5,4,Fasciola Hepatica,0.66,0.7714285714285715
+0.5,4,Fasciola Hepatica,0.67,0.7714285714285715
+0.5,4,Fasciola Hepatica,0.68,0.6222222222222222
+0.5,4,Fasciola Hepatica,0.69,0.6222222222222222
+0.5,4,Fasciola Hepatica,0.7,0.58
+0.5,4,Fasciola Hepatica,0.71,0.58
+0.5,4,Fasciola Hepatica,0.72,0.58
+0.5,4,Fasciola Hepatica,0.73,0.5
+0.5,4,Fasciola Hepatica,0.74,0.5
+0.5,4,Fasciola Hepatica,0.75,0.5
+0.5,4,Fasciola Hepatica,0.76,0.4696969696969697
+0.5,4,Fasciola Hepatica,0.77,0.4696969696969697
+0.5,4,Fasciola Hepatica,0.78,0.43243243243243246
+0.5,4,Fasciola Hepatica,0.79,0.43243243243243246
+0.5,4,Fasciola Hepatica,0.8,0.43243243243243246
+0.5,4,Fasciola Hepatica,0.81,0.4074074074074074
+0.5,4,Fasciola Hepatica,0.82,0.4074074074074074
+0.5,4,Fasciola Hepatica,0.83,0.0
+0.5,4,Fasciola Hepatica,0.84,0.0
+0.5,4,Fasciola Hepatica,0.85,0.0
+0.5,4,Fasciola Hepatica,0.86,0.0
+0.5,4,Fasciola Hepatica,0.87,0.0
+0.5,4,Fasciola Hepatica,0.88,0.0
+0.5,4,Fasciola Hepatica,0.89,0.0
+0.5,4,Fasciola Hepatica,0.9,0.0
+0.5,4,Fasciola Hepatica,0.91,0.0
+0.5,4,Fasciola Hepatica,0.92,0.0
+0.5,4,Fasciola Hepatica,0.93,0.0
+0.5,4,Fasciola Hepatica,0.94,0.0
+0.5,4,Fasciola Hepatica,0.95,0.0
+0.5,4,Fasciola Hepatica,0.96,0.0
+0.5,4,Fasciola Hepatica,0.97,0.0
+0.5,4,Fasciola Hepatica,0.98,0.0
+0.5,4,Fasciola Hepatica,0.99,0.0
+0.5,4,Fasciola Hepatica,1.0,0.0
+0.5,5,Hymenolepis,0.0,1.0
+0.5,5,Hymenolepis,0.01,1.0
+0.5,5,Hymenolepis,0.02,1.0
+0.5,5,Hymenolepis,0.03,1.0
+0.5,5,Hymenolepis,0.04,1.0
+0.5,5,Hymenolepis,0.05,1.0
+0.5,5,Hymenolepis,0.06,1.0
+0.5,5,Hymenolepis,0.07,1.0
+0.5,5,Hymenolepis,0.08,1.0
+0.5,5,Hymenolepis,0.09,1.0
+0.5,5,Hymenolepis,0.1,1.0
+0.5,5,Hymenolepis,0.11,1.0
+0.5,5,Hymenolepis,0.12,1.0
+0.5,5,Hymenolepis,0.13,1.0
+0.5,5,Hymenolepis,0.14,1.0
+0.5,5,Hymenolepis,0.15,1.0
+0.5,5,Hymenolepis,0.16,1.0
+0.5,5,Hymenolepis,0.17,1.0
+0.5,5,Hymenolepis,0.18,1.0
+0.5,5,Hymenolepis,0.19,1.0
+0.5,5,Hymenolepis,0.2,1.0
+0.5,5,Hymenolepis,0.21,1.0
+0.5,5,Hymenolepis,0.22,1.0
+0.5,5,Hymenolepis,0.23,1.0
+0.5,5,Hymenolepis,0.24,1.0
+0.5,5,Hymenolepis,0.25,1.0
+0.5,5,Hymenolepis,0.26,1.0
+0.5,5,Hymenolepis,0.27,1.0
+0.5,5,Hymenolepis,0.28,1.0
+0.5,5,Hymenolepis,0.29,1.0
+0.5,5,Hymenolepis,0.3,1.0
+0.5,5,Hymenolepis,0.31,1.0
+0.5,5,Hymenolepis,0.32,1.0
+0.5,5,Hymenolepis,0.33,1.0
+0.5,5,Hymenolepis,0.34,1.0
+0.5,5,Hymenolepis,0.35,1.0
+0.5,5,Hymenolepis,0.36,1.0
+0.5,5,Hymenolepis,0.37,1.0
+0.5,5,Hymenolepis,0.38,1.0
+0.5,5,Hymenolepis,0.39,1.0
+0.5,5,Hymenolepis,0.4,1.0
+0.5,5,Hymenolepis,0.41,1.0
+0.5,5,Hymenolepis,0.42,1.0
+0.5,5,Hymenolepis,0.43,1.0
+0.5,5,Hymenolepis,0.44,1.0
+0.5,5,Hymenolepis,0.45,1.0
+0.5,5,Hymenolepis,0.46,1.0
+0.5,5,Hymenolepis,0.47,1.0
+0.5,5,Hymenolepis,0.48,1.0
+0.5,5,Hymenolepis,0.49,1.0
+0.5,5,Hymenolepis,0.5,1.0
+0.5,5,Hymenolepis,0.51,1.0
+0.5,5,Hymenolepis,0.52,1.0
+0.5,5,Hymenolepis,0.53,1.0
+0.5,5,Hymenolepis,0.54,1.0
+0.5,5,Hymenolepis,0.55,1.0
+0.5,5,Hymenolepis,0.56,1.0
+0.5,5,Hymenolepis,0.57,1.0
+0.5,5,Hymenolepis,0.58,1.0
+0.5,5,Hymenolepis,0.59,1.0
+0.5,5,Hymenolepis,0.6,1.0
+0.5,5,Hymenolepis,0.61,1.0
+0.5,5,Hymenolepis,0.62,1.0
+0.5,5,Hymenolepis,0.63,1.0
+0.5,5,Hymenolepis,0.64,1.0
+0.5,5,Hymenolepis,0.65,1.0
+0.5,5,Hymenolepis,0.66,1.0
+0.5,5,Hymenolepis,0.67,1.0
+0.5,5,Hymenolepis,0.68,1.0
+0.5,5,Hymenolepis,0.69,1.0
+0.5,5,Hymenolepis,0.7,1.0
+0.5,5,Hymenolepis,0.71,1.0
+0.5,5,Hymenolepis,0.72,1.0
+0.5,5,Hymenolepis,0.73,1.0
+0.5,5,Hymenolepis,0.74,1.0
+0.5,5,Hymenolepis,0.75,1.0
+0.5,5,Hymenolepis,0.76,1.0
+0.5,5,Hymenolepis,0.77,1.0
+0.5,5,Hymenolepis,0.78,1.0
+0.5,5,Hymenolepis,0.79,1.0
+0.5,5,Hymenolepis,0.8,0.9743589743589743
+0.5,5,Hymenolepis,0.81,0.9743589743589743
+0.5,5,Hymenolepis,0.82,0.9743589743589743
+0.5,5,Hymenolepis,0.83,0.9743589743589743
+0.5,5,Hymenolepis,0.84,0.9743589743589743
+0.5,5,Hymenolepis,0.85,0.9743589743589743
+0.5,5,Hymenolepis,0.86,0.9743589743589743
+0.5,5,Hymenolepis,0.87,0.9743589743589743
+0.5,5,Hymenolepis,0.88,0.9743589743589743
+0.5,5,Hymenolepis,0.89,0.8863636363636364
+0.5,5,Hymenolepis,0.9,0.8863636363636364
+0.5,5,Hymenolepis,0.91,0.8541666666666666
+0.5,5,Hymenolepis,0.92,0.8541666666666666
+0.5,5,Hymenolepis,0.93,0.8541666666666666
+0.5,5,Hymenolepis,0.94,0.8541666666666666
+0.5,5,Hymenolepis,0.95,0.8541666666666666
+0.5,5,Hymenolepis,0.96,0.84
+0.5,5,Hymenolepis,0.97,0.84
+0.5,5,Hymenolepis,0.98,0.0
+0.5,5,Hymenolepis,0.99,0.0
+0.5,5,Hymenolepis,1.0,0.0
+0.5,6,Schistosoma,0.0,1.0
+0.5,6,Schistosoma,0.01,1.0
+0.5,6,Schistosoma,0.02,1.0
+0.5,6,Schistosoma,0.03,1.0
+0.5,6,Schistosoma,0.04,1.0
+0.5,6,Schistosoma,0.05,1.0
+0.5,6,Schistosoma,0.06,1.0
+0.5,6,Schistosoma,0.07,1.0
+0.5,6,Schistosoma,0.08,1.0
+0.5,6,Schistosoma,0.09,1.0
+0.5,6,Schistosoma,0.1,1.0
+0.5,6,Schistosoma,0.11,1.0
+0.5,6,Schistosoma,0.12,1.0
+0.5,6,Schistosoma,0.13,1.0
+0.5,6,Schistosoma,0.14,1.0
+0.5,6,Schistosoma,0.15,1.0
+0.5,6,Schistosoma,0.16,1.0
+0.5,6,Schistosoma,0.17,1.0
+0.5,6,Schistosoma,0.18,1.0
+0.5,6,Schistosoma,0.19,1.0
+0.5,6,Schistosoma,0.2,1.0
+0.5,6,Schistosoma,0.21,1.0
+0.5,6,Schistosoma,0.22,1.0
+0.5,6,Schistosoma,0.23,1.0
+0.5,6,Schistosoma,0.24,1.0
+0.5,6,Schistosoma,0.25,1.0
+0.5,6,Schistosoma,0.26,1.0
+0.5,6,Schistosoma,0.27,1.0
+0.5,6,Schistosoma,0.28,1.0
+0.5,6,Schistosoma,0.29,1.0
+0.5,6,Schistosoma,0.3,1.0
+0.5,6,Schistosoma,0.31,1.0
+0.5,6,Schistosoma,0.32,1.0
+0.5,6,Schistosoma,0.33,1.0
+0.5,6,Schistosoma,0.34,1.0
+0.5,6,Schistosoma,0.35,1.0
+0.5,6,Schistosoma,0.36,1.0
+0.5,6,Schistosoma,0.37,1.0
+0.5,6,Schistosoma,0.38,1.0
+0.5,6,Schistosoma,0.39,1.0
+0.5,6,Schistosoma,0.4,1.0
+0.5,6,Schistosoma,0.41,1.0
+0.5,6,Schistosoma,0.42,1.0
+0.5,6,Schistosoma,0.43,1.0
+0.5,6,Schistosoma,0.44,1.0
+0.5,6,Schistosoma,0.45,1.0
+0.5,6,Schistosoma,0.46,1.0
+0.5,6,Schistosoma,0.47,0.9736842105263158
+0.5,6,Schistosoma,0.48,0.9736842105263158
+0.5,6,Schistosoma,0.49,0.9736842105263158
+0.5,6,Schistosoma,0.5,0.9736842105263158
+0.5,6,Schistosoma,0.51,0.9736842105263158
+0.5,6,Schistosoma,0.52,0.9736842105263158
+0.5,6,Schistosoma,0.53,0.9736842105263158
+0.5,6,Schistosoma,0.54,0.9736842105263158
+0.5,6,Schistosoma,0.55,0.9736842105263158
+0.5,6,Schistosoma,0.56,0.9736842105263158
+0.5,6,Schistosoma,0.57,0.95
+0.5,6,Schistosoma,0.58,0.9285714285714286
+0.5,6,Schistosoma,0.59,0.9285714285714286
+0.5,6,Schistosoma,0.6,0.9111111111111111
+0.5,6,Schistosoma,0.61,0.9111111111111111
+0.5,6,Schistosoma,0.62,0.9111111111111111
+0.5,6,Schistosoma,0.63,0.8936170212765957
+0.5,6,Schistosoma,0.64,0.8775510204081632
+0.5,6,Schistosoma,0.65,0.8775510204081632
+0.5,6,Schistosoma,0.66,0.8703703703703703
+0.5,6,Schistosoma,0.67,0.8703703703703703
+0.5,6,Schistosoma,0.68,0.8703703703703703
+0.5,6,Schistosoma,0.69,0.8703703703703703
+0.5,6,Schistosoma,0.7,0.8703703703703703
+0.5,6,Schistosoma,0.71,0.8703703703703703
+0.5,6,Schistosoma,0.72,0.7692307692307693
+0.5,6,Schistosoma,0.73,0.7692307692307693
+0.5,6,Schistosoma,0.74,0.7692307692307693
+0.5,6,Schistosoma,0.75,0.7692307692307693
+0.5,6,Schistosoma,0.76,0.7183098591549296
+0.5,6,Schistosoma,0.77,0.7183098591549296
+0.5,6,Schistosoma,0.78,0.6794871794871795
+0.5,6,Schistosoma,0.79,0.6794871794871795
+0.5,6,Schistosoma,0.8,0.6794871794871795
+0.5,6,Schistosoma,0.81,0.6506024096385542
+0.5,6,Schistosoma,0.82,0.625
+0.5,6,Schistosoma,0.83,0.625
+0.5,6,Schistosoma,0.84,0.6153846153846154
+0.5,6,Schistosoma,0.85,0.5229357798165137
+0.5,6,Schistosoma,0.86,0.5229357798165137
+0.5,6,Schistosoma,0.87,0.48760330578512395
+0.5,6,Schistosoma,0.88,0.48760330578512395
+0.5,6,Schistosoma,0.89,0.48760330578512395
+0.5,6,Schistosoma,0.9,0.0
+0.5,6,Schistosoma,0.91,0.0
+0.5,6,Schistosoma,0.92,0.0
+0.5,6,Schistosoma,0.93,0.0
+0.5,6,Schistosoma,0.94,0.0
+0.5,6,Schistosoma,0.95,0.0
+0.5,6,Schistosoma,0.96,0.0
+0.5,6,Schistosoma,0.97,0.0
+0.5,6,Schistosoma,0.98,0.0
+0.5,6,Schistosoma,0.99,0.0
+0.5,6,Schistosoma,1.0,0.0
+0.5,7,Taenia Sp,0.0,1.0
+0.5,7,Taenia Sp,0.01,1.0
+0.5,7,Taenia Sp,0.02,1.0
+0.5,7,Taenia Sp,0.03,1.0
+0.5,7,Taenia Sp,0.04,1.0
+0.5,7,Taenia Sp,0.05,1.0
+0.5,7,Taenia Sp,0.06,1.0
+0.5,7,Taenia Sp,0.07,1.0
+0.5,7,Taenia Sp,0.08,1.0
+0.5,7,Taenia Sp,0.09,1.0
+0.5,7,Taenia Sp,0.1,1.0
+0.5,7,Taenia Sp,0.11,1.0
+0.5,7,Taenia Sp,0.12,1.0
+0.5,7,Taenia Sp,0.13,1.0
+0.5,7,Taenia Sp,0.14,1.0
+0.5,7,Taenia Sp,0.15,1.0
+0.5,7,Taenia Sp,0.16,1.0
+0.5,7,Taenia Sp,0.17,1.0
+0.5,7,Taenia Sp,0.18,1.0
+0.5,7,Taenia Sp,0.19,1.0
+0.5,7,Taenia Sp,0.2,1.0
+0.5,7,Taenia Sp,0.21,1.0
+0.5,7,Taenia Sp,0.22,1.0
+0.5,7,Taenia Sp,0.23,1.0
+0.5,7,Taenia Sp,0.24,1.0
+0.5,7,Taenia Sp,0.25,1.0
+0.5,7,Taenia Sp,0.26,1.0
+0.5,7,Taenia Sp,0.27,1.0
+0.5,7,Taenia Sp,0.28,1.0
+0.5,7,Taenia Sp,0.29,1.0
+0.5,7,Taenia Sp,0.3,1.0
+0.5,7,Taenia Sp,0.31,1.0
+0.5,7,Taenia Sp,0.32,1.0
+0.5,7,Taenia Sp,0.33,1.0
+0.5,7,Taenia Sp,0.34,1.0
+0.5,7,Taenia Sp,0.35,1.0
+0.5,7,Taenia Sp,0.36,1.0
+0.5,7,Taenia Sp,0.37,1.0
+0.5,7,Taenia Sp,0.38,1.0
+0.5,7,Taenia Sp,0.39,1.0
+0.5,7,Taenia Sp,0.4,0.9583333333333334
+0.5,7,Taenia Sp,0.41,0.9583333333333334
+0.5,7,Taenia Sp,0.42,0.9583333333333334
+0.5,7,Taenia Sp,0.43,0.9583333333333334
+0.5,7,Taenia Sp,0.44,0.9310344827586207
+0.5,7,Taenia Sp,0.45,0.9310344827586207
+0.5,7,Taenia Sp,0.46,0.9310344827586207
+0.5,7,Taenia Sp,0.47,0.9310344827586207
+0.5,7,Taenia Sp,0.48,0.9310344827586207
+0.5,7,Taenia Sp,0.49,0.9310344827586207
+0.5,7,Taenia Sp,0.5,0.9310344827586207
+0.5,7,Taenia Sp,0.51,0.9032258064516129
+0.5,7,Taenia Sp,0.52,0.9032258064516129
+0.5,7,Taenia Sp,0.53,0.8421052631578947
+0.5,7,Taenia Sp,0.54,0.8421052631578947
+0.5,7,Taenia Sp,0.55,0.8421052631578947
+0.5,7,Taenia Sp,0.56,0.8421052631578947
+0.5,7,Taenia Sp,0.57,0.8421052631578947
+0.5,7,Taenia Sp,0.58,0.8421052631578947
+0.5,7,Taenia Sp,0.59,0.8421052631578947
+0.5,7,Taenia Sp,0.6,0.8421052631578947
+0.5,7,Taenia Sp,0.61,0.8260869565217391
+0.5,7,Taenia Sp,0.62,0.8260869565217391
+0.5,7,Taenia Sp,0.63,0.8260869565217391
+0.5,7,Taenia Sp,0.64,0.8260869565217391
+0.5,7,Taenia Sp,0.65,0.8260869565217391
+0.5,7,Taenia Sp,0.66,0.8260869565217391
+0.5,7,Taenia Sp,0.67,0.8260869565217391
+0.5,7,Taenia Sp,0.68,0.8260869565217391
+0.5,7,Taenia Sp,0.69,0.8260869565217391
+0.5,7,Taenia Sp,0.7,0.8260869565217391
+0.5,7,Taenia Sp,0.71,0.8260869565217391
+0.5,7,Taenia Sp,0.72,0.82
+0.5,7,Taenia Sp,0.73,0.82
+0.5,7,Taenia Sp,0.74,0.82
+0.5,7,Taenia Sp,0.75,0.82
+0.5,7,Taenia Sp,0.76,0.82
+0.5,7,Taenia Sp,0.77,0.82
+0.5,7,Taenia Sp,0.78,0.8076923076923077
+0.5,7,Taenia Sp,0.79,0.8076923076923077
+0.5,7,Taenia Sp,0.8,0.7818181818181819
+0.5,7,Taenia Sp,0.81,0.7818181818181819
+0.5,7,Taenia Sp,0.82,0.7758620689655172
+0.5,7,Taenia Sp,0.83,0.7758620689655172
+0.5,7,Taenia Sp,0.84,0.7758620689655172
+0.5,7,Taenia Sp,0.85,0.6301369863013698
+0.5,7,Taenia Sp,0.86,0.6301369863013698
+0.5,7,Taenia Sp,0.87,0.5
+0.5,7,Taenia Sp,0.88,0.5
+0.5,7,Taenia Sp,0.89,0.0
+0.5,7,Taenia Sp,0.9,0.0
+0.5,7,Taenia Sp,0.91,0.0
+0.5,7,Taenia Sp,0.92,0.0
+0.5,7,Taenia Sp,0.93,0.0
+0.5,7,Taenia Sp,0.94,0.0
+0.5,7,Taenia Sp,0.95,0.0
+0.5,7,Taenia Sp,0.96,0.0
+0.5,7,Taenia Sp,0.97,0.0
+0.5,7,Taenia Sp,0.98,0.0
+0.5,7,Taenia Sp,0.99,0.0
+0.5,7,Taenia Sp,1.0,0.0
+0.5,8,Trichuris Trichiura,0.0,1.0
+0.5,8,Trichuris Trichiura,0.01,1.0
+0.5,8,Trichuris Trichiura,0.02,1.0
+0.5,8,Trichuris Trichiura,0.03,1.0
+0.5,8,Trichuris Trichiura,0.04,1.0
+0.5,8,Trichuris Trichiura,0.05,1.0
+0.5,8,Trichuris Trichiura,0.06,1.0
+0.5,8,Trichuris Trichiura,0.07,1.0
+0.5,8,Trichuris Trichiura,0.08,1.0
+0.5,8,Trichuris Trichiura,0.09,1.0
+0.5,8,Trichuris Trichiura,0.1,1.0
+0.5,8,Trichuris Trichiura,0.11,1.0
+0.5,8,Trichuris Trichiura,0.12,1.0
+0.5,8,Trichuris Trichiura,0.13,1.0
+0.5,8,Trichuris Trichiura,0.14,1.0
+0.5,8,Trichuris Trichiura,0.15,1.0
+0.5,8,Trichuris Trichiura,0.16,1.0
+0.5,8,Trichuris Trichiura,0.17,1.0
+0.5,8,Trichuris Trichiura,0.18,1.0
+0.5,8,Trichuris Trichiura,0.19,1.0
+0.5,8,Trichuris Trichiura,0.2,1.0
+0.5,8,Trichuris Trichiura,0.21,1.0
+0.5,8,Trichuris Trichiura,0.22,1.0
+0.5,8,Trichuris Trichiura,0.23,1.0
+0.5,8,Trichuris Trichiura,0.24,1.0
+0.5,8,Trichuris Trichiura,0.25,1.0
+0.5,8,Trichuris Trichiura,0.26,1.0
+0.5,8,Trichuris Trichiura,0.27,1.0
+0.5,8,Trichuris Trichiura,0.28,1.0
+0.5,8,Trichuris Trichiura,0.29,1.0
+0.5,8,Trichuris Trichiura,0.3,1.0
+0.5,8,Trichuris Trichiura,0.31,1.0
+0.5,8,Trichuris Trichiura,0.32,1.0
+0.5,8,Trichuris Trichiura,0.33,1.0
+0.5,8,Trichuris Trichiura,0.34,1.0
+0.5,8,Trichuris Trichiura,0.35,1.0
+0.5,8,Trichuris Trichiura,0.36,1.0
+0.5,8,Trichuris Trichiura,0.37,1.0
+0.5,8,Trichuris Trichiura,0.38,1.0
+0.5,8,Trichuris Trichiura,0.39,1.0
+0.5,8,Trichuris Trichiura,0.4,1.0
+0.5,8,Trichuris Trichiura,0.41,1.0
+0.5,8,Trichuris Trichiura,0.42,1.0
+0.5,8,Trichuris Trichiura,0.43,1.0
+0.5,8,Trichuris Trichiura,0.44,1.0
+0.5,8,Trichuris Trichiura,0.45,1.0
+0.5,8,Trichuris Trichiura,0.46,1.0
+0.5,8,Trichuris Trichiura,0.47,1.0
+0.5,8,Trichuris Trichiura,0.48,1.0
+0.5,8,Trichuris Trichiura,0.49,1.0
+0.5,8,Trichuris Trichiura,0.5,1.0
+0.5,8,Trichuris Trichiura,0.51,1.0
+0.5,8,Trichuris Trichiura,0.52,1.0
+0.5,8,Trichuris Trichiura,0.53,1.0
+0.5,8,Trichuris Trichiura,0.54,1.0
+0.5,8,Trichuris Trichiura,0.55,1.0
+0.5,8,Trichuris Trichiura,0.56,1.0
+0.5,8,Trichuris Trichiura,0.57,1.0
+0.5,8,Trichuris Trichiura,0.58,1.0
+0.5,8,Trichuris Trichiura,0.59,1.0
+0.5,8,Trichuris Trichiura,0.6,1.0
+0.5,8,Trichuris Trichiura,0.61,1.0
+0.5,8,Trichuris Trichiura,0.62,1.0
+0.5,8,Trichuris Trichiura,0.63,1.0
+0.5,8,Trichuris Trichiura,0.64,1.0
+0.5,8,Trichuris Trichiura,0.65,1.0
+0.5,8,Trichuris Trichiura,0.66,1.0
+0.5,8,Trichuris Trichiura,0.67,1.0
+0.5,8,Trichuris Trichiura,0.68,1.0
+0.5,8,Trichuris Trichiura,0.69,1.0
+0.5,8,Trichuris Trichiura,0.7,1.0
+0.5,8,Trichuris Trichiura,0.71,1.0
+0.5,8,Trichuris Trichiura,0.72,1.0
+0.5,8,Trichuris Trichiura,0.73,1.0
+0.5,8,Trichuris Trichiura,0.74,1.0
+0.5,8,Trichuris Trichiura,0.75,1.0
+0.5,8,Trichuris Trichiura,0.76,1.0
+0.5,8,Trichuris Trichiura,0.77,1.0
+0.5,8,Trichuris Trichiura,0.78,1.0
+0.5,8,Trichuris Trichiura,0.79,1.0
+0.5,8,Trichuris Trichiura,0.8,1.0
+0.5,8,Trichuris Trichiura,0.81,1.0
+0.5,8,Trichuris Trichiura,0.82,0.9803921568627451
+0.5,8,Trichuris Trichiura,0.83,0.9803921568627451
+0.5,8,Trichuris Trichiura,0.84,0.864406779661017
+0.5,8,Trichuris Trichiura,0.85,0.864406779661017
+0.5,8,Trichuris Trichiura,0.86,0.8125
+0.5,8,Trichuris Trichiura,0.87,0.7681159420289855
+0.5,8,Trichuris Trichiura,0.88,0.7681159420289855
+0.5,8,Trichuris Trichiura,0.89,0.7397260273972602
+0.5,8,Trichuris Trichiura,0.9,0.7397260273972602
+0.5,8,Trichuris Trichiura,0.91,0.7333333333333333
+0.5,8,Trichuris Trichiura,0.92,0.6829268292682927
+0.5,8,Trichuris Trichiura,0.93,0.6829268292682927
+0.5,8,Trichuris Trichiura,0.94,0.0
+0.5,8,Trichuris Trichiura,0.95,0.0
+0.5,8,Trichuris Trichiura,0.96,0.0
+0.5,8,Trichuris Trichiura,0.97,0.0
+0.5,8,Trichuris Trichiura,0.98,0.0
+0.5,8,Trichuris Trichiura,0.99,0.0
+0.5,8,Trichuris Trichiura,1.0,0.0
+0.75,1,Ancylostoma Spp,0.0,1.0
+0.75,1,Ancylostoma Spp,0.01,1.0
+0.75,1,Ancylostoma Spp,0.02,1.0
+0.75,1,Ancylostoma Spp,0.03,1.0
+0.75,1,Ancylostoma Spp,0.04,1.0
+0.75,1,Ancylostoma Spp,0.05,1.0
+0.75,1,Ancylostoma Spp,0.06,1.0
+0.75,1,Ancylostoma Spp,0.07,1.0
+0.75,1,Ancylostoma Spp,0.08,1.0
+0.75,1,Ancylostoma Spp,0.09,1.0
+0.75,1,Ancylostoma Spp,0.1,1.0
+0.75,1,Ancylostoma Spp,0.11,1.0
+0.75,1,Ancylostoma Spp,0.12,1.0
+0.75,1,Ancylostoma Spp,0.13,1.0
+0.75,1,Ancylostoma Spp,0.14,1.0
+0.75,1,Ancylostoma Spp,0.15,1.0
+0.75,1,Ancylostoma Spp,0.16,1.0
+0.75,1,Ancylostoma Spp,0.17,1.0
+0.75,1,Ancylostoma Spp,0.18,1.0
+0.75,1,Ancylostoma Spp,0.19,1.0
+0.75,1,Ancylostoma Spp,0.2,1.0
+0.75,1,Ancylostoma Spp,0.21,1.0
+0.75,1,Ancylostoma Spp,0.22,1.0
+0.75,1,Ancylostoma Spp,0.23,1.0
+0.75,1,Ancylostoma Spp,0.24,1.0
+0.75,1,Ancylostoma Spp,0.25,1.0
+0.75,1,Ancylostoma Spp,0.26,1.0
+0.75,1,Ancylostoma Spp,0.27,1.0
+0.75,1,Ancylostoma Spp,0.28,1.0
+0.75,1,Ancylostoma Spp,0.29,1.0
+0.75,1,Ancylostoma Spp,0.3,1.0
+0.75,1,Ancylostoma Spp,0.31,1.0
+0.75,1,Ancylostoma Spp,0.32,1.0
+0.75,1,Ancylostoma Spp,0.33,1.0
+0.75,1,Ancylostoma Spp,0.34,1.0
+0.75,1,Ancylostoma Spp,0.35,1.0
+0.75,1,Ancylostoma Spp,0.36,1.0
+0.75,1,Ancylostoma Spp,0.37,1.0
+0.75,1,Ancylostoma Spp,0.38,1.0
+0.75,1,Ancylostoma Spp,0.39,1.0
+0.75,1,Ancylostoma Spp,0.4,1.0
+0.75,1,Ancylostoma Spp,0.41,1.0
+0.75,1,Ancylostoma Spp,0.42,0.9523809523809523
+0.75,1,Ancylostoma Spp,0.43,0.9523809523809523
+0.75,1,Ancylostoma Spp,0.44,0.9523809523809523
+0.75,1,Ancylostoma Spp,0.45,0.9523809523809523
+0.75,1,Ancylostoma Spp,0.46,0.9523809523809523
+0.75,1,Ancylostoma Spp,0.47,0.8518518518518519
+0.75,1,Ancylostoma Spp,0.48,0.8518518518518519
+0.75,1,Ancylostoma Spp,0.49,0.8518518518518519
+0.75,1,Ancylostoma Spp,0.5,0.8518518518518519
+0.75,1,Ancylostoma Spp,0.51,0.8518518518518519
+0.75,1,Ancylostoma Spp,0.52,0.8518518518518519
+0.75,1,Ancylostoma Spp,0.53,0.8518518518518519
+0.75,1,Ancylostoma Spp,0.54,0.8275862068965517
+0.75,1,Ancylostoma Spp,0.55,0.8275862068965517
+0.75,1,Ancylostoma Spp,0.56,0.7575757575757576
+0.75,1,Ancylostoma Spp,0.57,0.7575757575757576
+0.75,1,Ancylostoma Spp,0.58,0.7575757575757576
+0.75,1,Ancylostoma Spp,0.59,0.7222222222222222
+0.75,1,Ancylostoma Spp,0.6,0.7222222222222222
+0.75,1,Ancylostoma Spp,0.61,0.627906976744186
+0.75,1,Ancylostoma Spp,0.62,0.627906976744186
+0.75,1,Ancylostoma Spp,0.63,0.6
+0.75,1,Ancylostoma Spp,0.64,0.6
+0.75,1,Ancylostoma Spp,0.65,0.6
+0.75,1,Ancylostoma Spp,0.66,0.6
+0.75,1,Ancylostoma Spp,0.67,0.6
+0.75,1,Ancylostoma Spp,0.68,0.6
+0.75,1,Ancylostoma Spp,0.69,0.6
+0.75,1,Ancylostoma Spp,0.7,0.5344827586206896
+0.75,1,Ancylostoma Spp,0.71,0.5344827586206896
+0.75,1,Ancylostoma Spp,0.72,0.5344827586206896
+0.75,1,Ancylostoma Spp,0.73,0.5230769230769231
+0.75,1,Ancylostoma Spp,0.74,0.5230769230769231
+0.75,1,Ancylostoma Spp,0.75,0.5230769230769231
+0.75,1,Ancylostoma Spp,0.76,0.5230769230769231
+0.75,1,Ancylostoma Spp,0.77,0.5230769230769231
+0.75,1,Ancylostoma Spp,0.78,0.5230769230769231
+0.75,1,Ancylostoma Spp,0.79,0.5230769230769231
+0.75,1,Ancylostoma Spp,0.8,0.5223880597014925
+0.75,1,Ancylostoma Spp,0.81,0.5223880597014925
+0.75,1,Ancylostoma Spp,0.82,0.43902439024390244
+0.75,1,Ancylostoma Spp,0.83,0.43902439024390244
+0.75,1,Ancylostoma Spp,0.84,0.42045454545454547
+0.75,1,Ancylostoma Spp,0.85,0.42045454545454547
+0.75,1,Ancylostoma Spp,0.86,0.42045454545454547
+0.75,1,Ancylostoma Spp,0.87,0.0
+0.75,1,Ancylostoma Spp,0.88,0.0
+0.75,1,Ancylostoma Spp,0.89,0.0
+0.75,1,Ancylostoma Spp,0.9,0.0
+0.75,1,Ancylostoma Spp,0.91,0.0
+0.75,1,Ancylostoma Spp,0.92,0.0
+0.75,1,Ancylostoma Spp,0.93,0.0
+0.75,1,Ancylostoma Spp,0.94,0.0
+0.75,1,Ancylostoma Spp,0.95,0.0
+0.75,1,Ancylostoma Spp,0.96,0.0
+0.75,1,Ancylostoma Spp,0.97,0.0
+0.75,1,Ancylostoma Spp,0.98,0.0
+0.75,1,Ancylostoma Spp,0.99,0.0
+0.75,1,Ancylostoma Spp,1.0,0.0
+0.75,2,Ascaris Lumbricoides,0.0,1.0
+0.75,2,Ascaris Lumbricoides,0.01,1.0
+0.75,2,Ascaris Lumbricoides,0.02,1.0
+0.75,2,Ascaris Lumbricoides,0.03,1.0
+0.75,2,Ascaris Lumbricoides,0.04,1.0
+0.75,2,Ascaris Lumbricoides,0.05,1.0
+0.75,2,Ascaris Lumbricoides,0.06,1.0
+0.75,2,Ascaris Lumbricoides,0.07,1.0
+0.75,2,Ascaris Lumbricoides,0.08,1.0
+0.75,2,Ascaris Lumbricoides,0.09,1.0
+0.75,2,Ascaris Lumbricoides,0.1,1.0
+0.75,2,Ascaris Lumbricoides,0.11,1.0
+0.75,2,Ascaris Lumbricoides,0.12,1.0
+0.75,2,Ascaris Lumbricoides,0.13,1.0
+0.75,2,Ascaris Lumbricoides,0.14,1.0
+0.75,2,Ascaris Lumbricoides,0.15,1.0
+0.75,2,Ascaris Lumbricoides,0.16,1.0
+0.75,2,Ascaris Lumbricoides,0.17,1.0
+0.75,2,Ascaris Lumbricoides,0.18,1.0
+0.75,2,Ascaris Lumbricoides,0.19,1.0
+0.75,2,Ascaris Lumbricoides,0.2,1.0
+0.75,2,Ascaris Lumbricoides,0.21,1.0
+0.75,2,Ascaris Lumbricoides,0.22,1.0
+0.75,2,Ascaris Lumbricoides,0.23,1.0
+0.75,2,Ascaris Lumbricoides,0.24,1.0
+0.75,2,Ascaris Lumbricoides,0.25,1.0
+0.75,2,Ascaris Lumbricoides,0.26,1.0
+0.75,2,Ascaris Lumbricoides,0.27,1.0
+0.75,2,Ascaris Lumbricoides,0.28,1.0
+0.75,2,Ascaris Lumbricoides,0.29,1.0
+0.75,2,Ascaris Lumbricoides,0.3,1.0
+0.75,2,Ascaris Lumbricoides,0.31,1.0
+0.75,2,Ascaris Lumbricoides,0.32,1.0
+0.75,2,Ascaris Lumbricoides,0.33,1.0
+0.75,2,Ascaris Lumbricoides,0.34,1.0
+0.75,2,Ascaris Lumbricoides,0.35,1.0
+0.75,2,Ascaris Lumbricoides,0.36,1.0
+0.75,2,Ascaris Lumbricoides,0.37,1.0
+0.75,2,Ascaris Lumbricoides,0.38,1.0
+0.75,2,Ascaris Lumbricoides,0.39,1.0
+0.75,2,Ascaris Lumbricoides,0.4,1.0
+0.75,2,Ascaris Lumbricoides,0.41,1.0
+0.75,2,Ascaris Lumbricoides,0.42,1.0
+0.75,2,Ascaris Lumbricoides,0.43,1.0
+0.75,2,Ascaris Lumbricoides,0.44,1.0
+0.75,2,Ascaris Lumbricoides,0.45,1.0
+0.75,2,Ascaris Lumbricoides,0.46,1.0
+0.75,2,Ascaris Lumbricoides,0.47,1.0
+0.75,2,Ascaris Lumbricoides,0.48,1.0
+0.75,2,Ascaris Lumbricoides,0.49,1.0
+0.75,2,Ascaris Lumbricoides,0.5,1.0
+0.75,2,Ascaris Lumbricoides,0.51,1.0
+0.75,2,Ascaris Lumbricoides,0.52,1.0
+0.75,2,Ascaris Lumbricoides,0.53,1.0
+0.75,2,Ascaris Lumbricoides,0.54,1.0
+0.75,2,Ascaris Lumbricoides,0.55,1.0
+0.75,2,Ascaris Lumbricoides,0.56,1.0
+0.75,2,Ascaris Lumbricoides,0.57,1.0
+0.75,2,Ascaris Lumbricoides,0.58,1.0
+0.75,2,Ascaris Lumbricoides,0.59,1.0
+0.75,2,Ascaris Lumbricoides,0.6,0.967741935483871
+0.75,2,Ascaris Lumbricoides,0.61,0.967741935483871
+0.75,2,Ascaris Lumbricoides,0.62,0.9444444444444444
+0.75,2,Ascaris Lumbricoides,0.63,0.9444444444444444
+0.75,2,Ascaris Lumbricoides,0.64,0.9444444444444444
+0.75,2,Ascaris Lumbricoides,0.65,0.9444444444444444
+0.75,2,Ascaris Lumbricoides,0.66,0.9444444444444444
+0.75,2,Ascaris Lumbricoides,0.67,0.9444444444444444
+0.75,2,Ascaris Lumbricoides,0.68,0.9444444444444444
+0.75,2,Ascaris Lumbricoides,0.69,0.9444444444444444
+0.75,2,Ascaris Lumbricoides,0.7,0.8974358974358975
+0.75,2,Ascaris Lumbricoides,0.71,0.8974358974358975
+0.75,2,Ascaris Lumbricoides,0.72,0.8780487804878049
+0.75,2,Ascaris Lumbricoides,0.73,0.8780487804878049
+0.75,2,Ascaris Lumbricoides,0.74,0.8604651162790697
+0.75,2,Ascaris Lumbricoides,0.75,0.8604651162790697
+0.75,2,Ascaris Lumbricoides,0.76,0.8444444444444444
+0.75,2,Ascaris Lumbricoides,0.77,0.8444444444444444
+0.75,2,Ascaris Lumbricoides,0.78,0.8297872340425532
+0.75,2,Ascaris Lumbricoides,0.79,0.8297872340425532
+0.75,2,Ascaris Lumbricoides,0.8,0.7547169811320755
+0.75,2,Ascaris Lumbricoides,0.81,0.7547169811320755
+0.75,2,Ascaris Lumbricoides,0.82,0.6612903225806451
+0.75,2,Ascaris Lumbricoides,0.83,0.6612903225806451
+0.75,2,Ascaris Lumbricoides,0.84,0.6461538461538462
+0.75,2,Ascaris Lumbricoides,0.85,0.6461538461538462
+0.75,2,Ascaris Lumbricoides,0.86,0.5180722891566265
+0.75,2,Ascaris Lumbricoides,0.87,0.5180722891566265
+0.75,2,Ascaris Lumbricoides,0.88,0.5176470588235295
+0.75,2,Ascaris Lumbricoides,0.89,0.5176470588235295
+0.75,2,Ascaris Lumbricoides,0.9,0.5
+0.75,2,Ascaris Lumbricoides,0.91,0.5
+0.75,2,Ascaris Lumbricoides,0.92,0.0
+0.75,2,Ascaris Lumbricoides,0.93,0.0
+0.75,2,Ascaris Lumbricoides,0.94,0.0
+0.75,2,Ascaris Lumbricoides,0.95,0.0
+0.75,2,Ascaris Lumbricoides,0.96,0.0
+0.75,2,Ascaris Lumbricoides,0.97,0.0
+0.75,2,Ascaris Lumbricoides,0.98,0.0
+0.75,2,Ascaris Lumbricoides,0.99,0.0
+0.75,2,Ascaris Lumbricoides,1.0,0.0
+0.75,3,Enterobius Vermicularis,0.0,1.0
+0.75,3,Enterobius Vermicularis,0.01,1.0
+0.75,3,Enterobius Vermicularis,0.02,1.0
+0.75,3,Enterobius Vermicularis,0.03,1.0
+0.75,3,Enterobius Vermicularis,0.04,1.0
+0.75,3,Enterobius Vermicularis,0.05,1.0
+0.75,3,Enterobius Vermicularis,0.06,1.0
+0.75,3,Enterobius Vermicularis,0.07,1.0
+0.75,3,Enterobius Vermicularis,0.08,1.0
+0.75,3,Enterobius Vermicularis,0.09,1.0
+0.75,3,Enterobius Vermicularis,0.1,1.0
+0.75,3,Enterobius Vermicularis,0.11,1.0
+0.75,3,Enterobius Vermicularis,0.12,1.0
+0.75,3,Enterobius Vermicularis,0.13,1.0
+0.75,3,Enterobius Vermicularis,0.14,1.0
+0.75,3,Enterobius Vermicularis,0.15,1.0
+0.75,3,Enterobius Vermicularis,0.16,1.0
+0.75,3,Enterobius Vermicularis,0.17,1.0
+0.75,3,Enterobius Vermicularis,0.18,1.0
+0.75,3,Enterobius Vermicularis,0.19,1.0
+0.75,3,Enterobius Vermicularis,0.2,1.0
+0.75,3,Enterobius Vermicularis,0.21,0.9736842105263158
+0.75,3,Enterobius Vermicularis,0.22,0.9736842105263158
+0.75,3,Enterobius Vermicularis,0.23,0.9736842105263158
+0.75,3,Enterobius Vermicularis,0.24,0.9736842105263158
+0.75,3,Enterobius Vermicularis,0.25,0.9736842105263158
+0.75,3,Enterobius Vermicularis,0.26,0.9736842105263158
+0.75,3,Enterobius Vermicularis,0.27,0.9736842105263158
+0.75,3,Enterobius Vermicularis,0.28,0.9736842105263158
+0.75,3,Enterobius Vermicularis,0.29,0.9736842105263158
+0.75,3,Enterobius Vermicularis,0.3,0.9736842105263158
+0.75,3,Enterobius Vermicularis,0.31,0.9736842105263158
+0.75,3,Enterobius Vermicularis,0.32,0.9736842105263158
+0.75,3,Enterobius Vermicularis,0.33,0.9736842105263158
+0.75,3,Enterobius Vermicularis,0.34,0.9736842105263158
+0.75,3,Enterobius Vermicularis,0.35,0.9512195121951219
+0.75,3,Enterobius Vermicularis,0.36,0.9512195121951219
+0.75,3,Enterobius Vermicularis,0.37,0.9387755102040817
+0.75,3,Enterobius Vermicularis,0.38,0.9387755102040817
+0.75,3,Enterobius Vermicularis,0.39,0.9387755102040817
+0.75,3,Enterobius Vermicularis,0.4,0.9387755102040817
+0.75,3,Enterobius Vermicularis,0.41,0.9387755102040817
+0.75,3,Enterobius Vermicularis,0.42,0.9387755102040817
+0.75,3,Enterobius Vermicularis,0.43,0.9387755102040817
+0.75,3,Enterobius Vermicularis,0.44,0.9056603773584906
+0.75,3,Enterobius Vermicularis,0.45,0.9056603773584906
+0.75,3,Enterobius Vermicularis,0.46,0.896551724137931
+0.75,3,Enterobius Vermicularis,0.47,0.896551724137931
+0.75,3,Enterobius Vermicularis,0.48,0.896551724137931
+0.75,3,Enterobius Vermicularis,0.49,0.896551724137931
+0.75,3,Enterobius Vermicularis,0.5,0.8955223880597015
+0.75,3,Enterobius Vermicularis,0.51,0.8955223880597015
+0.75,3,Enterobius Vermicularis,0.52,0.8955223880597015
+0.75,3,Enterobius Vermicularis,0.53,0.8955223880597015
+0.75,3,Enterobius Vermicularis,0.54,0.8955223880597015
+0.75,3,Enterobius Vermicularis,0.55,0.8955223880597015
+0.75,3,Enterobius Vermicularis,0.56,0.8955223880597015
+0.75,3,Enterobius Vermicularis,0.57,0.8857142857142857
+0.75,3,Enterobius Vermicularis,0.58,0.8857142857142857
+0.75,3,Enterobius Vermicularis,0.59,0.8666666666666667
+0.75,3,Enterobius Vermicularis,0.6,0.8666666666666667
+0.75,3,Enterobius Vermicularis,0.61,0.8666666666666667
+0.75,3,Enterobius Vermicularis,0.62,0.8589743589743589
+0.75,3,Enterobius Vermicularis,0.63,0.8589743589743589
+0.75,3,Enterobius Vermicularis,0.64,0.8554216867469879
+0.75,3,Enterobius Vermicularis,0.65,0.8554216867469879
+0.75,3,Enterobius Vermicularis,0.66,0.8554216867469879
+0.75,3,Enterobius Vermicularis,0.67,0.8522727272727273
+0.75,3,Enterobius Vermicularis,0.68,0.8522727272727273
+0.75,3,Enterobius Vermicularis,0.69,0.8522727272727273
+0.75,3,Enterobius Vermicularis,0.7,0.8522727272727273
+0.75,3,Enterobius Vermicularis,0.71,0.8144329896907216
+0.75,3,Enterobius Vermicularis,0.72,0.8144329896907216
+0.75,3,Enterobius Vermicularis,0.73,0.8144329896907216
+0.75,3,Enterobius Vermicularis,0.74,0.8144329896907216
+0.75,3,Enterobius Vermicularis,0.75,0.7920792079207921
+0.75,3,Enterobius Vermicularis,0.76,0.7904761904761904
+0.75,3,Enterobius Vermicularis,0.77,0.7904761904761904
+0.75,3,Enterobius Vermicularis,0.78,0.7904761904761904
+0.75,3,Enterobius Vermicularis,0.79,0.7433628318584071
+0.75,3,Enterobius Vermicularis,0.8,0.7264957264957265
+0.75,3,Enterobius Vermicularis,0.81,0.7226890756302521
+0.75,3,Enterobius Vermicularis,0.82,0.704
+0.75,3,Enterobius Vermicularis,0.83,0.704
+0.75,3,Enterobius Vermicularis,0.84,0.6923076923076923
+0.75,3,Enterobius Vermicularis,0.85,0.6842105263157895
+0.75,3,Enterobius Vermicularis,0.86,0.6666666666666666
+0.75,3,Enterobius Vermicularis,0.87,0.5849056603773585
+0.75,3,Enterobius Vermicularis,0.88,0.5696969696969697
+0.75,3,Enterobius Vermicularis,0.89,0.0
+0.75,3,Enterobius Vermicularis,0.9,0.0
+0.75,3,Enterobius Vermicularis,0.91,0.0
+0.75,3,Enterobius Vermicularis,0.92,0.0
+0.75,3,Enterobius Vermicularis,0.93,0.0
+0.75,3,Enterobius Vermicularis,0.94,0.0
+0.75,3,Enterobius Vermicularis,0.95,0.0
+0.75,3,Enterobius Vermicularis,0.96,0.0
+0.75,3,Enterobius Vermicularis,0.97,0.0
+0.75,3,Enterobius Vermicularis,0.98,0.0
+0.75,3,Enterobius Vermicularis,0.99,0.0
+0.75,3,Enterobius Vermicularis,1.0,0.0
+0.75,4,Fasciola Hepatica,0.0,1.0
+0.75,4,Fasciola Hepatica,0.01,1.0
+0.75,4,Fasciola Hepatica,0.02,1.0
+0.75,4,Fasciola Hepatica,0.03,1.0
+0.75,4,Fasciola Hepatica,0.04,1.0
+0.75,4,Fasciola Hepatica,0.05,1.0
+0.75,4,Fasciola Hepatica,0.06,1.0
+0.75,4,Fasciola Hepatica,0.07,1.0
+0.75,4,Fasciola Hepatica,0.08,1.0
+0.75,4,Fasciola Hepatica,0.09,1.0
+0.75,4,Fasciola Hepatica,0.1,1.0
+0.75,4,Fasciola Hepatica,0.11,1.0
+0.75,4,Fasciola Hepatica,0.12,1.0
+0.75,4,Fasciola Hepatica,0.13,1.0
+0.75,4,Fasciola Hepatica,0.14,1.0
+0.75,4,Fasciola Hepatica,0.15,1.0
+0.75,4,Fasciola Hepatica,0.16,1.0
+0.75,4,Fasciola Hepatica,0.17,1.0
+0.75,4,Fasciola Hepatica,0.18,1.0
+0.75,4,Fasciola Hepatica,0.19,1.0
+0.75,4,Fasciola Hepatica,0.2,1.0
+0.75,4,Fasciola Hepatica,0.21,1.0
+0.75,4,Fasciola Hepatica,0.22,1.0
+0.75,4,Fasciola Hepatica,0.23,1.0
+0.75,4,Fasciola Hepatica,0.24,1.0
+0.75,4,Fasciola Hepatica,0.25,1.0
+0.75,4,Fasciola Hepatica,0.26,1.0
+0.75,4,Fasciola Hepatica,0.27,1.0
+0.75,4,Fasciola Hepatica,0.28,1.0
+0.75,4,Fasciola Hepatica,0.29,1.0
+0.75,4,Fasciola Hepatica,0.3,1.0
+0.75,4,Fasciola Hepatica,0.31,1.0
+0.75,4,Fasciola Hepatica,0.32,1.0
+0.75,4,Fasciola Hepatica,0.33,1.0
+0.75,4,Fasciola Hepatica,0.34,1.0
+0.75,4,Fasciola Hepatica,0.35,1.0
+0.75,4,Fasciola Hepatica,0.36,1.0
+0.75,4,Fasciola Hepatica,0.37,1.0
+0.75,4,Fasciola Hepatica,0.38,1.0
+0.75,4,Fasciola Hepatica,0.39,1.0
+0.75,4,Fasciola Hepatica,0.4,1.0
+0.75,4,Fasciola Hepatica,0.41,1.0
+0.75,4,Fasciola Hepatica,0.42,1.0
+0.75,4,Fasciola Hepatica,0.43,1.0
+0.75,4,Fasciola Hepatica,0.44,1.0
+0.75,4,Fasciola Hepatica,0.45,1.0
+0.75,4,Fasciola Hepatica,0.46,0.9090909090909091
+0.75,4,Fasciola Hepatica,0.47,0.9090909090909091
+0.75,4,Fasciola Hepatica,0.48,0.9090909090909091
+0.75,4,Fasciola Hepatica,0.49,0.9090909090909091
+0.75,4,Fasciola Hepatica,0.5,0.9090909090909091
+0.75,4,Fasciola Hepatica,0.51,0.875
+0.75,4,Fasciola Hepatica,0.52,0.875
+0.75,4,Fasciola Hepatica,0.53,0.8333333333333334
+0.75,4,Fasciola Hepatica,0.54,0.8333333333333334
+0.75,4,Fasciola Hepatica,0.55,0.8333333333333334
+0.75,4,Fasciola Hepatica,0.56,0.8333333333333334
+0.75,4,Fasciola Hepatica,0.57,0.8333333333333334
+0.75,4,Fasciola Hepatica,0.58,0.8333333333333334
+0.75,4,Fasciola Hepatica,0.59,0.8333333333333334
+0.75,4,Fasciola Hepatica,0.6,0.8333333333333334
+0.75,4,Fasciola Hepatica,0.61,0.8333333333333334
+0.75,4,Fasciola Hepatica,0.62,0.8333333333333334
+0.75,4,Fasciola Hepatica,0.63,0.7878787878787878
+0.75,4,Fasciola Hepatica,0.64,0.7878787878787878
+0.75,4,Fasciola Hepatica,0.65,0.7878787878787878
+0.75,4,Fasciola Hepatica,0.66,0.7714285714285715
+0.75,4,Fasciola Hepatica,0.67,0.7714285714285715
+0.75,4,Fasciola Hepatica,0.68,0.6222222222222222
+0.75,4,Fasciola Hepatica,0.69,0.6222222222222222
+0.75,4,Fasciola Hepatica,0.7,0.48333333333333334
+0.75,4,Fasciola Hepatica,0.71,0.48333333333333334
+0.75,4,Fasciola Hepatica,0.72,0.48333333333333334
+0.75,4,Fasciola Hepatica,0.73,0.45454545454545453
+0.75,4,Fasciola Hepatica,0.74,0.45454545454545453
+0.75,4,Fasciola Hepatica,0.75,0.45454545454545453
+0.75,4,Fasciola Hepatica,0.76,0.4189189189189189
+0.75,4,Fasciola Hepatica,0.77,0.4189189189189189
+0.75,4,Fasciola Hepatica,0.78,0.3950617283950617
+0.75,4,Fasciola Hepatica,0.79,0.3950617283950617
+0.75,4,Fasciola Hepatica,0.8,0.3950617283950617
+0.75,4,Fasciola Hepatica,0.81,0.0
+0.75,4,Fasciola Hepatica,0.82,0.0
+0.75,4,Fasciola Hepatica,0.83,0.0
+0.75,4,Fasciola Hepatica,0.84,0.0
+0.75,4,Fasciola Hepatica,0.85,0.0
+0.75,4,Fasciola Hepatica,0.86,0.0
+0.75,4,Fasciola Hepatica,0.87,0.0
+0.75,4,Fasciola Hepatica,0.88,0.0
+0.75,4,Fasciola Hepatica,0.89,0.0
+0.75,4,Fasciola Hepatica,0.9,0.0
+0.75,4,Fasciola Hepatica,0.91,0.0
+0.75,4,Fasciola Hepatica,0.92,0.0
+0.75,4,Fasciola Hepatica,0.93,0.0
+0.75,4,Fasciola Hepatica,0.94,0.0
+0.75,4,Fasciola Hepatica,0.95,0.0
+0.75,4,Fasciola Hepatica,0.96,0.0
+0.75,4,Fasciola Hepatica,0.97,0.0
+0.75,4,Fasciola Hepatica,0.98,0.0
+0.75,4,Fasciola Hepatica,0.99,0.0
+0.75,4,Fasciola Hepatica,1.0,0.0
+0.75,5,Hymenolepis,0.0,1.0
+0.75,5,Hymenolepis,0.01,1.0
+0.75,5,Hymenolepis,0.02,1.0
+0.75,5,Hymenolepis,0.03,1.0
+0.75,5,Hymenolepis,0.04,1.0
+0.75,5,Hymenolepis,0.05,1.0
+0.75,5,Hymenolepis,0.06,1.0
+0.75,5,Hymenolepis,0.07,1.0
+0.75,5,Hymenolepis,0.08,1.0
+0.75,5,Hymenolepis,0.09,1.0
+0.75,5,Hymenolepis,0.1,1.0
+0.75,5,Hymenolepis,0.11,1.0
+0.75,5,Hymenolepis,0.12,1.0
+0.75,5,Hymenolepis,0.13,1.0
+0.75,5,Hymenolepis,0.14,1.0
+0.75,5,Hymenolepis,0.15,1.0
+0.75,5,Hymenolepis,0.16,1.0
+0.75,5,Hymenolepis,0.17,1.0
+0.75,5,Hymenolepis,0.18,1.0
+0.75,5,Hymenolepis,0.19,1.0
+0.75,5,Hymenolepis,0.2,1.0
+0.75,5,Hymenolepis,0.21,1.0
+0.75,5,Hymenolepis,0.22,1.0
+0.75,5,Hymenolepis,0.23,1.0
+0.75,5,Hymenolepis,0.24,1.0
+0.75,5,Hymenolepis,0.25,1.0
+0.75,5,Hymenolepis,0.26,1.0
+0.75,5,Hymenolepis,0.27,1.0
+0.75,5,Hymenolepis,0.28,1.0
+0.75,5,Hymenolepis,0.29,1.0
+0.75,5,Hymenolepis,0.3,1.0
+0.75,5,Hymenolepis,0.31,1.0
+0.75,5,Hymenolepis,0.32,1.0
+0.75,5,Hymenolepis,0.33,1.0
+0.75,5,Hymenolepis,0.34,1.0
+0.75,5,Hymenolepis,0.35,1.0
+0.75,5,Hymenolepis,0.36,1.0
+0.75,5,Hymenolepis,0.37,1.0
+0.75,5,Hymenolepis,0.38,1.0
+0.75,5,Hymenolepis,0.39,1.0
+0.75,5,Hymenolepis,0.4,1.0
+0.75,5,Hymenolepis,0.41,1.0
+0.75,5,Hymenolepis,0.42,1.0
+0.75,5,Hymenolepis,0.43,1.0
+0.75,5,Hymenolepis,0.44,1.0
+0.75,5,Hymenolepis,0.45,1.0
+0.75,5,Hymenolepis,0.46,1.0
+0.75,5,Hymenolepis,0.47,1.0
+0.75,5,Hymenolepis,0.48,1.0
+0.75,5,Hymenolepis,0.49,1.0
+0.75,5,Hymenolepis,0.5,1.0
+0.75,5,Hymenolepis,0.51,1.0
+0.75,5,Hymenolepis,0.52,1.0
+0.75,5,Hymenolepis,0.53,1.0
+0.75,5,Hymenolepis,0.54,1.0
+0.75,5,Hymenolepis,0.55,1.0
+0.75,5,Hymenolepis,0.56,1.0
+0.75,5,Hymenolepis,0.57,1.0
+0.75,5,Hymenolepis,0.58,1.0
+0.75,5,Hymenolepis,0.59,1.0
+0.75,5,Hymenolepis,0.6,1.0
+0.75,5,Hymenolepis,0.61,1.0
+0.75,5,Hymenolepis,0.62,1.0
+0.75,5,Hymenolepis,0.63,1.0
+0.75,5,Hymenolepis,0.64,1.0
+0.75,5,Hymenolepis,0.65,1.0
+0.75,5,Hymenolepis,0.66,1.0
+0.75,5,Hymenolepis,0.67,1.0
+0.75,5,Hymenolepis,0.68,1.0
+0.75,5,Hymenolepis,0.69,1.0
+0.75,5,Hymenolepis,0.7,1.0
+0.75,5,Hymenolepis,0.71,1.0
+0.75,5,Hymenolepis,0.72,1.0
+0.75,5,Hymenolepis,0.73,1.0
+0.75,5,Hymenolepis,0.74,1.0
+0.75,5,Hymenolepis,0.75,1.0
+0.75,5,Hymenolepis,0.76,1.0
+0.75,5,Hymenolepis,0.77,1.0
+0.75,5,Hymenolepis,0.78,1.0
+0.75,5,Hymenolepis,0.79,1.0
+0.75,5,Hymenolepis,0.8,0.9743589743589743
+0.75,5,Hymenolepis,0.81,0.9743589743589743
+0.75,5,Hymenolepis,0.82,0.9743589743589743
+0.75,5,Hymenolepis,0.83,0.9743589743589743
+0.75,5,Hymenolepis,0.84,0.9743589743589743
+0.75,5,Hymenolepis,0.85,0.9743589743589743
+0.75,5,Hymenolepis,0.86,0.9743589743589743
+0.75,5,Hymenolepis,0.87,0.9743589743589743
+0.75,5,Hymenolepis,0.88,0.9743589743589743
+0.75,5,Hymenolepis,0.89,0.8863636363636364
+0.75,5,Hymenolepis,0.9,0.8863636363636364
+0.75,5,Hymenolepis,0.91,0.8541666666666666
+0.75,5,Hymenolepis,0.92,0.8541666666666666
+0.75,5,Hymenolepis,0.93,0.8541666666666666
+0.75,5,Hymenolepis,0.94,0.8541666666666666
+0.75,5,Hymenolepis,0.95,0.8541666666666666
+0.75,5,Hymenolepis,0.96,0.84
+0.75,5,Hymenolepis,0.97,0.84
+0.75,5,Hymenolepis,0.98,0.0
+0.75,5,Hymenolepis,0.99,0.0
+0.75,5,Hymenolepis,1.0,0.0
+0.75,6,Schistosoma,0.0,1.0
+0.75,6,Schistosoma,0.01,1.0
+0.75,6,Schistosoma,0.02,1.0
+0.75,6,Schistosoma,0.03,1.0
+0.75,6,Schistosoma,0.04,1.0
+0.75,6,Schistosoma,0.05,1.0
+0.75,6,Schistosoma,0.06,1.0
+0.75,6,Schistosoma,0.07,1.0
+0.75,6,Schistosoma,0.08,1.0
+0.75,6,Schistosoma,0.09,1.0
+0.75,6,Schistosoma,0.1,1.0
+0.75,6,Schistosoma,0.11,1.0
+0.75,6,Schistosoma,0.12,1.0
+0.75,6,Schistosoma,0.13,1.0
+0.75,6,Schistosoma,0.14,1.0
+0.75,6,Schistosoma,0.15,1.0
+0.75,6,Schistosoma,0.16,1.0
+0.75,6,Schistosoma,0.17,1.0
+0.75,6,Schistosoma,0.18,1.0
+0.75,6,Schistosoma,0.19,1.0
+0.75,6,Schistosoma,0.2,1.0
+0.75,6,Schistosoma,0.21,1.0
+0.75,6,Schistosoma,0.22,1.0
+0.75,6,Schistosoma,0.23,1.0
+0.75,6,Schistosoma,0.24,1.0
+0.75,6,Schistosoma,0.25,1.0
+0.75,6,Schistosoma,0.26,1.0
+0.75,6,Schistosoma,0.27,1.0
+0.75,6,Schistosoma,0.28,1.0
+0.75,6,Schistosoma,0.29,1.0
+0.75,6,Schistosoma,0.3,1.0
+0.75,6,Schistosoma,0.31,1.0
+0.75,6,Schistosoma,0.32,1.0
+0.75,6,Schistosoma,0.33,1.0
+0.75,6,Schistosoma,0.34,1.0
+0.75,6,Schistosoma,0.35,1.0
+0.75,6,Schistosoma,0.36,1.0
+0.75,6,Schistosoma,0.37,1.0
+0.75,6,Schistosoma,0.38,1.0
+0.75,6,Schistosoma,0.39,1.0
+0.75,6,Schistosoma,0.4,1.0
+0.75,6,Schistosoma,0.41,1.0
+0.75,6,Schistosoma,0.42,1.0
+0.75,6,Schistosoma,0.43,1.0
+0.75,6,Schistosoma,0.44,1.0
+0.75,6,Schistosoma,0.45,1.0
+0.75,6,Schistosoma,0.46,1.0
+0.75,6,Schistosoma,0.47,0.9736842105263158
+0.75,6,Schistosoma,0.48,0.9736842105263158
+0.75,6,Schistosoma,0.49,0.9736842105263158
+0.75,6,Schistosoma,0.5,0.9736842105263158
+0.75,6,Schistosoma,0.51,0.9736842105263158
+0.75,6,Schistosoma,0.52,0.9736842105263158
+0.75,6,Schistosoma,0.53,0.9736842105263158
+0.75,6,Schistosoma,0.54,0.9736842105263158
+0.75,6,Schistosoma,0.55,0.9736842105263158
+0.75,6,Schistosoma,0.56,0.9736842105263158
+0.75,6,Schistosoma,0.57,0.95
+0.75,6,Schistosoma,0.58,0.9285714285714286
+0.75,6,Schistosoma,0.59,0.9285714285714286
+0.75,6,Schistosoma,0.6,0.9111111111111111
+0.75,6,Schistosoma,0.61,0.9111111111111111
+0.75,6,Schistosoma,0.62,0.9111111111111111
+0.75,6,Schistosoma,0.63,0.8936170212765957
+0.75,6,Schistosoma,0.64,0.8775510204081632
+0.75,6,Schistosoma,0.65,0.8775510204081632
+0.75,6,Schistosoma,0.66,0.8703703703703703
+0.75,6,Schistosoma,0.67,0.8703703703703703
+0.75,6,Schistosoma,0.68,0.8703703703703703
+0.75,6,Schistosoma,0.69,0.8703703703703703
+0.75,6,Schistosoma,0.7,0.8703703703703703
+0.75,6,Schistosoma,0.71,0.8703703703703703
+0.75,6,Schistosoma,0.72,0.7692307692307693
+0.75,6,Schistosoma,0.73,0.7692307692307693
+0.75,6,Schistosoma,0.74,0.7692307692307693
+0.75,6,Schistosoma,0.75,0.7692307692307693
+0.75,6,Schistosoma,0.76,0.6666666666666666
+0.75,6,Schistosoma,0.77,0.6666666666666666
+0.75,6,Schistosoma,0.78,0.6666666666666666
+0.75,6,Schistosoma,0.79,0.6385542168674698
+0.75,6,Schistosoma,0.8,0.6385542168674698
+0.75,6,Schistosoma,0.81,0.6136363636363636
+0.75,6,Schistosoma,0.82,0.6043956043956044
+0.75,6,Schistosoma,0.83,0.6043956043956044
+0.75,6,Schistosoma,0.84,0.5137614678899083
+0.75,6,Schistosoma,0.85,0.4793388429752066
+0.75,6,Schistosoma,0.86,0.4793388429752066
+0.75,6,Schistosoma,0.87,0.4793388429752066
+0.75,6,Schistosoma,0.88,0.0
+0.75,6,Schistosoma,0.89,0.0
+0.75,6,Schistosoma,0.9,0.0
+0.75,6,Schistosoma,0.91,0.0
+0.75,6,Schistosoma,0.92,0.0
+0.75,6,Schistosoma,0.93,0.0
+0.75,6,Schistosoma,0.94,0.0
+0.75,6,Schistosoma,0.95,0.0
+0.75,6,Schistosoma,0.96,0.0
+0.75,6,Schistosoma,0.97,0.0
+0.75,6,Schistosoma,0.98,0.0
+0.75,6,Schistosoma,0.99,0.0
+0.75,6,Schistosoma,1.0,0.0
+0.75,7,Taenia Sp,0.0,1.0
+0.75,7,Taenia Sp,0.01,1.0
+0.75,7,Taenia Sp,0.02,1.0
+0.75,7,Taenia Sp,0.03,1.0
+0.75,7,Taenia Sp,0.04,1.0
+0.75,7,Taenia Sp,0.05,1.0
+0.75,7,Taenia Sp,0.06,1.0
+0.75,7,Taenia Sp,0.07,1.0
+0.75,7,Taenia Sp,0.08,1.0
+0.75,7,Taenia Sp,0.09,1.0
+0.75,7,Taenia Sp,0.1,1.0
+0.75,7,Taenia Sp,0.11,1.0
+0.75,7,Taenia Sp,0.12,1.0
+0.75,7,Taenia Sp,0.13,1.0
+0.75,7,Taenia Sp,0.14,1.0
+0.75,7,Taenia Sp,0.15,1.0
+0.75,7,Taenia Sp,0.16,1.0
+0.75,7,Taenia Sp,0.17,1.0
+0.75,7,Taenia Sp,0.18,1.0
+0.75,7,Taenia Sp,0.19,1.0
+0.75,7,Taenia Sp,0.2,1.0
+0.75,7,Taenia Sp,0.21,1.0
+0.75,7,Taenia Sp,0.22,1.0
+0.75,7,Taenia Sp,0.23,1.0
+0.75,7,Taenia Sp,0.24,1.0
+0.75,7,Taenia Sp,0.25,1.0
+0.75,7,Taenia Sp,0.26,1.0
+0.75,7,Taenia Sp,0.27,1.0
+0.75,7,Taenia Sp,0.28,1.0
+0.75,7,Taenia Sp,0.29,1.0
+0.75,7,Taenia Sp,0.3,1.0
+0.75,7,Taenia Sp,0.31,1.0
+0.75,7,Taenia Sp,0.32,1.0
+0.75,7,Taenia Sp,0.33,1.0
+0.75,7,Taenia Sp,0.34,1.0
+0.75,7,Taenia Sp,0.35,1.0
+0.75,7,Taenia Sp,0.36,1.0
+0.75,7,Taenia Sp,0.37,1.0
+0.75,7,Taenia Sp,0.38,1.0
+0.75,7,Taenia Sp,0.39,1.0
+0.75,7,Taenia Sp,0.4,0.9583333333333334
+0.75,7,Taenia Sp,0.41,0.9583333333333334
+0.75,7,Taenia Sp,0.42,0.9583333333333334
+0.75,7,Taenia Sp,0.43,0.9583333333333334
+0.75,7,Taenia Sp,0.44,0.9310344827586207
+0.75,7,Taenia Sp,0.45,0.9310344827586207
+0.75,7,Taenia Sp,0.46,0.9310344827586207
+0.75,7,Taenia Sp,0.47,0.9310344827586207
+0.75,7,Taenia Sp,0.48,0.9310344827586207
+0.75,7,Taenia Sp,0.49,0.9310344827586207
+0.75,7,Taenia Sp,0.5,0.9310344827586207
+0.75,7,Taenia Sp,0.51,0.9032258064516129
+0.75,7,Taenia Sp,0.52,0.9032258064516129
+0.75,7,Taenia Sp,0.53,0.8421052631578947
+0.75,7,Taenia Sp,0.54,0.8421052631578947
+0.75,7,Taenia Sp,0.55,0.8421052631578947
+0.75,7,Taenia Sp,0.56,0.8421052631578947
+0.75,7,Taenia Sp,0.57,0.8421052631578947
+0.75,7,Taenia Sp,0.58,0.8421052631578947
+0.75,7,Taenia Sp,0.59,0.8421052631578947
+0.75,7,Taenia Sp,0.6,0.8421052631578947
+0.75,7,Taenia Sp,0.61,0.8260869565217391
+0.75,7,Taenia Sp,0.62,0.8260869565217391
+0.75,7,Taenia Sp,0.63,0.8260869565217391
+0.75,7,Taenia Sp,0.64,0.8260869565217391
+0.75,7,Taenia Sp,0.65,0.8260869565217391
+0.75,7,Taenia Sp,0.66,0.8260869565217391
+0.75,7,Taenia Sp,0.67,0.8260869565217391
+0.75,7,Taenia Sp,0.68,0.8260869565217391
+0.75,7,Taenia Sp,0.69,0.8260869565217391
+0.75,7,Taenia Sp,0.7,0.8260869565217391
+0.75,7,Taenia Sp,0.71,0.8260869565217391
+0.75,7,Taenia Sp,0.72,0.82
+0.75,7,Taenia Sp,0.73,0.82
+0.75,7,Taenia Sp,0.74,0.82
+0.75,7,Taenia Sp,0.75,0.82
+0.75,7,Taenia Sp,0.76,0.82
+0.75,7,Taenia Sp,0.77,0.82
+0.75,7,Taenia Sp,0.78,0.8076923076923077
+0.75,7,Taenia Sp,0.79,0.8076923076923077
+0.75,7,Taenia Sp,0.8,0.7818181818181819
+0.75,7,Taenia Sp,0.81,0.7818181818181819
+0.75,7,Taenia Sp,0.82,0.7758620689655172
+0.75,7,Taenia Sp,0.83,0.7758620689655172
+0.75,7,Taenia Sp,0.84,0.7758620689655172
+0.75,7,Taenia Sp,0.85,0.6301369863013698
+0.75,7,Taenia Sp,0.86,0.6301369863013698
+0.75,7,Taenia Sp,0.87,0.5
+0.75,7,Taenia Sp,0.88,0.5
+0.75,7,Taenia Sp,0.89,0.0
+0.75,7,Taenia Sp,0.9,0.0
+0.75,7,Taenia Sp,0.91,0.0
+0.75,7,Taenia Sp,0.92,0.0
+0.75,7,Taenia Sp,0.93,0.0
+0.75,7,Taenia Sp,0.94,0.0
+0.75,7,Taenia Sp,0.95,0.0
+0.75,7,Taenia Sp,0.96,0.0
+0.75,7,Taenia Sp,0.97,0.0
+0.75,7,Taenia Sp,0.98,0.0
+0.75,7,Taenia Sp,0.99,0.0
+0.75,7,Taenia Sp,1.0,0.0
+0.75,8,Trichuris Trichiura,0.0,1.0
+0.75,8,Trichuris Trichiura,0.01,1.0
+0.75,8,Trichuris Trichiura,0.02,1.0
+0.75,8,Trichuris Trichiura,0.03,1.0
+0.75,8,Trichuris Trichiura,0.04,1.0
+0.75,8,Trichuris Trichiura,0.05,1.0
+0.75,8,Trichuris Trichiura,0.06,1.0
+0.75,8,Trichuris Trichiura,0.07,1.0
+0.75,8,Trichuris Trichiura,0.08,1.0
+0.75,8,Trichuris Trichiura,0.09,1.0
+0.75,8,Trichuris Trichiura,0.1,1.0
+0.75,8,Trichuris Trichiura,0.11,1.0
+0.75,8,Trichuris Trichiura,0.12,1.0
+0.75,8,Trichuris Trichiura,0.13,1.0
+0.75,8,Trichuris Trichiura,0.14,1.0
+0.75,8,Trichuris Trichiura,0.15,1.0
+0.75,8,Trichuris Trichiura,0.16,1.0
+0.75,8,Trichuris Trichiura,0.17,1.0
+0.75,8,Trichuris Trichiura,0.18,1.0
+0.75,8,Trichuris Trichiura,0.19,1.0
+0.75,8,Trichuris Trichiura,0.2,1.0
+0.75,8,Trichuris Trichiura,0.21,1.0
+0.75,8,Trichuris Trichiura,0.22,1.0
+0.75,8,Trichuris Trichiura,0.23,1.0
+0.75,8,Trichuris Trichiura,0.24,1.0
+0.75,8,Trichuris Trichiura,0.25,1.0
+0.75,8,Trichuris Trichiura,0.26,1.0
+0.75,8,Trichuris Trichiura,0.27,1.0
+0.75,8,Trichuris Trichiura,0.28,1.0
+0.75,8,Trichuris Trichiura,0.29,1.0
+0.75,8,Trichuris Trichiura,0.3,1.0
+0.75,8,Trichuris Trichiura,0.31,1.0
+0.75,8,Trichuris Trichiura,0.32,1.0
+0.75,8,Trichuris Trichiura,0.33,1.0
+0.75,8,Trichuris Trichiura,0.34,1.0
+0.75,8,Trichuris Trichiura,0.35,1.0
+0.75,8,Trichuris Trichiura,0.36,1.0
+0.75,8,Trichuris Trichiura,0.37,1.0
+0.75,8,Trichuris Trichiura,0.38,1.0
+0.75,8,Trichuris Trichiura,0.39,1.0
+0.75,8,Trichuris Trichiura,0.4,1.0
+0.75,8,Trichuris Trichiura,0.41,1.0
+0.75,8,Trichuris Trichiura,0.42,1.0
+0.75,8,Trichuris Trichiura,0.43,1.0
+0.75,8,Trichuris Trichiura,0.44,1.0
+0.75,8,Trichuris Trichiura,0.45,1.0
+0.75,8,Trichuris Trichiura,0.46,1.0
+0.75,8,Trichuris Trichiura,0.47,1.0
+0.75,8,Trichuris Trichiura,0.48,1.0
+0.75,8,Trichuris Trichiura,0.49,1.0
+0.75,8,Trichuris Trichiura,0.5,1.0
+0.75,8,Trichuris Trichiura,0.51,1.0
+0.75,8,Trichuris Trichiura,0.52,1.0
+0.75,8,Trichuris Trichiura,0.53,1.0
+0.75,8,Trichuris Trichiura,0.54,1.0
+0.75,8,Trichuris Trichiura,0.55,1.0
+0.75,8,Trichuris Trichiura,0.56,1.0
+0.75,8,Trichuris Trichiura,0.57,1.0
+0.75,8,Trichuris Trichiura,0.58,1.0
+0.75,8,Trichuris Trichiura,0.59,1.0
+0.75,8,Trichuris Trichiura,0.6,1.0
+0.75,8,Trichuris Trichiura,0.61,1.0
+0.75,8,Trichuris Trichiura,0.62,1.0
+0.75,8,Trichuris Trichiura,0.63,1.0
+0.75,8,Trichuris Trichiura,0.64,1.0
+0.75,8,Trichuris Trichiura,0.65,1.0
+0.75,8,Trichuris Trichiura,0.66,1.0
+0.75,8,Trichuris Trichiura,0.67,1.0
+0.75,8,Trichuris Trichiura,0.68,1.0
+0.75,8,Trichuris Trichiura,0.69,1.0
+0.75,8,Trichuris Trichiura,0.7,1.0
+0.75,8,Trichuris Trichiura,0.71,1.0
+0.75,8,Trichuris Trichiura,0.72,1.0
+0.75,8,Trichuris Trichiura,0.73,1.0
+0.75,8,Trichuris Trichiura,0.74,1.0
+0.75,8,Trichuris Trichiura,0.75,1.0
+0.75,8,Trichuris Trichiura,0.76,1.0
+0.75,8,Trichuris Trichiura,0.77,1.0
+0.75,8,Trichuris Trichiura,0.78,1.0
+0.75,8,Trichuris Trichiura,0.79,1.0
+0.75,8,Trichuris Trichiura,0.8,1.0
+0.75,8,Trichuris Trichiura,0.81,1.0
+0.75,8,Trichuris Trichiura,0.82,0.9803921568627451
+0.75,8,Trichuris Trichiura,0.83,0.9803921568627451
+0.75,8,Trichuris Trichiura,0.84,0.864406779661017
+0.75,8,Trichuris Trichiura,0.85,0.864406779661017
+0.75,8,Trichuris Trichiura,0.86,0.7536231884057971
+0.75,8,Trichuris Trichiura,0.87,0.726027397260274
+0.75,8,Trichuris Trichiura,0.88,0.726027397260274
+0.75,8,Trichuris Trichiura,0.89,0.72
+0.75,8,Trichuris Trichiura,0.9,0.72
+0.75,8,Trichuris Trichiura,0.91,0.6707317073170732
+0.75,8,Trichuris Trichiura,0.92,0.0
+0.75,8,Trichuris Trichiura,0.93,0.0
+0.75,8,Trichuris Trichiura,0.94,0.0
+0.75,8,Trichuris Trichiura,0.95,0.0
+0.75,8,Trichuris Trichiura,0.96,0.0
+0.75,8,Trichuris Trichiura,0.97,0.0
+0.75,8,Trichuris Trichiura,0.98,0.0
+0.75,8,Trichuris Trichiura,0.99,0.0
+0.75,8,Trichuris Trichiura,1.0,0.0

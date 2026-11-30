@@ -1,0 +1,9 @@
+{
+  "checkpoint": "C:\\Users\\NICO\\Desktop\\rodri\\parasite-detection-benchmark\\models\\trained\\yolov10s\\aug_v3\\weights\\best.pt",
+  "split": "val",
+  "inference": "one2one",
+  "score_threshold": 0.001,
+  "max_detections": 100,
+  "map": 0.6500327711949908,
+  "map50": 0.7972439204819213
+}

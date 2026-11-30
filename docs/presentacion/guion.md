@@ -1,6 +1,6 @@
 # Guion de la presentación · Dataset, baselines y mejoras
 
-Diapositivas: [`presentacion.pptx`](presentacion.pptx) (editable) y [`presentacion.pdf`](presentacion.pdf) (formato de entrega). Este guion cubre las secciones **1. Descripción del dataset y modelos** y **2. Metodología y resultados del baseline** del guion de la práctica y, de la sección **3. Estrategias de mejora**, las diapositivas del ensemble (Alejandro), de la aumentación `aug_v1` (Rodrigo) y de Copy-Paste v1/v2 con sus ensembles (Lucas). El bloque de Lucas ocupa las diapositivas 16–19 y la comparación global cierra en la 20. Aug v1 aparece en ese cierre con estimaciones provisionales basadas en validación, diferenciadas de los test medidos. No se han añadido diapositivas específicas de `aug_v2`.
+Diapositivas: [`presentacion.pptx`](presentacion.pptx) (editable) y [`presentacion.pdf`](presentacion.pdf) (formato de entrega). Este guion cubre las secciones **1. Descripción del dataset y modelos** y **2. Metodología y resultados del baseline** del guion de la práctica y, de la sección **3. Estrategias de mejora**, las diapositivas del ensemble (Alejandro), de la aumentación `aug_v1` a `aug_v3` (Rodrigo) y de Copy-Paste v1/v2 con sus ensembles (Lucas). El bloque de Lucas ocupa las diapositivas 17–20 y la comparación global cierra en la 21. Aug v1 aparece en ese cierre con estimaciones provisionales basadas en validación, diferenciadas de los test medidos. Aug v2 y Aug v3 se comparan en la diapositiva 16 del equipo.
 
 Para cada diapositiva hay cinco partes:
 
@@ -25,11 +25,11 @@ Las mejoras pesan más en la nota (30 %) que la metodología y el baseline (15 %
 | Portada | 1 | 0:10 |
 | 1. Dataset y modelos | 2–5 | 2:15 |
 | 2. Metodología y baseline | 6–10 | 2:30 |
-| 3. Estrategias de mejora | 11–12 (ensemble), 13–15 (aumentación), 16–19 (Copy-Paste) | 5:35 (1:20 + 2:05 + 2:10) |
-| 4. Evolución y comparativa | 20 | 0:45 |
-| **Total** | | **≈ 11:15** |
+| 3. Estrategias de mejora | 11–12 (ensemble), 13–16 (aumentación), 17–20 (Copy-Paste) | 6:15 (1:20 + 2:45 + 2:10) |
+| 4. Evolución y comparativa | 21 | 0:45 |
+| **Total** | | **≈ 11:55** |
 
-Si vamos justos, la diapositiva 7 (curvas de entrenamiento) puede pasar a un anexo después de las conclusiones: ahorra 25 s y sigue disponible si preguntan por el sobreajuste.
+Si vamos justos, la diapositiva 7 (curvas de entrenamiento) puede pasar a un anexo después de las conclusiones: ahorra 25 s y sigue disponible si preguntan por el sobreajuste. En la aumentación, la diapositiva 14 se puede contar en 20 s, porque la 16 repite sus cifras de val.
 
 **Propuesta de reparto (a decidir entre los tres):** una persona presenta la sección 1, otra la 2 y la tercera la 4, y cada uno presenta su propia mejora en la sección 3. Así cada persona habla unos 4 minutos. Encaja que la sección 1 la presente quien hizo el EDA, y la 2, quien conozca mejor los entrenamientos y la evaluación.
 
@@ -71,15 +71,29 @@ Los ocho círculos son huevos reales del train, uno por especie y en el mismo or
 
 ## Diapositiva 3 · Imágenes heterogéneas y especies parecidas (0:35)
 
-**Mensaje:** el reto no es encontrar objetos pequeños, sino distinguir especies parecidas en imágenes muy distintas entre sí.
+**Mensaje:** las imágenes son muy heterogéneas, los objetos grandes, la densidad variable y el test no reparte las especies igual que el train.
 
 **Qué decir:**
-> Del análisis sacamos tres particularidades. Primera: los objetos son grandes. El 73 % de las cajas son *large* según COCO y en train casi no hay pequeñas, así que el AP de objetos pequeños no es fiable. Segunda: la densidad varía mucho. El 61 % de las imágenes tiene un solo huevo, pero alguna tiene 57. Y tercera, el reto principal: hay especies que se parecen mucho, como Ascaris, Taenia e Hymenolepis, redondas y marrones, y las imágenes son muy heterogéneas. Lo comprobamos etiquetando a mano el tipo de cada imagen del train: solo el 63 % es microscopía; el resto son diapositivas con texto, collages e ilustraciones.
+> Del análisis sacamos varias particularidades. La primera la veis a la izquierda: etiquetamos a mano el tipo de cada imagen del train y solo el 63 % es microscopía; el resto son diapositivas con texto, collages e ilustraciones. Además, los objetos son grandes: el 73 % de las cajas son *large* según COCO y en train casi no hay pequeñas, así que el AP de objetos pequeños no es fiable. La densidad varía mucho: el 61 % de las imágenes tiene un solo huevo, pero alguna tiene 57. Y por último, el test no tiene el mismo reparto de especies que el train: en train la especie más frecuente es Enterobius, con 542 objetos, y en test es Taenia, con 168, mientras que Fasciola es la que menos tiene, 76. Es decir, el modelo se evalúa con una mezcla de especies distinta de la que ha visto al entrenar.
 
-**Versión corta:** objetos grandes, densidad variable, especies parecidas y solo un 63 % de microscopía.
+**Versión corta:** solo un 63 % de microscopía, objetos grandes, densidad variable y un test con otro reparto de especies.
 
 **Qué se hizo exactamente:**
-- **Tamaños** (EDA, sección «Tamaño y forma de las cajas»): small < 32² px², medium < 96², large ≥ 96². En train, 0,8 % small, 26,2 % medium y 73,0 % large. En test, 3,7 % small (36 objetos, casi todos de Taenia). En val solo hay 1 objeto small, por eso el AP small de val no significa nada (Faster da 0,000 y YOLO 0,350).
+- **Reparto de especies por split** (objetos y % del split):
+
+  | Especie | Train (3015) | Test (963) |
+  |---|---|---|
+  | Enterobius | **542 (18,0 %)** | 154 (16,0 %) |
+  | Ascaris | 425 (14,1 %) | 115 (11,9 %) |
+  | Ancylostoma | 402 (13,3 %) | 140 (14,5 %) |
+  | Taenia | 362 (12,0 %) | **168 (17,4 %)** |
+  | Fasciola | 342 (11,3 %) | **76 (7,9 %)** |
+  | Schistosoma | 329 (10,9 %) | 90 (9,3 %) |
+  | Trichuris | 324 (10,7 %) | 131 (13,6 %) |
+  | Hymenolepis | 289 (9,6 %) | 89 (9,2 %) |
+
+  Taenia, la más frecuente en test, es además la especie con peor AP en test en los dos modelos (Faster 0,478, YOLO 0,364), y casi todos los objetos small del test son suyos.
+- **Tamaños** (EDA, sección «Tamaño y forma de las cajas»): small < 32² px², medium < 96², large ≥ 96². En el train deduplicado, 1,0 % small, 26,2 % medium y 72,7 % large (en el train original, 0,8 %, 26,2 % y 73,0 %). En test, 3,7 % small (36 objetos, casi todos de Taenia). En val solo hay 1 objeto small, por eso el AP small de val no significa nada (Faster da 0,000 y YOLO 0,350).
 - Lado mediano relativo de la caja (√(área caja / área imagen)): Enterobius es la especie más pequeña (0,14) y Schistosoma la más grande (0,33).
 - **Densidad:** media de 2,47 objetos por imagen en train y mediana de 1; el 13 % de las imágenes tiene 5 o más objetos; máximo 57. El 74 % de las cajas de Enterobius está en imágenes con 5 o más objetos.
 - **Tipos de imagen:** etiquetado manual del equipo con la web `just label` (`scripts/labeling/classify_train_images.py`), con las imágenes ordenadas por similitud DINOv2 para etiquetar más rápido. Son 1155 imágenes etiquetadas del train deduplicado: microscopía 731 (63 %), diapositiva 275 (24 %), collage 113 (10 %) e ilustración 36 (3 %). Las imágenes marcadas como dudosas no cuentan. Las etiquetas están en `results/visual-labels/`.
@@ -88,7 +102,9 @@ Los ocho círculos son huevos reales del train, uno por especie y en el mismo or
 **Preguntas posibles:**
 - *¿Para qué sirve el etiquetado por tipo?* Para medir la heterogeneidad y analizar el error por tipo de imagen: varias de las peores imágenes de test son collages o diapositivas. Además, es la base de nuestra mejora del ensemble (sección 3).
 - *¿Por qué decís que el AP small no es fiable?* Porque en val hay 1 objeto pequeño y en test 36. Un AP calculado sobre tan pocos objetos varía muchísimo con pocos aciertos.
-- *¿Hay sesgo hacia objetos grandes en las métricas?* El mAP global lo dominan los objetos large. En test, Faster tiene un AP large de 0,691 y un AP medium de 0,428.
+- *¿Hay sesgo hacia objetos grandes en las métricas?* Sí. El 72 % de los objetos de test son large, así que el mAP global refleja sobre todo cómo va el modelo con ellos. Faster tiene un AP large de 0,691, pero de 0,428 en medium y 0,247 en small; su mAP global (0,623) queda cerca del de los large. Por eso miramos también el AP por tamaño.
+- *¿El cambio de reparto de especies cambia el mAP?* No directamente: el mAP de COCO es la media del AP de cada especie, así que cada especie pesa lo mismo tenga 76 o 168 objetos. Lo que sí importa es que la especie más presente en test, Taenia, es la más difícil (peor AP y casi todos los objetos pequeños). Además, el cambio es moderado: Taenia pasa del 12 % de los objetos en train al 17 % en test.
+- *¿Por qué quitasteis las especies parecidas de la diapositiva?* Siguen siendo un reto, pero lo mostramos con datos en la diapositiva 10: la clasificación es el error que más mAP resta en los dos modelos.
 
 ---
 
@@ -97,13 +113,13 @@ Los ocho círculos son huevos reales del train, uno por especie y en el mismo or
 **Mensaje:** detectamos fuga de datos entre particiones y la corregimos sin tocar val ni test. Es una de nuestras aportaciones de rigor; conviene contarla con calma.
 
 **Qué decir:**
-> Antes de entrenar comparamos cada imagen de validación y de test con todas las de train, y encontramos que el 38 % del test y el 35 % de validación son casi duplicados de alguna imagen de train: la misma foto, a veces con otro color, recorte o marca de agua. Aquí veis dos ejemplos con correlación 1. Con estas imágenes, el mAP de test mediría en parte memoria y no generalización. La práctica pide mantener los splits, así que no tocamos ni val ni test: quitamos del train las 327 imágenes afectadas y entrenamos los dos modelos con ese train de 1157 imágenes.
+> Antes de entrenar comparamos cada imagen de validación y de test con todas las de train, y encontramos que el 38 % del test y el 35 % de validación son casi duplicados de alguna imagen de train: la misma foto, a veces con otro color, recorte o marca de agua. Aquí veis dos ejemplos con correlación 1. Con estas imágenes, el mAP de test mediría en parte memoria y no generalización. La práctica pide mantener los splits, así que no tocamos ni val ni test: quitamos del train todas sus copias, 327 imágenes, porque una misma imagen de test puede estar repetida varias veces en train, y entrenamos los dos modelos con ese train de 1157 imágenes.
 
 **Versión corta:** el 38 % del test estaba repetido en train; quitamos esas imágenes del train y dejamos val y test intactos.
 
 **Qué se hizo exactamente:**
 - **Huella de cada imagen:** se reduce a 32 × 32 en escala de grises y se normaliza (media 0, desviación 1). La similitud entre dos imágenes es la correlación entre sus huellas. Es robusta a cambios de brillo y contraste y a recompresiones JPEG.
-- **Umbral 0,90:** por encima de 0,99 son copias exactas o recomprimidas. Las parejas entre 0,90 y 0,98 se revisaron a mano: muchas son la misma foto con otro color, recorte, flecha o marca de agua. Algunas son fotos distintas que comparten el círculo negro del microscopio; preferimos perder alguna imagen de train de más que dejar duplicados.
+- **Umbral 0,90:** por encima de 0,99 son copias exactas o recomprimidas. Las parejas entre 0,90 y 0,98 se revisaron a mano para fijar el umbral (después se quita automáticamente todo lo que supera 0,90, sin decidir caso a caso): muchas son la misma foto con otro color, recorte, flecha o marca de agua. Algunas son fotos distintas que comparten el círculo negro del microscopio; preferimos perder alguna imagen de train de más que dejar duplicados.
 - Cuántas imágenes de evaluación tienen un casi duplicado, según el umbral:
 
   | Umbral | 0,90 | 0,95 | 0,98 | 0,99 |
@@ -319,7 +335,7 @@ Los ocho círculos son huevos reales del train, uno por especie y en el mismo or
 - **Errores de clasificación de poca confianza:** en val, de 388 errores de clasificación de Faster, solo unos 12 tienen confianza ≥ 0,9. Son sobre todo cajas secundarias con otra especie sobre un huevo que ya está bien detectado.
 - **Matriz de confusión** (en los notebooks 04 y 06; con el umbral de F1 máximo en val: 0,90 en Faster y 0,30 en YOLO). Con un umbral alto quedan pocas confusiones, lo que confirma que el error de clasificación del mAP viene de cajas de baja confianza.
   - En Faster, las más frecuentes son Ancylostoma tomado por Fasciola (6), Trichuris por Enterobius (6), Schistosoma por Fasciola (5) y Taenia ↔ Hymenolepis (4 y 4).
-  - En YOLO, Taenia tomado por Hymenolepis (10) y Ascaris por Ancylostoma (8): justo las especies redondas y marrones de la diapositiva 3.
+  - En YOLO, Taenia tomado por Hymenolepis (10) y Ascaris por Ancylostoma (8): justo las especies redondas y marrones que más se parecen entre sí.
 - **Fondo:** hipótesis por comprobar. En imágenes muy pobladas (287, 141) hay detecciones de fondo con confianza ≥ 0,9 sobre lo que parecen huevos reales sin anotar.
 
 **Preguntas posibles:**
@@ -422,12 +438,12 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 **Mensaje:** la aumentación de datos multiplica por cuatro el train con siete transformaciones conservadoras inspiradas en un artículo de microscopía; solo cambia el train, todo lo demás es igual que en el baseline.
 
 **Qué decir:**
-> Mi mejora es la aumentación de datos. La generamos offline, antes de entrenar: cada una de las 1157 imágenes del train deduplicado se guarda tal cual y con tres variantes, así que pasamos a 4628 imágenes. Aquí veis un ejemplo: la original y sus tres variantes. De las 17 transformaciones que tiene nuestro generador activamos siete, con rangos conservadores tomados del artículo de referencia: volteos horizontal y vertical, rotación de hasta 45 grados, escala, brillo, contraste y desenfoque gaussiano. Las cajas se transforman junto con la imagen, y si de un huevo queda visible menos de un 25 % se descarta. Todo lo demás es igual que en el baseline: los mismos hiperparámetros, la semilla 42, los aumentos de Ultralytics desactivados, y val y test sin tocar. La hipótesis era que, como los huevos no tienen una orientación ni una iluminación fijas, más variedad en el train ayudaría a generalizar y a reducir el sobreajuste, sobre todo en Faster R-CNN, que casi memoriza el train.
+> Mi mejora es la aumentación de datos. La generamos offline, antes de entrenar: cada una de las 1157 imágenes del train deduplicado se guarda tal cual y con tres variantes, así que pasamos a 4628 imágenes. Aquí veis un ejemplo: la original y sus tres variantes. De las 17 transformaciones que tiene nuestro generador activamos siete, con rangos conservadores tomados de un artículo de microscopía, el de Mmileng y colaboradores en PLOS ONE de 2025: volteos horizontal y vertical, rotación de hasta 45 grados, escala, brillo, contraste y desenfoque gaussiano. Las cajas se transforman junto con la imagen, y si de un huevo queda visible menos de un 25 % se descarta. Todo lo demás es igual que en el baseline: los mismos hiperparámetros, la semilla 42, los aumentos de Ultralytics desactivados, y val y test sin tocar. La hipótesis era que, como los huevos no tienen una orientación ni una iluminación fijas, más variedad en el train ayudaría a generalizar y a reducir el sobreajuste, sobre todo en Faster R-CNN, que casi memoriza el train.
 
 **Versión corta:** train ×4 (1157 → 4628) con volteos, rotación, escala, brillo, contraste y desenfoque; solo cambia el train. Hipótesis: más variedad, menos sobreajuste.
 
 **Qué se hizo exactamente:**
-- **Generador:** [`scripts/create_augmented_dataset.py`](../../scripts/create_augmented_dataset.py), con OpenCV. La configuración de `aug_v1` es [`configs/augmentation.json`](../../configs/augmentation.json) (`paper-inspired-conservative-v1`), inspirada en el artículo [`docs/journal.pone.0313734.pdf`](../journal.pone.0313734.pdf). Del artículo solo se toma la probabilidad de `channel_shuffle` (0,35, que en `aug_v1` está desactivado) y algunos rangos; el resto de probabilidades son nuestras.
+- **Generador:** [`scripts/create_augmented_dataset.py`](../../scripts/create_augmented_dataset.py), con OpenCV. La configuración de `aug_v1` es [`configs/augmentation.json`](../../configs/augmentation.json) (`paper-inspired-conservative-v1`), inspirada en el artículo [`docs/journal.pone.0313734.pdf`](../journal.pone.0313734.pdf): Mmileng, O. P., Whata, A., Olusanya, M. y Mhlongo, S. (2025). *Application of ConvNeXt with transfer learning and data augmentation for malaria parasite detection in resource-limited settings using microscopic images*. PLOS ONE, 20(6), e0313734. https://doi.org/10.1371/journal.pone.0313734. En la diapositiva aparece citado al pie del recuadro. Del artículo solo se toma la probabilidad de `channel_shuffle` (0,35, que en `aug_v1` está desactivado) y algunos rangos; el resto de probabilidades son nuestras.
 - **Variantes:** 3 por imagen más la original (`variants_per_image: 3`, `include_originals: true`), semilla 42, solo sobre el train. Cada variante aplica cada transformación activa con su probabilidad, así que una variante puede llevar varias a la vez.
 - **Transformaciones activas (7 de 17):**
 
@@ -442,13 +458,14 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
   | Desenfoque gaussiano | 25 % | σ 0,1 a 1,0 | σ 0 a 3 |
 
   Desactivadas: cizalla, recorte, deformación elástica, perspectiva, tono y saturación, mezcla de canales, ruido gaussiano, desenfoque promedio, enfoque y dropout.
-- **Cajas:** las transformaciones geométricas mueven las cuatro esquinas de cada caja y se toma el rectángulo que las envuelve; se recorta a la imagen y se descarta si queda visible menos del 25 % (`min_box_visibility`). Los bordes que quedan vacíos al rotar o escalar se rellenan por reflejo.
+- **Cajas:** las transformaciones geométricas mueven las cuatro esquinas de cada caja y se toma el rectángulo que las envuelve; se recorta a la imagen y se descarta si queda visible menos del 25 % (`min_box_visibility`). Los bordes que quedan vacíos al rotar o escalar se rellenan por reflejo. En palabras: al girar, la caja nueva es el rectángulo que envuelve las esquinas giradas, más grande que el huevo (H1); las cajas que se salen se cortan por el borde, y si queda menos de un cuarto se borra la anotación aunque el trozo de huevo siga en la imagen; y los huecos se rellenan con un espejo de la imagen, que puede crear huevos sin caja (H2).
 - **Entrenamiento:** mismos hiperparámetros que cada baseline (Faster: 20 épocas, lote 2, lr 0,0025, paciencia 10; YOLO: 100 épocas, lote 8, lr 0,01, paciencia 20), en Google Colab con GPU. Los aumentos en línea de Ultralytics siguen desactivados: la única aumentación es la que está en el dataset.
 - **Revisión visual:** el comparador `scripts/labeling/compare_train_augmentations.py` muestra cada original junto a sus variantes y las transformaciones aplicadas.
 
 **Preguntas posibles:**
 - *¿Por qué offline y no en línea?* Así las dos bibliotecas (torchvision y Ultralytics) ven exactamente las mismas imágenes aumentadas, y la comparación entre los dos modelos sigue siendo justa. La contrapartida es que las variantes son siempre las mismas en cada época.
 - *¿Por qué esas transformaciones?* Son las del artículo de referencia sobre microscopía con rangos conservadores. Volteos y rotación porque un huevo no tiene orientación canónica; brillo, contraste y desenfoque porque las imágenes vienen de microscopios y tinciones distintos.
+- *¿El artículo es de detección?* No: clasifica imágenes de sangre (malaria sí o no). En clasificación, girar una imagen no estropea la etiqueta; en detección sí, porque la etiqueta incluye una caja que hay que recalcular. Por eso la rotación les funciona a ellos y a nosotros nos perjudicaba (diapositivas 15 y 16).
 - *¿Por qué no tocar val y test?* Medimos la generalización sobre las imágenes reales; aumentar val o test cambiaría lo que medimos.
 - *¿Se puede usar esto con el ensemble?* Sí: el ensemble solo necesita las predicciones guardadas de cada modelo, así que se aplica igual sobre los modelos entrenados con aumentación.
 
@@ -475,30 +492,34 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 - **Test:** `aug_v1` aún no se ha evaluado en test (`evaluate_faster_rcnn.py` / `evaluate_yolo.py --run-name aug_v1`), así que tampoco se ha combinado con el ensemble.
 
 **Preguntas posibles:**
-- *¿Por qué el título dice mAP@[50:95] y la tabla mAP@[.5:.95]?* Es la misma métrica: la media del AP con umbrales de IoU de 0,50 a 0,95.
-- *¿Por qué no mejora?* Es la diapositiva 15: cuatro hipótesis, la principal las cajas holgadas al rotar.
+- *¿Por qué no mejora?* Es la diapositiva 15: tres hipótesis, la principal las cajas holgadas al rotar.
+- *¿mAP@[50:95] y mAP@[.5:.95] son lo mismo?* Sí: la media del AP con umbrales de IoU de 0,50 a 0,95.
 
-## Diapositiva 15 · Por qué aug_v1 no mejora: hipótesis por comprobar (0:45)
+## Diapositiva 15 · Por qué aug_v1 no mejora: H1 confirmada (0:45)
 
 **Mensaje:** el patrón de los resultados (mAP@0.5 igual, mAP@[.5:.95] más bajo, en los dos modelos) apunta a cajas mal ajustadas en los datos aumentados, no a un problema de los modelos. Son hipótesis: la tabla dice cómo se comprueba cada una y su columna «Estado» se actualiza con cada experimento.
 
 **Qué decir:**
-> Tenemos cuatro hipótesis, ordenadas de más a menos probable. La principal es la primera: al rotar una imagen, nuestro script toma el rectángulo que envuelve las cuatro esquinas rotadas de la caja original, no la caja del huevo rotado. En la figura se ve: la caja naranja es la que genera el script y la verde la que debería ser. Con las cajas reales del train y rotaciones de hasta 45 grados, esa caja tiene una IoU mediana de 0,60 con la del huevo, y afecta a cerca del 38 % de los objetos del train aumentado. El modelo aprende a dibujar cajas más grandes: sigue encontrando los huevos, y por eso el mAP@0.5 no cambia, pero falla con los umbrales de IoU exigentes, y por eso baja el mAP@[.5:.95]. Y pasa igual en los dos modelos, lo que apunta a los datos. La segunda: los bordes que deja la rotación se rellenan por reflejo, y aparecen trozos de huevos sin caja, que el modelo aprende como fondo. La tercera: las tres variantes son siempre las mismas y el modelo las ve muchas más veces; en Faster la pérdida de train baja más y la de validación sube, justo lo contrario de lo que buscábamos. La cuarta: la rotación crea imágenes con bordes y texto girados que no se parecen a las de val y test. aug_v2 nos sirve de prueba: añade cizalla y perspectiva, que agrandan todavía más las cajas, así que si la primera hipótesis es cierta, el mAP@[.5:.95] debería bajar todavía más.
+> Tenemos tres hipótesis, ordenadas de más a menos probable. La principal es la primera: al rotar una imagen, nuestro script toma el rectángulo que envuelve las cuatro esquinas rotadas de la caja original, no la caja del huevo rotado. En la figura se ve: la caja naranja es la que genera el script y la verde la que debería ser. Con las cajas reales del train y rotaciones de hasta 45 grados, esa caja tiene una IoU mediana de 0,60 con la del huevo, y afecta a cerca del 38 % de los objetos del train aumentado. El modelo aprende a dibujar cajas más grandes: sigue encontrando los huevos, y por eso el mAP@0.5 no cambia, pero falla con los umbrales de IoU exigentes, y por eso baja el mAP@[.5:.95]. Y pasa igual en los dos modelos, lo que apunta a los datos. La segunda: los bordes que deja la rotación se rellenan por reflejo, y aparecen trozos de huevos sin caja, que el modelo aprende como fondo. La tercera: la rotación crea imágenes con bordes y texto girados que no se parecen a las de val y test. Para comprobar la primera hicimos una predicción antes de ver el resultado: aug_v2 añade cizalla y perspectiva, que agrandan todavía más las cajas, así que el mAP@[.5:.95] debería bajar todavía más sin que cambie el mAP@0.5. Y se cumplió: en Faster, el mAP@0.5 se quedó en 0,809 y el mAP@[.5:.95] bajó a 0,623. Por eso la columna «Estado» marca H1 como confirmada. La segunda queda corregida a la vez en aug_v3, así que no podemos separarla de la primera, y la tercera no la hemos comprobado.
 
-**Versión corta:** al rotar, la caja generada tiene IoU 0,60 con la del huevo; el modelo aprende cajas grandes y por eso solo cae el mAP exigente. Otras hipótesis: huevos reflejados sin caja, variantes fijas que sobreajustan e imágenes poco realistas.
+**Versión corta:** al rotar, la caja generada tiene IoU 0,60 con la del huevo; el modelo aprende cajas grandes y por eso solo cae el mAP exigente. aug_v2 lo confirmó: mAP@0.5 igual y mAP@[.5:.95] aún más bajo.
 
 **Qué se hizo exactamente:**
 - **Cómo calcula las cajas el generador** (`scripts/create_augmented_dataset.py`): aplica la transformación geométrica a las cuatro esquinas de la caja y toma su mínimo y máximo. Para un huevo, que es aproximadamente una elipse, la caja correcta del huevo rotado es más pequeña. Los bordes vacíos se rellenan con `cv2.BORDER_REFLECT_101`.
 - **Cálculo de la IoU 0,60:** para las 3015 cajas del train deduplicado, se modela cada huevo como la elipse inscrita en su caja y se rota un ángulo uniforme entre −45° y +45° (50 repeticiones). Se compara la caja de las esquinas rotadas (la del script) con la caja ajustada a la elipse rotada; las dos tienen el mismo centro, así que la IoU es el cociente de áreas. Resultado: mediana 0,60, percentil 10 0,52, el 80 % por debajo de 0,75 y, de media, un 60 % más de área. Como la rotación se aplica con probabilidad 0,5 a cada una de las 3 variantes, afecta a cerca de 0,5 × 3/4 ≈ 38 % de los objetos del train aumentado.
 - **Figura:** imagen 000743 del train (Trichuris) rotada 35° con la misma función de OpenCV; IoU 0,57 entre las dos cajas.
-- **Datos de H3:** `training.csv` de Faster, última época: pérdida de train 0,037 (baseline) → 0,030 (`aug_v1`) y de validación 0,168 → 0,191.
-- **Datos de H4:** el 37 % de las imágenes del train no son de microscopía (etiquetado manual: diapositivas, collages e ilustraciones).
-- **Estado:** las cuatro están pendientes. Se actualizan en la columna «Estado» de la tabla a medida que se evalúan `aug_v1` (mAP@0.75, TIDE y mAP por tipo de imagen) y `aug_v2`, y si se entrena una variante sin rotación libre.
+- **Datos de H3:** el 37 % de las imágenes del train no son de microscopía (etiquetado manual: diapositivas, collages e ilustraciones), y al girarlas también giran sus bordes, textos y marcas de agua.
+- **Hipótesis retirada de la diapositiva** (variantes fijas que sobreajustan): en Faster, la pérdida de train de la última época bajaba de 0,037 a 0,030 con `aug_v1` y la de validación subía de 0,168 a 0,191. No es la causa: `aug_v3` también usa tres variantes fijas generadas offline y mejora.
+- **Estado** (columna de la tabla, actualizada con `aug_v2` y `aug_v3`):
+  - **H1 · Confirmada.** La predicción para `aug_v2` se cumplió (detalle en la explicación de abajo), y `aug_v3`, sin rotación, recupera y supera al baseline con el error de localización otra vez al nivel del baseline (diapositiva 16).
+  - **H2 · Corregida con H1, sin separar.** `aug_v3` quita la rotación y deja solo acercamientos, así que tampoco hay bordes reflejados. Como cambian las dos cosas a la vez, no sabemos cuánto aporta cada una. El error de fondo (TIDE a IoU 0,75, test) apenas se mueve: Faster 0,045 → 0,040 → 0,050 (baseline → `aug_v2` → `aug_v3`).
+  - **H3 · Sin comprobar.** No hemos medido el mAP por tipo de imagen de las variantes.
 
 **Preguntas posibles:**
 - *¿Por qué no lo visteis antes de entrenar?* En las imágenes del visor la caja holgada parece razonable a simple vista; solo al ver que caía el mAP exigente y no el de 0,5 fuimos a medir el ajuste de las cajas.
 - *¿Cómo se arreglaría?* Quitando la rotación libre y dejando volteos y giros de 90°, que mantienen las cajas exactas, o rotando el contorno del huevo en lugar de las esquinas de la caja. Para H2, rellenar los bordes con un color constante.
-- *¿Y si aug_v2 no empeora?* Entonces H1 pierde fuerza y habría que mirar las otras; por eso la planteamos como predicción antes de ver el resultado.
+- *¿Y el sobreajuste por ver siempre las mismas variantes?* Lo planteamos como hipótesis, pero no es la causa: `aug_v3` también usa variantes fijas y mejora. Una aumentación online podría ir aún mejor, pero no lo hemos probado.
+- *¿Por qué decís que H1 está confirmada?* Porque la planteamos como predicción antes de ver `aug_v2` y se cumplió, y porque al quitar la rotación (`aug_v3`) el error de localización vuelve al nivel del baseline y el mAP sube. Si `aug_v2` no hubiera empeorado, H1 habría perdido fuerza.
 
 ### Por qué la aumentación empeora el mAP, y cada vez más (explicación para las preguntas)
 
@@ -521,18 +542,59 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 2. **Las cajas predichas son más grandes.** Emparejando cada huevo con su predicción de la misma especie (IoU ≥ 0,5, confianza ≥ 0,3), el área mediana predicha/real pasa de 1,00× a 1,05× en los dos modelos, y las cajas con más de un 20 % de área de sobra pasan del 2–5 % al 11–14 %.
 3. **El error de localización se duplica y el de clasificación no.** Desglose TIDE a IoU 0,75: Faster 0,037 → 0,075 en val y 0,047 → 0,103 en test; YOLO 0,064 → 0,112 en test. El de clasificación se queda en el mismo orden (Faster 0,098 → 0,091 en val).
 
-**Matiz:** YOLO en val cae también a IoU 0,5 (0,764 → 0,737), así que en YOLO hay algo más además de las cajas (posiblemente H3 o H4). En test sigue el patrón de Faster (mAP@0.5 0,683 → 0,679).
+**Matiz:** YOLO en val cae también a IoU 0,5 (0,764 → 0,737), así que en YOLO hay algo más además de las cajas (posiblemente H3, imágenes poco realistas, o el sobreajuste a variantes fijas). En test sigue el patrón de Faster (mAP@0.5 0,683 → 0,679).
 
 **Qué transformaciones mantienen las cajas exactas:** las que dejan los bordes del huevo alineados con los ejes, es decir, volteos, giros de 90°, escala y todas las de color (brillo, contraste, tono, desenfoque). Las que las estropean son las que giran o deforman: rotación libre, cizalla, perspectiva y deformación elástica.
 
-**La corrección: aug_v3** (`configs/augmentation_v3.json`, `box-preserving-v3`). Es aug_v1 sin rotación libre y con la escala solo de acercamiento (1,0× a 1,2×), para que no queden bordes rellenados por reflejo (H2). Mismas probabilidades, semilla y ×4 que aug_v1: la diferencia con aug_v1 mide justo el efecto de las cajas. En el dataset generado (4628 imágenes, 12 044 objetos), el 100 % de las 7879 cajas de variantes que no tocan el borde conservan exactamente la forma de su caja original; las otras 1150 son huevos recortados por el zoom. Lo esperable es recuperar al menos el mAP@[.5:.95] del baseline; si la variedad de orientación y color ayuda a generalizar, superarlo. No está garantizado.
+**La corrección: aug_v3** (`configs/augmentation_v3.json`, `box-preserving-v3`). Es aug_v1 sin rotación libre y con la escala solo de acercamiento (1,0× a 1,2×), para que no queden bordes rellenados por reflejo (H2). Mismas probabilidades, semilla y ×4 que aug_v1: la diferencia con aug_v1 mide justo el efecto de las cajas. En el dataset generado (4628 imágenes, 12 044 objetos), el 100 % de las 7879 cajas de variantes que no tocan el borde conservan exactamente la forma de su caja original; las otras 1150 son huevos recortados por el zoom. Antes de entrenar esperábamos recuperar al menos el mAP@[.5:.95] del baseline y, si la variedad ayudaba a generalizar, superarlo. **Resultado: lo supera en los dos modelos, en val y en test** (diapositiva 16).
 
 - *¿Entonces la aumentación no sirve?* Sirve si conserva las etiquetas. Lo que no sirve es aplicar transformaciones geométricas sin recalcular bien las cajas. Por eso aug_v3 solo usa transformaciones que las conservan.
 - *¿Por qué no recalcular bien la caja en lugar de quitar la rotación?* Haría falta el contorno del huevo, y solo tenemos la caja. Se podría aproximar con la elipse inscrita, pero quitarla es la prueba más limpia de la hipótesis.
 
 ---
 
-## Diapositiva 16 · Copy-Paste: crear escenas nuevas con huevos reales (0:35)
+## Diapositiva 16 · aug_v3: con cajas exactas, la aumentación sí mejora (0:40)
+
+**Mensaje:** al quitar las transformaciones que estropean las cajas, la aumentación mejora a los dos modelos en val y en test, y el ensemble con aug_v3 es el mejor sistema hasta ahora.
+
+**Qué decir:**
+> Con la hipótesis confirmada, la corrección era directa: aug_v3 es aug_v1 sin rotación libre y con el zoom solo de acercamiento, de forma que todas las cajas siguen ajustadas al huevo. Todo lo demás es igual: mismas probabilidades, semilla y cuatro imágenes por original. La tabla muestra la evolución: aug_v1 y aug_v2 bajaban el mAP, y aug_v3 lo sube en los dos modelos, en validación y en test, y también en el ensemble, en la última fila. En test, Faster pasa de 0,623 a 0,640 y YOLO de 0,537 a 0,563, y en los dos casos el intervalo de confianza del 95 % no incluye el cero. Además, la mejora viene de donde predecía la hipótesis: el error de localización de Faster vuelve a 0,049, como el baseline, cuando con aug_v2 se había duplicado. Y como el ensemble combina los dos modelos, también mejora: 0,655 en test, el mejor resultado que tenemos. La lección: la aumentación ayuda, pero solo si las etiquetas siguen siendo correctas.
+
+**Versión corta:** sin rotación las cajas siguen exactas y la aumentación mejora: Faster +0,017 y YOLO +0,026 en test, con intervalos que no incluyen el cero; ensemble 0,655.
+
+**Qué se hizo exactamente:**
+- **Configuración:** `configs/augmentation_v3.json` (`box-preserving-v3`): volteos horizontal y vertical (50 %), escala 1,0× a 1,2× (50 %), brillo y contraste 0,8× a 1,2× (50 %) y desenfoque gaussiano (25 %); rotación, cizalla, perspectiva y deformación elástica desactivadas. Semilla 42 y ×4: 4628 imágenes y 12 044 objetos. Mismos hiperparámetros que el baseline.
+- **Entrenamiento:** en una GPU local con `notebooks/09_pc_aug_v3_training.ipynb`, que entrena, evalúa val y test y guarda las predicciones para el ensemble. Mejor época: Faster 17 de 20 y YOLO 37 (early stopping en la 57).
+- **Resultados completos** (mAP@[.5:.95] · mAP@0.5 · mAP@0.75):
+
+  | | val | test |
+  |---|---|---|
+  | Faster baseline | 0,663 · 0,809 · 0,791 | 0,623 · 0,784 · 0,745 |
+  | Faster `aug_v2` | 0,623 · 0,809 · 0,753 | 0,584 · 0,782 · 0,696 |
+  | Faster `aug_v3` | **0,682 · 0,830 · 0,811** | **0,640 · 0,797 · 0,765** |
+  | YOLO baseline | 0,613 · 0,764 · 0,722 | 0,537 · 0,683 · 0,638 |
+  | YOLO `aug_v2` | 0,571 · 0,737 · 0,681 | 0,508 · 0,679 · 0,592 |
+  | YOLO `aug_v3` | **0,650 · 0,797 · 0,763** | **0,563 · 0,715 · 0,677** |
+
+  El val de YOLO es el de la mejor época (`best_validation.json`), como en la diapositiva 14.
+- **Intervalos de confianza** (bootstrap pareado por imágenes, 300 remuestreos, `parasite_detection.evaluation.paired_bootstrap`), diferencia de mAP@[.5:.95]:
+  - Test, `aug_v3` − baseline: Faster [+0,001; +0,034], YOLO [+0,005; +0,049].
+  - Test, `aug_v3` − `aug_v2`: Faster [+0,035; +0,077], YOLO [+0,026; +0,078].
+  - Val, `aug_v3` − baseline: Faster [−0,007; +0,040], YOLO [−0,002; +0,075]. Val tiene solo 215 imágenes, así que el intervalo incluye el cero; la prueba fuerte es test.
+- **Error de localización** (TIDE a IoU 0,75, test; baseline → `aug_v2` → `aug_v3`): Faster 0,047 → 0,103 → 0,049; YOLO 0,064 → 0,112 → 0,048. Clasificación: Faster 0,084 → 0,076 → 0,070; YOLO 0,103 → 0,111 → 0,109.
+- **AP por tamaño en test** (Faster baseline → `aug_v3`): medium 0,428 → 0,452 y large 0,691 → 0,712. YOLO: medium 0,286 → 0,349 y large 0,616 → 0,639. El small (36 objetos) no es fiable.
+- **Ensemble** (`scripts/evaluation/evaluate_ensemble.py --member fasterrcnn_v2:aug_v3 --member yolov10s:aug_v3 --name faster_yolo_aug_v3`): test 0,655 (fijo, peso de YOLO 1,0) frente a 0,635 del ensemble baseline; frente a Faster `aug_v3`, IC 95 % [+0,001; +0,031]. Ponderar por tipo de imagen da 0,658 (IC frente al fijo [0,000; +0,006]): sigue sin aportar de forma clara.
+- Métricas en `results/metrics/{fasterrcnn_v2,yolov10s}/aug_v3/` y `results/metrics/ensemble/faster_yolo_aug_v3/`.
+
+**Preguntas posibles:**
+- *¿+0,017 no es poco?* Es un +3 % relativo en Faster y un +5 % en YOLO, el triple del ruido entre entrenamientos idénticos (≈ 0,006), y el intervalo de confianza en test no incluye el cero. En detección, ganancias de 1 a 3 puntos de AP son habituales para una técnica nueva.
+- *¿Por qué mejora más YOLO?* YOLO partía más abajo y, entrenado sin aumentos, tiene más margen; además se queda con un error de localización incluso menor que el de su baseline (0,048 frente a 0,064).
+- *¿Es seguro que la mejora no es casualidad de una semilla?* Es un único entrenamiento por configuración. El intervalo de confianza recoge la variabilidad de las imágenes de test, no la del entrenamiento; por eso lo comparamos también con el ruido entre entrenamientos idénticos.
+- *¿Y aug_v1 en test?* Está pendiente de evaluar; en val ya quedaba por debajo del baseline.
+
+---
+
+## Diapositiva 17 · Copy-Paste: crear escenas nuevas con huevos reales (0:35)
 
 **Lucas. Mensaje:** cambiar también la posición y el contexto de los huevos, usando recortes reales del train.
 
@@ -553,7 +615,7 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 
 ---
 
-## Diapositiva 17 · Copy-Paste v2: limpiar fondos y ajustar el pegado (0:35)
+## Diapositiva 18 · Copy-Paste v2: limpiar fondos y ajustar el pegado (0:35)
 
 **Lucas. Mensaje:** intentar composiciones más coherentes, con fondos revisados y tamaño y detalle ajustados.
 
@@ -573,7 +635,7 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 
 ---
 
-## Diapositiva 18 · Copy-Paste v1 mejora; v2 pierde la ventaja (0:30)
+## Diapositiva 19 · Copy-Paste v1 mejora; v2 pierde la ventaja (0:30)
 
 **Lucas. Mensaje:** v1 mejora ambos detectores; una composición más elaborada y más imágenes no garantizan mejora.
 
@@ -594,7 +656,7 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 
 ---
 
-## Diapositiva 19 · ¿Aporta el ensemble después de Copy-Paste? (0:30)
+## Diapositiva 20 · ¿Aporta el ensemble después de Copy-Paste? (0:30)
 
 **Lucas. Mensaje:** combinar los dos detectores aporta una ganancia pequeña sobre Faster v1; hay que mirar también el intervalo.
 
@@ -617,17 +679,17 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 
 ---
 
-## Diapositiva 20 · Comparación final de todas las estrategias (0:45)
+## Diapositiva 21 · Comparación final de todas las estrategias (0:45)
 
 **Mensaje:** comparar el estudio completo, distinguiendo los test medidos de las estimaciones provisionales de Aug v1.
 
 **Qué decir:**
-> Aquí comparamos los dos detectores y los ensembles para cada variante. Copy-Paste v1 obtiene los mejores valores medidos y llega a 0,6456 con el ensemble por tipo. Faster obtiene más mAP y YOLO es unas doce veces más rápido en la comparación de CPU. Aug v2 y Copy-Paste v2 quedan por debajo de v1. La fila de Aug v1 marcada con asterisco es provisional: todavía no tenemos su test. Hemos trasladado la caída observada en validación al test del baseline y, para sus ensembles, añadido una ganancia orientativa de las otras variantes. Estas cifras no son resultados medidos.
+> Aquí comparamos los dos detectores y los ensembles para cada variante. Aug v3 y Copy-Paste v1 mejoran ambos detectores. El mejor mAP observado es 0,6577, con Aug v3 y el ensemble por tipo. Faster obtiene más mAP y YOLO es unas doce veces más rápido en la comparación de CPU. Aug v2 y Copy-Paste v2 quedan por debajo de esas dos variantes. La fila de Aug v1 marcada con asterisco es provisional: todavía no tenemos su test. Hemos trasladado la caída observada en validación al test del baseline y, para sus ensembles, añadido una ganancia orientativa de las otras variantes. Estas cifras no son resultados medidos.
 
-**Versión corta:** Copy-Paste v1 da el mayor mAP observado; el ensemble añade poco. Aug v1 está estimado y falta medirlo.
+**Versión corta:** Aug v3 y Copy-Paste v1 mejoran los baselines; Aug v3 con ensemble por tipo llega a 0,6577. Aug v1 está estimado y falta medirlo.
 
 **Qué se hizo exactamente:**
-- Test medidos: `test_metrics.json` de ambos detectores y de los ensembles fijo y por tipo para baseline, Aug v2 y Copy-Paste v1/v2.
+- Test medidos: `test_metrics.json` de ambos detectores y de los ensembles fijo y por tipo para baseline, Aug v2, Aug v3 y Copy-Paste v1/v2.
 - Estimación de Faster Aug v1: 0,623020 + (0,641211 − 0,663314) = 0,600918, mostrado como **0,6009**.
 - Estimación de YOLO Aug v1: 0,537137 + (0,589980 − 0,613100) = 0,514017, mostrado como **0,5140**. Se usan los mejores registros de validación de los historiales de cada modelo para mantener la misma fuente.
 - Ensembles Aug v1: se suma a la estimación de Faster la ganancia mediana de cada WBF frente a Faster solo en las cuatro variantes con test medido. Fijo: +0,008009; por tipo: +0,008550. Se muestran como **0,6089** (fijo) y **0,6095** (por tipo). El asterisco remite a la nota de estimación; los cuatro decimales unifican el formato de la tabla, sin cuantificar su incertidumbre.
@@ -650,7 +712,7 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 | Train deduplicado | 1157 imágenes (−327) |
 | Casi duplicados (r ≥ 0,90) | 157/411 en test (38 %) y 76/215 en val (35 %) |
 | Tipos de imagen (train) | microscopía 63 %, diapositiva 24 %, collage 10 %, ilustración 3 % (1155 etiquetadas) |
-| Tamaños (train) | 73 % large, 26 % medium, < 1 % small; en test, 36 small |
+| Tamaños (train deduplicado) | 73 % large, 26 % medium, 1 % small; en test, 36 small (3,7 %) |
 | AP en COCO | Faster 46,7 · YOLO 46,3 |
 | Parámetros | Faster 43,3 M · YOLO 8,1 M |
 | Mejor época | Faster 16/20 · YOLO 40 (paró en la 60) |
@@ -663,6 +725,10 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 | Ensemble elegido en val | peso de YOLO 0,75, IoU 0,7, confianza ≥ 0,05; el mismo peso en los dos tipos |
 | Aumentación `aug_v1` | train ×4 (1157 → 4628), 7 de 17 transformaciones, semilla 42 |
 | `aug_v1` en val (mAP@[.5:.95] · mAP@0.5) | Faster 0,641 (−0,022) · 0,808 · YOLO 0,590 (−0,023) · 0,764; test pendiente |
+| `aug_v2` (mAP@[.5:.95] val / test) | Faster 0,623 / 0,584 · YOLO 0,571 / 0,508; ensemble test 0,606 |
+| `aug_v3` (mAP@[.5:.95] val / test) | Faster 0,682 / 0,640 · YOLO 0,650 / 0,563; ensemble test 0,655 (fijo) / 0,658 (por tipo, mayor valor observado) |
+| `aug_v3` − baseline en test (IC 95 %) | Faster +0,017 [+0,001; +0,034] · YOLO +0,026 [+0,005; +0,049] |
+| Error de localización TIDE@0,75 test (base → v2 → v3) | Faster 0,047 → 0,103 → 0,049 · YOLO 0,064 → 0,112 → 0,048 |
 | Caja generada al rotar frente a la del huevo | IoU mediana 0,60 (80 % < 0,75); ≈ 38 % de los objetos del train aumentado |
 
 ## Glosario rápido
@@ -685,7 +751,7 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 
 ## Cómo actualizar el bloque de Copy-Paste
 
-El `.pptx` es la referencia: las diapositivas 13–15 tienen retoques manuales que no están en el generador original. Para actualizar solo las cuatro de Lucas, se genera un bloque aparte y se añade o reemplaza dentro del PowerPoint existente. Las diapositivas anteriores se conservan.
+El `.pptx` es la referencia: las diapositivas 13–16 tienen retoques manuales que no están en el generador original. Para actualizar solo las cuatro de Lucas, se genera un bloque aparte y se añade o reemplaza dentro del PowerPoint existente. Las diapositivas anteriores se conservan.
 
 Herramientas: `pptxgenjs` y `jszip` para Node; `lxml` para el script de unión. Las dependencias de edición pueden instalarse en un entorno temporal, separado del proyecto.
 
@@ -697,17 +763,17 @@ python docs/presentacion/fuentes/anadir_copy_paste.py docs/presentacion/presenta
 
 Los ejemplos solo se preparan de nuevo si se quieren cambiar; los cinco JPG y su manifiesto están guardados. El generador lee las métricas y los resúmenes de los ensembles desde `results/`. El script de unión reemplaza su bloque anterior, sin duplicarlo.
 
-La comparación global se actualiza aparte, preservando las 19 diapositivas anteriores:
+La comparación global se actualiza aparte, preservando las 20 diapositivas anteriores:
 
 ```bash
 NODE_PATH=<carpeta_temporal>/node_modules node docs/presentacion/fuentes/comparacion_final.js <carpeta_temporal>/comparacion.pptx docs/presentacion/fuentes/comparacion_final_datos.json
 python docs/presentacion/fuentes/anadir_copy_paste.py docs/presentacion/presentacion.pptx <carpeta_temporal>/comparacion.pptx docs/presentacion/presentacion.pptx ppt/comparacion_final/ "4 · Evolución y comparativa"
 ```
 
-El PDF debe exportarse después desde el PowerPoint actualizado o con LibreOffice, usando Cambria y Calibri. El PDF incluido corresponde ahora a las 20 diapositivas del `.pptx`.
+El PDF debe exportarse después desde el PowerPoint actualizado o con LibreOffice, usando Cambria y Calibri. El PDF incluido corresponde ahora a las 21 diapositivas del `.pptx`.
 
 ## Notas para la revisión final
 
-- **Sección 3:** están el ensemble de baselines (11–12), `aug_v1` (13–15) y Copy-Paste v1/v2 con sus ensembles (16–19). Sigue faltando el test de `aug_v1` porque no están sus checkpoints en la copia local, y no se ha añadido un bloque específico de `aug_v2`.
-- **Diapositiva 15:** la tabla de hipótesis de `aug_v1` conserva su estado anterior. Los resultados de Copy-Paste no aíslan esas hipótesis y no permiten marcarlas como comprobadas.
-- **Sección 4:** la diapositiva 20 compara todas las estrategias. Su fila de Aug v1 está estimada: hay que sustituirla por evaluaciones reales cuando estén disponibles. Los ejemplos de Copy-Paste están en las diapositivas 16–17.
+- **Sección 3:** están el ensemble de baselines (11–12), las aumentaciones de Rodrigo (13–16) y Copy-Paste con sus ensembles (17–20). El test de `aug_v1` sigue pendiente porque faltan los checkpoints.
+- **Cambios manuales:** las 16 diapositivas del equipo se conservan desde `origin/main`; no deben regenerarse con el generador antiguo. Los bloques de Copy-Paste y comparación se actualizan aparte.
+- **Sección 4:** la diapositiva 21 compara todas las estrategias, incluidos los nuevos resultados de Aug v3. Aug v1 conserva sus estimaciones provisionales con nota al pie. Los ejemplos de Copy-Paste están en las diapositivas 17–18.

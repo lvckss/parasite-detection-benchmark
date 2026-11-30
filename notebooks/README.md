@@ -32,6 +32,6 @@ Para otro entrenamiento, cambia `run_name` y revisa los datos y parámetros. Los
 
 ## Soporte e históricos
 
-Los lanzadores de PC, Colab y Kaggle y los notebooks originales se conservan en [soporte/](soporte/README.md). `aug_v3` está identificado allí como propuesta sin resultados registrados.
+Los lanzadores de PC, Colab y Kaggle y los notebooks originales se conservan en [soporte/](soporte/README.md). El lanzador de `aug_v3` sigue en soporte, y sus resultados completados y reportes de entrenamiento están en el [índice de métricas](../results/metrics/README.md).
 
 El [índice de métricas](../results/metrics/README.md) distingue los resultados de validación, test y entrenamiento. El [inventario de modelos](../models/README.md) describe los checkpoints disponibles.

@@ -156,6 +156,33 @@
       ]
     },
     {
+      "label": "Aug v3",
+      "run": "aug_v3",
+      "ensemble": "faster_yolo_aug_v3",
+      "values": [
+        {
+          "value": 0.6398525878035833,
+          "estimated": false,
+          "source": "results/metrics/fasterrcnn_v2/aug_v3/test_metrics.json"
+        },
+        {
+          "value": 0.5628055487461688,
+          "estimated": false,
+          "source": "results/metrics/yolov10s/aug_v3/test_metrics.json"
+        },
+        {
+          "value": 0.6549200924231764,
+          "estimated": false,
+          "source": "results/metrics/ensemble/faster_yolo_aug_v3/ensemble_fijo/test_metrics.json"
+        },
+        {
+          "value": 0.657697573056778,
+          "estimated": false,
+          "source": "results/metrics/ensemble/faster_yolo_aug_v3/ensemble_tipo/test_metrics.json"
+        }
+      ]
+    },
+    {
       "label": "Copy-Paste v1",
       "run": "copy_paste_augmentation",
       "ensemble": "faster_yolo_copy_paste_v1",

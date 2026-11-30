@@ -48,6 +48,7 @@ Los detalles de la deduplicación y de los datasets Copy-Paste están en [data/p
 | Baseline | Sin aumentación | [0,6230](results/metrics/fasterrcnn_v2/baseline/test_metrics.json) | [0,5371](results/metrics/yolov10s/baseline/test_metrics.json) |
 | Aug v1 | Aumentación clásica conservadora | Sin test | Sin test |
 | Aug v2 | Todas las transformaciones activadas | [0,5837](results/metrics/fasterrcnn_v2/aug_v2/test_metrics.json) | [0,5075](results/metrics/yolov10s/aug_v2/test_metrics.json) |
+| Aug v3 | Transformaciones que preservan las cajas, sin rotación libre | [0,6399](results/metrics/fasterrcnn_v2/aug_v3/test_metrics.json) | [0,5628](results/metrics/yolov10s/aug_v3/test_metrics.json) |
 | Copy-Paste v1 | Composiciones que conservan los objetos originales del destino | **[0,6401](results/metrics/fasterrcnn_v2/copy_paste_augmentation/test_metrics.json)** | **[0,5615](results/metrics/yolov10s/copy_paste_augmentation/test_metrics.json)** |
 | Copy-Paste v2 | Más composiciones, sobre fondos limpios y con escala ajustada | [0,6257](results/metrics/fasterrcnn_v2/copy_paste_augmentation_v2/test_metrics.json) | [0,5068](results/metrics/yolov10s/copy_paste_augmentation_v2/test_metrics.json) |
 
@@ -57,11 +58,13 @@ El **ensemble de los baselines**, con Weighted Boxes Fusion, obtiene **[0,6346](
 
 Con Copy-Paste v1, el [ensemble fijo](results/metrics/ensemble/faster_yolo_copy_paste_v1/ensemble_fijo/test_metrics.json) obtiene **0,6445** y el [ensemble por tipo](results/metrics/ensemble/faster_yolo_copy_paste_v1/ensemble_tipo/test_metrics.json) **0,6456**. La ganancia del fijo frente a Faster v1 solo es pequeña y su intervalo del 95 % incluye cero. En Copy-Paste v2 ambos ensembles dan **0,6274**. Las [diapositivas](docs/presentacion/presentacion.pptx) y el [guion](docs/presentacion/guion.md) recogen estos experimentos.
 
+Los resultados de Aug v3 incorporados por el equipo dan **0,6549** con el [ensemble fijo](results/metrics/ensemble/faster_yolo_aug_v3/ensemble_fijo/test_metrics.json) y **0,6577** con el [ensemble por tipo](results/metrics/ensemble/faster_yolo_aug_v3/ensemble_tipo/test_metrics.json), el mayor mAP de test observado en el estudio.
+
 ## Qué aprendimos
 
 - **Faster R-CNN obtiene más mAP; YOLO es más rápido.** En la medición común de CPU, los baselines tardan 3.241 y 265 ms por imagen, respectivamente (mediana sobre 50 imágenes, lote 1). [Protocolo y mediciones](results/metrics/latency/test_cpu.json).
-- **La aumentación clásica no mejoró los baselines.** Aug v1 baja en validación y Aug v2 baja en validación y test.
-- **Copy-Paste v1 es la aumentación que mejor funciona en estas ejecuciones.** Mejora el mAP de test en 1,71 puntos para Faster R-CNN y 2,44 para YOLO respecto a sus baselines.
+- **La configuración de la aumentación importa.** Aug v1 baja en validación y Aug v2 baja en validación y test. Aug v3, que preserva las cajas, mejora ambos baselines en test.
+- **Copy-Paste v1 mejora ambos detectores.** Mejora el mAP de test en 1,71 puntos para Faster R-CNN y 2,44 para YOLO respecto a sus baselines.
 - **Copy-Paste v2 queda por debajo de v1.** Más imágenes no bastaron para mejorar. Cambiamos cantidad y composición a la vez, así que no podemos separar el efecto de cada cambio.
 
 Son resultados de ejecuciones con semilla 42. Las diferencias pequeñas deben interpretarse con cautela; también conservamos una [repetición del baseline de Faster R-CNN](results/metrics/fasterrcnn_v2/baseline_rerun_lucas/README.md) con un resultado distinto en validación.

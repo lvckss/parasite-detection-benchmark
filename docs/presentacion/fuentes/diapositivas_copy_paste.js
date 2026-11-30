@@ -37,7 +37,7 @@ pres.defineSlideMaster({ title: "COPY_PASTE", background: { color: C.background1
   { text: { text: "Faster R-CNN v2 frente a YOLOv10-S · parasites-1s07h", options: { x: X, y: 7.05, w: 8, h: 0.28, fontSize: 10, color: C.accent5, margin: 0 } } },
 ] });
 const text = (s, value, options) => s.addText(value, { margin: 0, fontSize: 15, color: C.text1, valign: "top", ...options });
-let slideNumber = 15;
+let slideNumber = 16;
 function slide(title, notes) {
   const s = pres.addSlide({ masterName: "COPY_PASTE" });
   text(s, title, { x: X, y: 0.62, w: CW, h: 0.75, fontFace: "Cambria", fontSize: 30, bold: true, color: C.text2 });
