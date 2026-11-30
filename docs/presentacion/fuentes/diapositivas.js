@@ -415,8 +415,8 @@ const kicker = (s, t, x, y, w) => text(s, t.toUpperCase(), { x, y, w, h: 0.3, fo
 }
 
 // --- sección 3: aumentación de datos (Rodrigo) -------------------------------------------------------
-// configuración en configs/augmentation.json; métricas de las ejecuciones aug_v1 en results/parasites-runs-augmentation-001/
-const AUG_M = "results/parasites-runs-augmentation-001/metrics";
+// configuración en configs/augmentation.json; métricas de las ejecuciones aug_v1 en results/metrics/
+const AUG_M = "results/metrics";
 const histOf = (file) => readCsv(file).map((r) => ({ epoch: +r.epoch, map: +r.map, map50: +r.map50 }));
 const augRuns = {
   faster: { base: histOf(`${M}/fasterrcnn_v2/baseline/training.csv`), aug: histOf(`${AUG_M}/fasterrcnn_v2/aug_v1/training.csv`) },

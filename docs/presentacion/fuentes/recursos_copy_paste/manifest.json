@@ -1,0 +1,73 @@
+{
+  "original.jpg": {
+    "source": "data/preprocessed/parasites-1s07h-dedup/images/train/000949.jpg",
+    "sha256": "6336af39c135414272a583c9e16d16912086e2da0a2edd2e31a9b80b05aec57b",
+    "boxes": [
+      [
+        245.0,
+        130.0,
+        115.0,
+        424.0
+      ]
+    ]
+  },
+  "v1.jpg": {
+    "source": "data/preprocessed/parasites-1s07h-copy-paste/images/train/000949_cp01.png",
+    "sha256": "38084c634baecd175aed1535c0ebeed682b9a4a7d4674e593b6408cbc928fc83",
+    "boxes": [
+      [
+        245.0,
+        130.0,
+        115.0,
+        424.0
+      ],
+      [
+        27,
+        109,
+        205,
+        244
+      ],
+      [
+        392,
+        397,
+        234,
+        195
+      ]
+    ]
+  },
+  "v2.jpg": {
+    "source": "data/preprocessed/parasites-1s07h-copy-paste-clean/images/train/000949_cp01.png",
+    "sha256": "743cb952f32c1d84ed449e1b2fc7a9e9bbff1a154617ec32be2b860528621991",
+    "boxes": [
+      [
+        389,
+        279,
+        227,
+        133
+      ],
+      [
+        11,
+        365,
+        208,
+        196
+      ]
+    ]
+  },
+  "fondo_limpio.jpg": {
+    "source": ".cache/copy-paste/backgrounds/images/000949.png",
+    "sha256": "580f482bed51bc5d1a3b096c2c54600a025ce234fceb351f33e5454ec3756f8b",
+    "boxes": []
+  },
+  "donantes.jpg": {
+    "sources": [
+      {
+        "source": ".cache/copy-paste/donors/cutouts/002535.png",
+        "sha256": "c33453c058bb75db859cd32f4c6cbacbf6b5a255157327dfeb9e23090bd95ec6"
+      },
+      {
+        "source": ".cache/copy-paste/donors/cutouts/001426.png",
+        "sha256": "fe88606423851e92d0b93bf37cec71c839d8729b0072a53dfc2f091d8b560981"
+      }
+    ]
+  }
+}

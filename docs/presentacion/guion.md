@@ -1,6 +1,6 @@
-# Guion de la presentación · Secciones 1, 2 y 3 (ensemble y aumentación)
+# Guion de la presentación · Dataset, baselines y mejoras
 
-Diapositivas: [`presentacion.pptx`](presentacion.pptx) (editable) y [`presentacion.pdf`](presentacion.pdf) (formato de entrega). Este guion cubre las secciones **1. Descripción del dataset y modelos** y **2. Metodología y resultados del baseline** del guion de la práctica y, de la sección **3. Estrategias de mejora**, las diapositivas del ensemble (Alejandro) y de la aumentación `aug_v1` (Rodrigo). Faltan las de copy-paste (Lucas), las siguientes variantes de aumentación y la sección 4 (evolución y comparativa).
+Diapositivas: [`presentacion.pptx`](presentacion.pptx) (editable) y [`presentacion.pdf`](presentacion.pdf) (formato de entrega). Este guion cubre las secciones **1. Descripción del dataset y modelos** y **2. Metodología y resultados del baseline** del guion de la práctica y, de la sección **3. Estrategias de mejora**, las diapositivas del ensemble (Alejandro), de la aumentación `aug_v1` (Rodrigo) y de Copy-Paste v1/v2 con sus ensembles (Lucas). El bloque de Lucas ocupa las diapositivas 16–19 y la comparación global cierra en la 20. Aug v1 aparece en ese cierre con estimaciones provisionales basadas en validación, diferenciadas de los test medidos. No se han añadido diapositivas específicas de `aug_v2`.
 
 Para cada diapositiva hay cinco partes:
 
@@ -25,9 +25,9 @@ Las mejoras pesan más en la nota (30 %) que la metodología y el baseline (15 %
 | Portada | 1 | 0:10 |
 | 1. Dataset y modelos | 2–5 | 2:15 |
 | 2. Metodología y baseline | 6–10 | 2:30 |
-| 3. Estrategias de mejora | 11–12 (ensemble), 13–15 (aumentación); falta B | ≈ 4:30 (ensemble 1:20, aumentación 2:05) |
-| 4. Evolución y comparativa | por hacer | ≈ 2:45 |
-| **Total** | | **≈ 12:15** (hay que recortar unos 30 s) |
+| 3. Estrategias de mejora | 11–12 (ensemble), 13–15 (aumentación), 16–19 (Copy-Paste) | 5:35 (1:20 + 2:05 + 2:10) |
+| 4. Evolución y comparativa | 20 | 0:45 |
+| **Total** | | **≈ 11:15** |
 
 Si vamos justos, la diapositiva 7 (curvas de entrenamiento) puede pasar a un anexo después de las conclusiones: ahorra 25 s y sigue disponible si preguntan por el sobreajuste.
 
@@ -462,7 +462,7 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 **Versión corta:** en val, mAP@0.5 igual (0,809 → 0,808 y 0,764 → 0,764) y mAP@[.5:.95] −0,022 en Faster y −0,023 en YOLO. Test pendiente.
 
 **Qué se hizo exactamente:**
-- **Métricas** de validación por época (`training.csv` de cada ejecución, COCOeval con pycocotools). Baseline en `results/metrics/<modelo>/baseline/` y `aug_v1` en `results/parasites-runs-augmentation-001/metrics/<modelo>/aug_v1/`:
+- **Métricas** de validación por época (`training.csv` de cada ejecución, COCOeval con pycocotools). Baseline en `results/metrics/<modelo>/baseline/` y `aug_v1` en `results/metrics/<modelo>/aug_v1/`:
 
   | Modelo | val mAP@[.5:.95] | val mAP@0.5 | Mejor época (baseline · aug_v1) |
   |---|---|---|---|
@@ -532,6 +532,115 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 
 ---
 
+## Diapositiva 16 · Copy-Paste: crear escenas nuevas con huevos reales (0:35)
+
+**Lucas. Mensaje:** cambiar también la posición y el contexto de los huevos, usando recortes reales del train.
+
+**Qué decir:**
+> La hipótesis era que podíamos aportar más variedad creando escenas nuevas. Segmentamos huevos con SAM 2.1 y revisamos los recortes a mano: quedaron 207 donantes. Elegimos 273 imágenes de microscopía del train y pegamos hasta dos recortes por composición, con giros, escala y ajuste de color y bordes. Conservamos los huevos originales y añadimos las cajas de los nuevos. Conseguimos 1.293 composiciones, así que train pasó de 1.157 a 2.450 imágenes. Val y test se mantuvieron intactos.
+
+**Versión corta:** recortes reales revisados y nuevos contextos: 1.293 composiciones añadidas al train.
+
+**Qué se hizo exactamente:**
+- Configuración: `configs/copy_paste.json`. Resumen verificado: `results/copy-paste/dataset.json`.
+- Cinco intentos por destino, hasta dos recortes por composición, giros entre 0 y 360°, ajuste local de color y Poisson. Se omitieron 72 intentos sin colocación válida.
+- En las composiciones v1 se etiquetan tanto los objetos originales como los pegados. El dataset tiene 7.802 anotaciones de train.
+- Los recortes mostrados son los que realmente se pegaron en el ejemplo. Las procedencias están en `fuentes/recursos_copy_paste/manifest.json`.
+
+**Preguntas posibles:**
+- *¿SAM aporta imágenes externas al train?* SAM es el modelo de segmentación preentrenado; los recortes proceden únicamente de imágenes de train.
+- *¿Por qué revisión manual?* Para descartar máscaras que incluyeran fondo, partes cortadas u objetos equivocados antes de multiplicarlas en las composiciones.
+
+---
+
+## Diapositiva 17 · Copy-Paste v2: limpiar fondos y ajustar el pegado (0:35)
+
+**Lucas. Mensaje:** intentar composiciones más coherentes, con fondos revisados y tamaño y detalle ajustados.
+
+**Qué decir:**
+> En la segunda versión intentamos mejorar el pegado. Borramos los huevos anotados con Big-LaMa y revisamos los fondos: quedaron 247 válidos. Pegamos los mismos donantes, conservando las clases del destino y usando las cajas originales como referencia de escala, con una variación del diez por ciento. También ajustamos el detalle para evitar recortes demasiado nítidos. Generamos diez variantes por fondo: 2.470 composiciones y 3.627 imágenes de train en total. Cambiamos cantidad y composición a la vez, así que no podemos estudiar sus efectos por separado.
+
+**Versión corta:** fondos limpiados y revisados, escala por clase y detalle ajustado; train aumenta a 3.627 imágenes.
+
+**Qué se hizo exactamente:**
+- Configuración: `configs/copy_paste_clean.json`. Verificación: `results/copy-paste/clean_dataset.json`.
+- Se conservan los 207 donantes revisados y las 1.157 imágenes originales. En las nuevas composiciones solo se anotan los objetos pegados; los borrados sirven de referencia, no de etiquetas.
+- Hay 4.887 recortes pegados y 7.902 anotaciones totales de train. Val y test se conservaron byte a byte.
+
+**Preguntas posibles:**
+- *¿Se usa SAM para limpiar los fondos?* En la versión final de limpieza se usa Big-LaMa con máscaras basadas en las cajas; SAM se usó para los recortes donantes.
+- *¿v2 es v1 más imágenes?* Conserva los originales y el banco de donantes, pero las composiciones son distintas: fondos limpiados y otras reglas de clase, escala y detalle.
+
+---
+
+## Diapositiva 18 · Copy-Paste v1 mejora; v2 pierde la ventaja (0:30)
+
+**Lucas. Mensaje:** v1 mejora ambos detectores; una composición más elaborada y más imágenes no garantizan mejora.
+
+**Qué decir:**
+> Evaluamos los mejores checkpoints sobre las mismas 411 imágenes de test. Con v1, Faster pasa de 0,6230 a 0,6401 y YOLO de 0,5371 a 0,5615: ganancias de 1,71 y 2,44 puntos de mAP. La v2 queda en 0,6257 y 0,5068. Faster apenas cambia respecto al baseline y YOLO empeora. No podemos atribuirlo solo a la cantidad o solo al fondo limpio porque cambiamos varias cosas a la vez.
+
+**Versión corta:** v1 ayuda a ambos; v2 pierde esa mejora pese a tener más composiciones.
+
+**Qué se hizo exactamente:**
+- Archivos `test_metrics.json` de `results/metrics/{fasterrcnn_v2,yolov10s}/{baseline,copy_paste_augmentation,copy_paste_augmentation_v2}/`.
+- Métrica: COCO mAP@[.5:.95], escala 0–1. Checkpoint seleccionado en validación; test no se usa para ajustar parámetros.
+- Los cuatro test de Copy-Paste se evaluaron en una RTX 3080; sus tiempos no se comparan con las mediciones de CPU del baseline.
+- Son ejecuciones con semilla 42, no medias de varias semillas.
+
+**Preguntas posibles:**
+- *¿Por qué v2 empeora?* Tenemos hipótesis sobre el contexto y el aspecto de las composiciones, pero no una ablación que aísle cada cambio. El resultado permite describir la caída, no demostrar su causa.
+- *¿Hacen falta más imágenes?* Esta prueba no demuestra que aumentar la cantidad por sí sola ayude; aquí también cambió cómo se generaban.
+
+---
+
+## Diapositiva 19 · ¿Aporta el ensemble después de Copy-Paste? (0:30)
+
+**Lucas. Mensaje:** combinar los dos detectores aporta una ganancia pequeña sobre Faster v1; hay que mirar también el intervalo.
+
+**Qué decir:**
+> Para cada versión combinamos Faster y YOLO con el mismo protocolo de WBF del baseline. No los reentrenamos: elegimos pesos, IoU y confianza mínima en val y después medimos test. En v1, Faster solo da 0,6401, el ensemble fijo 0,6445 y el de tipo 0,6456. La ganancia del fijo es pequeña y su intervalo frente a Faster v1 incluye cero. En v2 los dos ensembles dan 0,6274. El mejor valor puntual de esta comparación lo obtiene Copy-Paste v1 con el ensemble por tipo.
+
+**Versión corta:** v1 + ensemble llega a 0,6456; la mejora de fusionar sobre Faster v1 es pequeña.
+
+**Qué se hizo exactamente:**
+- Miembros: Faster y YOLO entrenados con la misma versión de Copy-Paste. Resultados: `results/metrics/ensemble/faster_yolo_copy_paste_v1/` y `faster_yolo_copy_paste_v2/`.
+- Se mantiene la rejilla del ensemble anterior. Para v1 fijo: peso de YOLO 1, IoU 0,55 y confianza mínima 0,01. Para v1 por tipo: peso de YOLO 0,75 en microscopía y 1 en el resto.
+- Para v2: peso de YOLO 1 en ambos grupos, IoU 0,7 y confianza mínima 0,05. Fijo y por tipo coinciden.
+- IC 95 % del fijo v1 frente a Faster v1: aproximadamente [−0,0065; +0,0200] de mAP, con 200 remuestreos pareados de imágenes y semilla 42.
+- El clasificador de tipo reutiliza los embeddings de DINOv2 y las etiquetas manuales de train. Las etiquetas de val/test no se usan para entrenarlo.
+
+**Preguntas posibles:**
+- *¿Se ha entrenado otra red para el ensemble?* No: se fusionan predicciones ya guardadas y se ajustan los parámetros de WBF en validación.
+- *¿La fusión mejora de forma concluyente a Faster v1?* El intervalo del fijo frente a Faster v1 cruza cero. Hay una mejora puntual, pero esa comparación no demuestra una ventaja clara.
+- *¿Habéis elegido los pesos mirando test?* No. `val_grid.csv` conserva la búsqueda en val y `summary.json` registra la elección y los resultados finales.
+
+---
+
+## Diapositiva 20 · Comparación final de todas las estrategias (0:45)
+
+**Mensaje:** comparar el estudio completo, distinguiendo los test medidos de las estimaciones provisionales de Aug v1.
+
+**Qué decir:**
+> Aquí comparamos los dos detectores y los ensembles para cada variante. Copy-Paste v1 obtiene los mejores valores medidos y llega a 0,6456 con el ensemble por tipo. Faster obtiene más mAP y YOLO es unas doce veces más rápido en la comparación de CPU. Aug v2 y Copy-Paste v2 quedan por debajo de v1. La fila de Aug v1 marcada con asterisco es provisional: todavía no tenemos su test. Hemos trasladado la caída observada en validación al test del baseline y, para sus ensembles, añadido una ganancia orientativa de las otras variantes. Estas cifras no son resultados medidos.
+
+**Versión corta:** Copy-Paste v1 da el mayor mAP observado; el ensemble añade poco. Aug v1 está estimado y falta medirlo.
+
+**Qué se hizo exactamente:**
+- Test medidos: `test_metrics.json` de ambos detectores y de los ensembles fijo y por tipo para baseline, Aug v2 y Copy-Paste v1/v2.
+- Estimación de Faster Aug v1: 0,623020 + (0,641211 − 0,663314) = 0,600918, mostrado como **0,6009**.
+- Estimación de YOLO Aug v1: 0,537137 + (0,589980 − 0,613100) = 0,514017, mostrado como **0,5140**. Se usan los mejores registros de validación de los historiales de cada modelo para mantener la misma fuente.
+- Ensembles Aug v1: se suma a la estimación de Faster la ganancia mediana de cada WBF frente a Faster solo en las cuatro variantes con test medido. Fijo: +0,008009; por tipo: +0,008550. Se muestran como **0,6089** (fijo) y **0,6095** (por tipo). El asterisco remite a la nota de estimación; los cuatro decimales unifican el formato de la tabla, sin cuantificar su incertidumbre.
+- Es una extrapolación sencilla: supone que el cambio observado en val se traslada a test y que las ganancias de WBF son parecidas. No hay intervalo de predicción ni un ensemble de Aug v1 ajustado o evaluado.
+- Las cifras y sus procedencias se guardan en `fuentes/comparacion_final_datos.json`, con `estimated: true` en las cuatro extrapolaciones. No se añaden métricas de test ficticias a `results/metrics/`.
+
+**Preguntas posibles:**
+- *¿Habéis evaluado Aug v1 en test?* No: faltan los checkpoints. Su fila se identifica como estimación y no se presenta como resultado experimental.
+- *¿El ensemble de Aug v1 también se deduce de validación?* No directamente: solo los detectores se extrapolan a partir de val. Para el ensemble usamos las ganancias de WBF observadas en otras variantes; es una estimación aún más indirecta.
+- *¿Podemos dar por seguro el orden final?* El orden descrito corresponde a las evaluaciones completadas. Las estimaciones de Aug v1 no permiten asegurar dónde quedará cuando se mida.
+
+---
+
 ## Chuleta de cifras
 
 | Dato | Valor |
@@ -574,22 +683,31 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 - **DINOv2**: modelo de visión autosupervisado de Meta; usamos sus embeddings como descriptor de cada imagen.
 - **Fuga de datos**: que la evaluación contenga datos vistos en el entrenamiento; infla las métricas.
 
-## Cómo regenerar las diapositivas
+## Cómo actualizar el bloque de Copy-Paste
 
-Las diapositivas se generan con código para que las cifras salgan de `results/` y se puedan actualizar. Desde la raíz del repo y con el entorno activado:
+El `.pptx` es la referencia: las diapositivas 13–15 tienen retoques manuales que no están en el generador original. Para actualizar solo las cuatro de Lucas, se genera un bloque aparte y se añade o reemplaza dentro del PowerPoint existente. Las diapositivas anteriores se conservan.
+
+Herramientas: `pptxgenjs` y `jszip` para Node; `lxml` para el script de unión. Las dependencias de edición pueden instalarse en un entorno temporal, separado del proyecto.
 
 ```bash
-python docs/presentacion/fuentes/generar_recursos.py <carpeta_temporal>/img
-# pptxgenjs instalado en una carpeta temporal (npm install pptxgenjs), no en el repo
-NODE_PATH=<carpeta_temporal>/node_modules node docs/presentacion/fuentes/diapositivas.js <carpeta_temporal>/img docs/presentacion/presentacion.pptx "$(pwd)/docs/presentacion/fuentes/aplicar_tema.js"
+python docs/presentacion/fuentes/recursos_copy_paste.py docs/presentacion/fuentes/recursos_copy_paste
+NODE_PATH=<carpeta_temporal>/node_modules node docs/presentacion/fuentes/diapositivas_copy_paste.js <carpeta_temporal>/copy_paste.pptx
+python docs/presentacion/fuentes/anadir_copy_paste.py docs/presentacion/presentacion.pptx <carpeta_temporal>/copy_paste.pptx docs/presentacion/presentacion.pptx
 ```
 
-El tercer argumento aplica la paleta y las fuentes del tema (`aplicar_tema.js`); sin él, PowerPoint muestra los colores de Office.
+Los ejemplos solo se preparan de nuevo si se quieren cambiar; los cinco JPG y su manifiesto están guardados. El generador lee las métricas y los resúmenes de los ensembles desde `results/`. El script de unión reemplaza su bloque anterior, sin duplicarlo.
 
-El PDF se exporta desde PowerPoint («Guardar como PDF»). Si alguien edita el `.pptx` a mano, el `.pptx` pasa a ser la referencia y hay que avisar antes de regenerarlo.
+La comparación global se actualiza aparte, preservando las 19 diapositivas anteriores:
 
-## Pendiente para las secciones 3 y 4
+```bash
+NODE_PATH=<carpeta_temporal>/node_modules node docs/presentacion/fuentes/comparacion_final.js <carpeta_temporal>/comparacion.pptx docs/presentacion/fuentes/comparacion_final_datos.json
+python docs/presentacion/fuentes/anadir_copy_paste.py docs/presentacion/presentacion.pptx <carpeta_temporal>/comparacion.pptx docs/presentacion/presentacion.pptx ppt/comparacion_final/ "4 · Evolución y comparativa"
+```
 
-- **Sección 3:** el ensemble (diapositivas 11 y 12) y la aumentación `aug_v1` (13 a 15) ya están. Faltan B (copy-paste, Lucas), el test de `aug_v1`, las siguientes variantes de aumentación y actualizar la columna «Estado» de la diapositiva 15 con cada resultado.
-- **Diapositivas 13 a 15 solo están en el `.pptx`:** se terminaron a mano en PowerPoint (imágenes de ejemplo, «mAP@[50:95]» en el título y los gráficos de la 14, etiqueta de sección, «early stopping» y la tabla de hipótesis de la 15) y no están en `diapositivas.js`. Regenerar la presentación desde el código las borraría: avisar antes.
-- **Sección 4:** tabla y gráfico del baseline frente a cada mejora (mAP@0.5, mAP@[.5:.95] y latencia), ejemplos visuales de aciertos y fallos (ya hay figuras en `results/figures/<modelo>/baseline/examples_*.jpg`) y el sistema final combinado.
+El PDF debe exportarse después desde el PowerPoint actualizado o con LibreOffice, usando Cambria y Calibri. El PDF incluido corresponde ahora a las 20 diapositivas del `.pptx`.
+
+## Notas para la revisión final
+
+- **Sección 3:** están el ensemble de baselines (11–12), `aug_v1` (13–15) y Copy-Paste v1/v2 con sus ensembles (16–19). Sigue faltando el test de `aug_v1` porque no están sus checkpoints en la copia local, y no se ha añadido un bloque específico de `aug_v2`.
+- **Diapositiva 15:** la tabla de hipótesis de `aug_v1` conserva su estado anterior. Los resultados de Copy-Paste no aíslan esas hipótesis y no permiten marcarlas como comprobadas.
+- **Sección 4:** la diapositiva 20 compara todas las estrategias. Su fila de Aug v1 está estimada: hay que sustituirla por evaluaciones reales cuando estén disponibles. Los ejemplos de Copy-Paste están en las diapositivas 16–17.

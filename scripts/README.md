@@ -71,6 +71,18 @@ Exporta `augmentation_sankey.svg`, `augmentation_sankey.png` (16:9) y los flujos
 
 El flujo es **tipo visual de origen → familia de augmentación**. Cada variante generada se cuenta una vez: geometría y apariencia, solo geometría, solo apariencia o sin transformaciones seleccionadas. Los originales conservados y val/test quedan fuera del gráfico. La columna de origen cuenta variantes, no imágenes originales; las etiquetas ausentes aparecen como «Sin clasificar». El dataset aumentado predeterminado procede del train convertido, no del deduplicado. Vuelve a ejecutar el comando para reflejar nuevas etiquetas o un dataset aumentado distinto.
 
+## Mosaicos para comparar el tamaño de los datasets
+
+```bash
+python scripts/evaluation/create_dataset_mosaics.py
+```
+
+Genera cuatro JPG en `results/figures/dataset_mosaics/`, con una imagen de train por celda de 64 × 64 píxeles: baseline deduplicado, aumentación normal, Copy-Paste v1 y Copy-Paste v2 (carpeta `copy-paste-clean`). Aumentan las filas y columnas según el número real de imágenes. La aumentación local se filtra a los originales del baseline y sus variantes, ya que también contiene imágenes del train sin deduplicar. No modifica los datasets ni incluye val/test.
+
+Exporta además `comparacion_misma_escala.png` con los cuatro mosaicos a una escala común y `manifest.json` con procedencias, recuentos y dimensiones. Los JPG individuales no llevan títulos ni márgenes; las celdas sobrantes al final quedan vacías. Admite `--cell-size`, `--seed` y `--output-dir`. Al insertar los mosaicos en una presentación, conserva la misma escala para mantener la comparación de tamaños.
+
+Con `--combined` genera `baseline_vs_all_augmentations.png`, que compara el baseline con la unión de las tres aumentaciones a la misma escala. Los originales compartidos se cuentan una sola vez; se añaden las variantes de aumentación normal, Copy-Paste v1 y Copy-Paste v2. Guarda también el mosaico combinado a resolución completa en `all_augmentations.jpg` y los recuentos en `manifest_combined.json`. Es una visualización del conjunto reunido, no un nuevo dataset ni un experimento entrenado.
+
 ## Selección de imágenes destino para Copy-Paste
 
 [`labeling/select_copy_paste_backgrounds.py`](labeling/select_copy_paste_backgrounds.py) abre un visor local para elegir imágenes destino para el aumento con SAM. Solo incluye imágenes de `annotations/instances_train.json` del dataset deduplicado que tengan la etiqueta manual `microscopy` en `results/visual-labels/train_dedup_labels.json`. Las imágenes pendientes de clasificación no entran en la selección.
@@ -206,7 +218,7 @@ El checkpoint guarda el estado del scheduler. Al reanudar con el mismo número d
 
 `val_loss` se calcula en una pasada adicional por validación, en FP32 y con las estadísticas de BatchNorm congeladas. Las épocas anteriores a esta incorporación tendrán esa columna vacía cuando se reanude una ejecución.
 
-Para entrenar desde Jupyter, abre [`03_faster_rcnn_training.ipynb`](../notebooks/03_faster_rcnn_training.ipynb) con el kernel **VISION P5**. Pon la ruta de tu dataset en la celda **Datos**, ajusta los parámetros y ejecuta la celda de entrenamiento.
+Desde Jupyter, abre [el notebook de baseline](../notebooks/entrenamiento/01_baseline.ipynb) con el kernel **VISION P5** y consulta la sección Faster R-CNN. Los [cinco notebooks de entrenamiento](../notebooks/README.md) definen la configuración y muestran el informe si ese `run_name` ya existe. Para una ejecución nueva, usa otro nombre y revisa los datos y parámetros; se entrenará con el dashboard LIVE.
 
 `model` queda con los pesos de la época con mayor mAP de validación y `history` contiene las métricas por época. Para recuperar ese modelo en otra sesión, usa `load_trained_model`. Cuando termines de ajustar el entrenamiento, puedes medir el modelo final en test:
 
@@ -271,7 +283,7 @@ python scripts/training/train_yolo.py \
 
 Ultralytics recupera optimizador, scaler y EMA. Al finalizar normalmente, el motor retira el optimizador de los checkpoints: esos archivos sirven para inferencia, pero no para reanudar esta misma ejecución. Para otro experimento, usa un nuevo `run_name`. Los antiguos `.pth` se pueden leer con `load_trained_model` para evaluar sus pesos, pero no reanudar con el nuevo motor.
 
-Desde [`05_yolov10s_training.ipynb`](../notebooks/05_yolov10s_training.ipynb), reinicia el kernel para cargar el módulo actualizado:
+Desde la sección YOLOv10-S de [los notebooks de entrenamiento](../notebooks/README.md), reinicia el kernel si necesitas cargar cambios del módulo. El siguiente ejemplo inicia un entrenamiento nuevo; la consulta de los dashboards guardados no lo necesita:
 
 ```python
 from parasite_detection.yolo import TrainConfig, train_model
@@ -301,6 +313,19 @@ python scripts/evaluation/evaluate_yolo.py --split test
 ```
 
 Las predicciones salen de `CocoValidator`, el mismo letterbox cuadrado y la misma salida one-to-one sin NMS (confianza `0.001`, 100 detecciones) con los que se eligió el checkpoint, así que el mAP de val debe coincidir con `best_validation.json`. La latencia se mide en una pasada aparte con lote 1: preprocesado, red y postprocesado, sin la lectura de la imagen y sin las 3 primeras imágenes. Usa los mismos hilos de CPU que torch por defecto (Ultralytics los limita a 8), para compararla con Faster R-CNN medido en la misma máquina. [`06_yolov10s_test_analysis.ipynb`](../notebooks/06_yolov10s_test_analysis.ipynb) genera las figuras en `results/figures/yolov10s/<run_name>/`.
+
+## Ensembles de Copy-Paste
+
+Se combinan las predicciones de Faster R-CNN y YOLO entrenados con la misma variante. No se reentrenan los detectores: la rejilla de WBF se elige en val y test se evalúa con esos parámetros. Se comparan pesos fijos y pesos según el tipo de imagen, como en el ensemble de los baselines.
+
+```bash
+python scripts/evaluation/evaluate_ensemble.py --name faster_yolo_copy_paste_v1 --member fasterrcnn_v2:copy_paste_augmentation --member yolov10s:copy_paste_augmentation --device cuda --bootstrap 200
+python scripts/evaluation/evaluate_ensemble.py --name faster_yolo_copy_paste_v2 --member fasterrcnn_v2:copy_paste_augmentation_v2 --member yolov10s:copy_paste_augmentation_v2 --device cuda --bootstrap 200
+```
+
+Requiere los archivos `val_predictions.json` y `test_predictions.json` de ambos miembros en sus carpetas de métricas. Los generan los scripts de evaluación de cada detector con `--split val` o `--split test`. `--device` solo afecta a la extracción de embeddings del clasificador de tipo cuando falta su caché; usa `cpu` si no hay GPU.
+
+Cada ensemble guarda `summary.json`, la rejilla de validación, los tipos predichos y las métricas/predicciones de val y test. Los intervalos usan 200 remuestreos pareados de imágenes, con semilla 42. Los resultados existentes están en el [índice de métricas](../results/metrics/README.md).
 
 ## Comparación de latencias
 
