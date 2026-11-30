@@ -7,7 +7,7 @@ por modelo. Las pérdidas no se comparan entre modelos: cada fila tiene su propi
 
     python scripts/evaluation/plot_training_comparison.py \
         --run baseline=results/metrics \
-        --run aug_v1=results/parasites-runs-augmentation-001/metrics
+        --run aug_v1=results/metrics
 """
 
 import argparse

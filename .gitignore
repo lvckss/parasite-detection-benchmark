@@ -14,6 +14,7 @@ data/preprocessed/*
 !data/preprocessed/README.md
 models/*
 !models/.gitkeep
+!models/README.md
 !models/trained/
 models/trained/**
 !models/trained/**/
