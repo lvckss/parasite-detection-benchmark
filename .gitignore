@@ -26,6 +26,9 @@ runs/
 !models/trained/fasterrcnn_v2/baseline/last_checkpoint.pth
 !models/trained/yolov10s/baseline/weights/best.pt
 !models/trained/yolov10s/baseline/weights/last.pt
+# Mejores checkpoints de aug_v1, para poder evaluarlos en test.
+!models/trained/fasterrcnn_v2/aug_v1/best_model.pth
+!models/trained/yolov10s/aug_v1/weights/best.pt
 *.log
 .cache/
 .claude/settings.local.json
