@@ -1,0 +1,91 @@
+variante,iou_thr,skip_thr,peso_2,peso_2_microscopia,peso_2_resto,val_map,val_map50
+solo fasterrcnn_v2:aug_v1,,,,,,0.6411,0.8072
+solo yolov10s:aug_v1,,,,,,0.5901,0.7635
+wbf fasterrcnn_v2:aug_v1,0.5,0.001,,,,0.6411,0.8072
+wbf fasterrcnn_v2:aug_v1,0.5,0.01,,,,0.6411,0.8072
+wbf fasterrcnn_v2:aug_v1,0.5,0.05,,,,0.6411,0.8072
+wbf fasterrcnn_v2:aug_v1,0.55,0.001,,,,0.6411,0.8072
+wbf fasterrcnn_v2:aug_v1,0.55,0.01,,,,0.6411,0.8072
+wbf fasterrcnn_v2:aug_v1,0.55,0.05,,,,0.6411,0.8072
+wbf fasterrcnn_v2:aug_v1,0.6,0.001,,,,0.6411,0.8072
+wbf fasterrcnn_v2:aug_v1,0.6,0.01,,,,0.6411,0.8072
+wbf fasterrcnn_v2:aug_v1,0.6,0.05,,,,0.6411,0.8072
+wbf fasterrcnn_v2:aug_v1,0.7,0.001,,,,0.6411,0.8072
+wbf fasterrcnn_v2:aug_v1,0.7,0.01,,,,0.6411,0.8072
+wbf fasterrcnn_v2:aug_v1,0.7,0.05,,,,0.6411,0.8072
+wbf yolov10s:aug_v1,0.5,0.001,,,,0.5845,0.7556
+wbf yolov10s:aug_v1,0.5,0.01,,,,0.5705,0.7376
+wbf yolov10s:aug_v1,0.5,0.05,,,,0.5564,0.7184
+wbf yolov10s:aug_v1,0.55,0.001,,,,0.5845,0.7556
+wbf yolov10s:aug_v1,0.55,0.01,,,,0.5705,0.7376
+wbf yolov10s:aug_v1,0.55,0.05,,,,0.5564,0.7184
+wbf yolov10s:aug_v1,0.6,0.001,,,,0.5846,0.7553
+wbf yolov10s:aug_v1,0.6,0.01,,,,0.5707,0.7374
+wbf yolov10s:aug_v1,0.6,0.05,,,,0.5563,0.7182
+wbf yolov10s:aug_v1,0.7,0.001,,,,0.5847,0.7554
+wbf yolov10s:aug_v1,0.7,0.01,,,,0.5708,0.7375
+wbf yolov10s:aug_v1,0.7,0.05,,,,0.5566,0.7184
+ensemble fijo,0.5,0.001,0.25,,,0.6328,0.7975
+ensemble fijo,0.5,0.01,0.25,,,0.6457,0.8114
+ensemble fijo,0.5,0.05,0.25,,,0.6549,0.8207
+ensemble fijo,0.55,0.001,0.25,,,0.6332,0.7979
+ensemble fijo,0.55,0.01,0.25,,,0.6457,0.8114
+ensemble fijo,0.55,0.05,0.25,,,0.6549,0.8207
+ensemble fijo,0.6,0.001,0.25,,,0.634,0.798
+ensemble fijo,0.6,0.01,0.25,,,0.6467,0.8115
+ensemble fijo,0.6,0.05,0.25,,,0.6551,0.8203
+ensemble fijo,0.7,0.001,0.25,,,0.6347,0.7989
+ensemble fijo,0.7,0.01,0.25,,,0.6459,0.8107
+ensemble fijo,0.7,0.05,0.25,,,0.6541,0.8191
+ensemble fijo,0.5,0.001,0.5,,,0.6429,0.8091
+ensemble fijo,0.5,0.01,0.5,,,0.653,0.8195
+ensemble fijo,0.5,0.05,0.5,,,0.6621,0.8287
+ensemble fijo,0.55,0.001,0.5,,,0.6431,0.8094
+ensemble fijo,0.55,0.01,0.5,,,0.653,0.8195
+ensemble fijo,0.55,0.05,0.5,,,0.6621,0.8287
+ensemble fijo,0.6,0.001,0.5,,,0.6442,0.8092
+ensemble fijo,0.6,0.01,0.5,,,0.6542,0.8192
+ensemble fijo,0.6,0.05,0.5,,,0.6627,0.8282
+ensemble fijo,0.7,0.001,0.5,,,0.645,0.8096
+ensemble fijo,0.7,0.01,0.5,,,0.6538,0.8181
+ensemble fijo,0.7,0.05,0.5,,,0.6621,0.8269
+ensemble fijo,0.5,0.001,0.75,,,0.6483,0.8181
+ensemble fijo,0.5,0.01,0.75,,,0.653,0.8231
+ensemble fijo,0.5,0.05,0.75,,,0.6597,0.8303
+ensemble fijo,0.55,0.001,0.75,,,0.6483,0.8181
+ensemble fijo,0.55,0.01,0.75,,,0.653,0.8231
+ensemble fijo,0.55,0.05,0.75,,,0.6597,0.8303
+ensemble fijo,0.6,0.001,0.75,,,0.6499,0.8177
+ensemble fijo,0.6,0.01,0.75,,,0.6546,0.8226
+ensemble fijo,0.6,0.05,0.75,,,0.6608,0.8297
+ensemble fijo,0.7,0.001,0.75,,,0.6501,0.8169
+ensemble fijo,0.7,0.01,0.75,,,0.6548,0.8215
+ensemble fijo,0.7,0.05,0.75,,,0.6607,0.8282
+ensemble fijo,0.5,0.001,1.0,,,0.6507,0.8216
+ensemble fijo,0.5,0.01,1.0,,,0.6541,0.8259
+ensemble fijo,0.5,0.05,1.0,,,0.6593,0.8308
+ensemble fijo,0.55,0.001,1.0,,,0.6507,0.8216
+ensemble fijo,0.55,0.01,1.0,,,0.6541,0.8259
+ensemble fijo,0.55,0.05,1.0,,,0.6593,0.8308
+ensemble fijo,0.6,0.001,1.0,,,0.6522,0.8211
+ensemble fijo,0.6,0.01,1.0,,,0.6556,0.8253
+ensemble fijo,0.6,0.05,1.0,,,0.6603,0.8301
+ensemble fijo,0.7,0.001,1.0,,,0.6524,0.8203
+ensemble fijo,0.7,0.01,1.0,,,0.6559,0.8241
+ensemble fijo,0.7,0.05,1.0,,,0.6604,0.8287
+ensemble por tipo,0.6,0.05,,0.25,0.25,0.6551,0.8203
+ensemble por tipo,0.6,0.05,,0.25,0.5,0.6586,0.823
+ensemble por tipo,0.6,0.05,,0.25,0.75,0.6586,0.8238
+ensemble por tipo,0.6,0.05,,0.25,1.0,0.6579,0.8226
+ensemble por tipo,0.6,0.05,,0.5,0.25,0.6539,0.8194
+ensemble por tipo,0.6,0.05,,0.5,0.5,0.6627,0.8282
+ensemble por tipo,0.6,0.05,,0.5,0.75,0.6623,0.8286
+ensemble por tipo,0.6,0.05,,0.5,1.0,0.6624,0.8282
+ensemble por tipo,0.6,0.05,,0.75,0.25,0.6508,0.8179
+ensemble por tipo,0.6,0.05,,0.75,0.5,0.6587,0.8263
+ensemble por tipo,0.6,0.05,,0.75,0.75,0.6608,0.8297
+ensemble por tipo,0.6,0.05,,0.75,1.0,0.6618,0.83
+ensemble por tipo,0.6,0.05,,1.0,0.25,0.6485,0.8167
+ensemble por tipo,0.6,0.05,,1.0,0.5,0.6576,0.8263
+ensemble por tipo,0.6,0.05,,1.0,0.75,0.6588,0.8288
+ensemble por tipo,0.6,0.05,,1.0,1.0,0.6603,0.8301

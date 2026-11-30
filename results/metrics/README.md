@@ -19,20 +19,20 @@ Las carpetas siguen `results/metrics/<modelo>/<ejecución>/`. Los nombres de las
 
 ## Detectores: resultados disponibles
 
-Los valores son mAP COCO@50:95, en escala 0–1. Cada cifra enlaza con su archivo de origen. «Sin archivo» indica que faltan las métricas de test; en `aug_v1` la evaluación sigue pendiente, aunque sus mejores checkpoints ya están compartidos mediante Git LFS.
+Los valores son mAP COCO@50:95, en escala 0–1. Cada cifra enlaza con su archivo de origen. Los seis experimentos de ambos detectores tienen evaluación de test guardada.
 
 En val se enlaza la evaluación independiente cuando existe, la validación final del checkpoint guardado o la reevaluación con el protocolo de entrenamiento. Estas fuentes se distinguen en la sección de protocolos.
 
 | Modelo | Ejecución e informe | Épocas registradas | Val | Test |
 |---|---|---:|---:|---:|
 | Faster R-CNN v2 | [baseline](fasterrcnn_v2/baseline/report.html) | 20 | [0,6632](fasterrcnn_v2/baseline/val_metrics.json) | [0,6230](fasterrcnn_v2/baseline/test_metrics.json) |
-| Faster R-CNN v2 | [aug_v1](fasterrcnn_v2/aug_v1/report.html) | 20 | [0,6412](fasterrcnn_v2/aug_v1/training.csv) | Sin archivo |
+| Faster R-CNN v2 | [aug_v1](fasterrcnn_v2/aug_v1/report.html) | 20 | [0,6411](fasterrcnn_v2/aug_v1/val_metrics.json) | [0,6177](fasterrcnn_v2/aug_v1/test_metrics.json) |
 | Faster R-CNN v2 | [aug_v2](fasterrcnn_v2/aug_v2/report.html) | 20 | [0,6234](fasterrcnn_v2/aug_v2/val_metrics.json) | [0,5837](fasterrcnn_v2/aug_v2/test_metrics.json) |
 | Faster R-CNN v2 | [aug_v3](fasterrcnn_v2/aug_v3/report.html) | 20 | [0,6822](fasterrcnn_v2/aug_v3/val_metrics.json) | [0,6399](fasterrcnn_v2/aug_v3/test_metrics.json) |
 | Faster R-CNN v2 | [copy_paste_augmentation](fasterrcnn_v2/copy_paste_augmentation/report.html) | 20 | [0,6702](fasterrcnn_v2/copy_paste_augmentation/val_metrics.json) | [0,6401](fasterrcnn_v2/copy_paste_augmentation/test_metrics.json) |
 | Faster R-CNN v2 | [copy_paste_augmentation_v2](fasterrcnn_v2/copy_paste_augmentation_v2/report.html) | 20 | [0,6462](fasterrcnn_v2/copy_paste_augmentation_v2/val_metrics.json) | [0,6257](fasterrcnn_v2/copy_paste_augmentation_v2/test_metrics.json) |
 | YOLOv10-S | [baseline](yolov10s/baseline/report.html) | 60 | [0,6120](yolov10s/baseline/val_metrics.json) | [0,5371](yolov10s/baseline/test_metrics.json) |
-| YOLOv10-S | [aug_v1](yolov10s/aug_v1/report.html) | 50 | [0,5903](yolov10s/aug_v1/best_validation.json) | Sin archivo |
+| YOLOv10-S | [aug_v1](yolov10s/aug_v1/report.html) | 50 | [0,5901](yolov10s/aug_v1/val_metrics.json) | [0,5243](yolov10s/aug_v1/test_metrics.json) |
 | YOLOv10-S | [aug_v2](yolov10s/aug_v2/report.html) | 86 | [0,5710](yolov10s/aug_v2/val_metrics.json) | [0,5075](yolov10s/aug_v2/test_metrics.json) |
 | YOLOv10-S | [aug_v3](yolov10s/aug_v3/report.html) | 57 | [0,6490](yolov10s/aug_v3/val_metrics.json) | [0,5628](yolov10s/aug_v3/test_metrics.json) |
 | YOLOv10-S | [copy_paste_augmentation](yolov10s/copy_paste_augmentation/report.html) | 64 | [0,6339](yolov10s/copy_paste_augmentation/val_metrics.json) | [0,5615](yolov10s/copy_paste_augmentation/test_metrics.json) |
@@ -44,12 +44,14 @@ La repetición [baseline_rerun_lucas](fasterrcnn_v2/baseline_rerun_lucas/README.
 
 ## Ensembles
 
-Se combinan predicciones de Faster R-CNN y YOLO mediante Weighted Boxes Fusion. Los pesos se seleccionaron en val. Las variantes fija y por tipo se conservan por separado, aunque en los baselines eligieron los mismos pesos y sus predicciones coinciden.
+Se combinan predicciones de Faster R-CNN y YOLO mediante Weighted Boxes Fusion. Los pesos se seleccionaron en val. Las variantes fija y por tipo se conservan por separado, aunque en los baselines y en `aug_v1` eligieron los mismos pesos y sus predicciones coinciden.
 
 | Modelos combinados | Variante | Val | Test | Parámetros, miembros e intervalos |
 |---|---|---:|---:|---|
 | Baselines | [Fija](ensemble/faster_yolo_baseline/ensemble_fijo/) | 0,6855 | 0,6346 | [summary.json](ensemble/faster_yolo_baseline/summary.json) |
 | Baselines | [Por tipo](ensemble/faster_yolo_baseline/ensemble_tipo/) | 0,6855 | 0,6346 | [summary.json](ensemble/faster_yolo_baseline/summary.json) |
+| `aug_v1` | [Fija](ensemble/faster_yolo_aug_v1/ensemble_fijo/) | 0,6627 | 0,6261 | [summary.json](ensemble/faster_yolo_aug_v1/summary.json) |
+| `aug_v1` | [Por tipo](ensemble/faster_yolo_aug_v1/ensemble_tipo/) | 0,6627 | 0,6261 | [summary.json](ensemble/faster_yolo_aug_v1/summary.json) |
 | `aug_v2` | [Fija](ensemble/faster_yolo_aug_v2/ensemble_fijo/) | 0,6473 | 0,6059 | [summary.json](ensemble/faster_yolo_aug_v2/summary.json) |
 | `aug_v2` | [Por tipo](ensemble/faster_yolo_aug_v2/ensemble_tipo/) | 0,6493 | 0,6059 | [summary.json](ensemble/faster_yolo_aug_v2/summary.json) |
 | `aug_v3` | [Fija](ensemble/faster_yolo_aug_v3/ensemble_fijo/) | 0,7016 | 0,6549 | [summary.json](ensemble/faster_yolo_aug_v3/summary.json) |
