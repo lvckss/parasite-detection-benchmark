@@ -10,7 +10,7 @@ const node=(name,attrs={})=>{const n=document.createElementNS(SVG,name);Object.e
 class Chart {
  constructor(host,view,reduced){
   // los nodos svg se crean una vez y el carrusel solo mueve sus contenedores
-  this.host=host;this.view=view;this.reduced=reduced;this.history=[];this.visible=[];this.userDomain=null;
+  this.host=host;this.view=view;this.reduced=reduced;this.history=[];this.visible=[];this.userDomain=null;this.bestEpoch=null;
   this.svg=node("svg",{class:"td-svg",role:"img","aria-label":view.title});
   this.grid=node("g");this.lines=node("g");this.svg.append(this.grid,this.lines);
   const id="clip-"+Math.random().toString(36).slice(2);
@@ -18,6 +18,9 @@ class Chart {
   const defs=node("defs");defs.append(this.clip);this.svg.prepend(defs);this.lines.setAttribute("clip-path","url(#"+id+")");
   this.ticks=Array.from({length:6},()=>{const x=node("text",{class:"td-axis","text-anchor":"middle"}),y=node("text",{class:"td-axis","text-anchor":"end"}),line=node("line",{class:"td-grid"});this.grid.append(line,x,y);return{x,y,line};});
   this.paths=view.series.map(s=>{const p=node("path",{class:"td-line",stroke:s.color}),dot=node("circle",{r:3,fill:s.color});this.lines.append(p,dot);return{p,dot};});
+  this.bestMarker=node("g",{class:"td-best-marker",visibility:"hidden",role:"img"});
+  this.bestTitle=node("title");this.bestLine=node("line",{class:"td-best-line"});this.bestStar=node("text",{class:"td-best-star","text-anchor":"middle"});this.bestStar.textContent="★";
+  this.bestMarker.append(this.bestTitle,this.bestLine,this.bestStar);this.svg.insertBefore(this.bestMarker,this.lines);
   this.empty=node("text",{class:"td-empty","text-anchor":"middle"});this.empty.textContent="Las curvas aparecerán después de la validación";this.svg.append(this.empty);
   this.cross=node("line",{class:"td-cross",visibility:"hidden"});this.svg.append(this.cross);
   this.tip=document.createElement("div");this.tip.className="td-tip";this.tip.hidden=true;
@@ -60,6 +63,14 @@ class Chart {
   this.svg.setAttribute("viewBox",`0 0 ${w} ${h}`);
   const X=x=>l+(x-d[0])/(d[1]-d[0]||1)*(w-l-r),Y=y=>h-b-(y-d[2])/(d[3]-d[2]||1)*(h-t-b);
   this.clipRect.setAttribute("x",l);this.clipRect.setAttribute("y",t);this.clipRect.setAttribute("width",Math.max(1,w-l-r));this.clipRect.setAttribute("height",h-t-b);
+  const bestVisible=finite(this.bestEpoch)&&this.bestEpoch>=d[0]&&this.bestEpoch<=d[1]&&this.history.some(row=>row.epoch===this.bestEpoch);
+  this.bestMarker.setAttribute("visibility",bestVisible?"visible":"hidden");
+  if(bestVisible){
+   const x=X(this.bestEpoch),label="Mejor época: "+this.bestEpoch+" (mAP de validación)";
+   this.bestMarker.setAttribute("aria-label",label);this.bestTitle.textContent=label;
+   this.bestLine.setAttribute("x1",x);this.bestLine.setAttribute("x2",x);this.bestLine.setAttribute("y1",t);this.bestLine.setAttribute("y2",h-b);
+   this.bestStar.setAttribute("x",x);this.bestStar.setAttribute("y",t-7);
+  }
   this.ticks.forEach(({x,y,line},i)=>{const xv=lerp(d[0],d[1],i/5),yv=lerp(d[2],d[3],i/5);x.setAttribute("x",X(xv));x.setAttribute("y",h-12);x.textContent=Number(xv.toFixed(1));y.setAttribute("x",l-9);y.setAttribute("y",Y(yv)+3);y.textContent=yv.toFixed(d[3]<=1?2:1);line.setAttribute("x1",l);line.setAttribute("x2",w-r);line.setAttribute("y1",Y(yv));line.setAttribute("y2",Y(yv));});
   this.paths.forEach(({p,dot},i)=>{let path="",active=false,last=null;(this.visible[i]||[]).forEach(point=>{if(!point){active=false;return;}path+=(active?"L":"M")+X(point.x).toFixed(2)+","+Y(point.y).toFixed(2)+" ";active=true;last=point;});p.setAttribute("d",path);dot.setAttribute("visibility",last?"visible":"hidden");if(last){dot.setAttribute("cx",X(last.x));dot.setAttribute("cy",Y(last.y));}});
   this.empty.setAttribute("x",w/2);this.empty.setAttribute("y",h/2);this.empty.setAttribute("visibility",this.visible.some(s=>s.some(Boolean))?"hidden":"visible");
@@ -150,7 +161,8 @@ export function mount(host,initial,options={}){
    views.slice(charts.length).forEach(view=>{const slide=document.createElement("section");slide.className="td-slide";$(".td-track").append(slide);charts.push(new Chart(slide,view,reduced.matches));const dot=document.createElement("i");dot.className="td-page-dot";$(".td-pages").append(dot);});
    navigate(selected);
   }
-  if(next.history){charts.forEach(c=>c.update(state.history,packet.kind!=="restore"&&state.mode!=="report"));root.dataset.points=String(state.history.length);}
+  if(next.history||next.best){charts.forEach(c=>{c.bestEpoch=state.best?.epoch;if(next.history)c.update(state.history,packet.kind!=="restore"&&state.mode!=="report");else c.draw();});}
+  if(next.history)root.dataset.points=String(state.history.length);
   $(".td-protocol").textContent=state.evaluation?.label||"Métricas del experimento";
   $(".td-details pre").textContent=JSON.stringify({evaluation:state.evaluation||{},config:state.config||{}},null,2)+(state.logs?.length?"\n\n"+state.logs.join("\n"):"");
   $(".td-checkpoint").hidden=!state.checkpoint;$(".td-checkpoint").textContent=state.checkpoint?"Mejor checkpoint · "+state.checkpoint:"";

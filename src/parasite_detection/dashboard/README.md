@@ -2,6 +2,10 @@
 
 Un solo componente para Faster R-CNN, YOLO y productores de métricas ajenos a la detección. No importa torch, torchvision ni Ultralytics. Los adaptadores traducen eventos y nunca realizan backward, selección de checkpoints o evaluación.
 
+Los [cinco notebooks del estudio](../../../notebooks/README.md) reúnen los dashboards de ambos modelos por experimento. Definen sus parámetros con `TrainConfig(...)` y muestran el informe si ya existe para ese `run_name`. Cuando el nombre corresponde a una ejecución nueva, entrenan con el dashboard LIVE. Las salidas guardadas conservan los paneles de los informes existentes.
+
+`notebook_reports.py` incorpora los datos del informe y este mismo frontend para mantener el selector de tema, los tooltips y la navegación. No vuelve a evaluar ni genera figuras. Si JavaScript está bloqueado, conserva la representación estática original.
+
 ## Uso desde un notebook
 
 Con el entorno actualizado mediante el script de instalación habitual del proyecto:
