@@ -1,6 +1,6 @@
 # Guion de la presentación · Dataset, baselines y mejoras
 
-Diapositivas: [`presentacion.pptx`](presentacion.pptx) (editable) y [`presentacion.pdf`](presentacion.pdf) (formato de entrega). Este guion cubre las secciones **1. Descripción del dataset y modelos** y **2. Metodología y resultados del baseline** del guion de la práctica y, de la sección **3. Estrategias de mejora**, las diapositivas del ensemble (Alejandro), de la aumentación `aug_v1` a `aug_v3` (Rodrigo) y de Copy-Paste v1/v2 con sus ensembles (Lucas). El bloque de Lucas ocupa las diapositivas 17–20 y la comparación global cierra en la 21. Aug v1 aparece en ese cierre con estimaciones provisionales basadas en validación, diferenciadas de los test medidos. Aug v2 y Aug v3 se comparan en la diapositiva 16 del equipo.
+Diapositivas: [`presentacion.pptx`](presentacion.pptx) (editable) y [`presentacion.pdf`](presentacion.pdf) (formato de entrega). Este guion cubre las secciones **1. Descripción del dataset y modelos** y **2. Metodología y resultados del baseline** del guion de la práctica y, de la sección **3. Estrategias de mejora**, las diapositivas del ensemble (Alejandro), de la aumentación `aug_v1` a `aug_v3` (Rodrigo) y de Copy-Paste v1/v2 con sus ensembles (Lucas). El bloque de Lucas ocupa las diapositivas 17–20 y la comparación global cierra en la 21. Aug v1 ya aparece con evaluaciones reales de ambos detectores y sus ensembles. Aug v2 y Aug v3 se comparan en la diapositiva 16 del equipo.
 
 Para cada diapositiva hay cinco partes:
 
@@ -474,9 +474,9 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 **Mensaje:** en validación, `aug_v1` no mejora a ninguno de los dos modelos: el mAP@0.5 queda igual y el mAP@[.5:.95] baja unas dos centésimas en los dos.
 
 **Qué decir:**
-> Comparamos en validación cada modelo con su baseline, quedándonos con la mejor época por mAP@[.5:.95]. El resultado no es el que esperábamos. En Faster R-CNN el mAP@[.5:.95] baja de 0,663 a 0,641, y en YOLO de 0,613 a 0,590: unas dos centésimas menos en los dos. Pero el mAP@0.5 queda prácticamente igual: 0,809 frente a 0,808 en Faster y 0,764 frente a 0,764 en YOLO. Es decir, los modelos siguen encontrando los mismos huevos, pero puntúan peor con los umbrales de IoU exigentes. Hay que tener en cuenta que, con el train multiplicado por cuatro, cada época tiene cuatro veces más iteraciones. El test de aug_v1 todavía no está evaluado.
+> Comparamos en validación cada modelo con su baseline, quedándonos con la mejor época por mAP@[.5:.95]. El resultado no es el que esperábamos. En Faster R-CNN el mAP@[.5:.95] baja de 0,663 a 0,641, y en YOLO de 0,613 a 0,590: unas dos centésimas menos en los dos. Pero el mAP@0.5 queda prácticamente igual: 0,809 frente a 0,808 en Faster y 0,764 frente a 0,764 en YOLO. Es decir, los modelos siguen encontrando los mismos huevos, pero puntúan peor con los umbrales de IoU exigentes. Hay que tener en cuenta que, con el train multiplicado por cuatro, cada época tiene cuatro veces más iteraciones. En test, aug_v1 obtiene 0,6177 con Faster y 0,5243 con YOLO, por debajo de sus baselines.
 
-**Versión corta:** en val, mAP@0.5 igual (0,809 → 0,808 y 0,764 → 0,764) y mAP@[.5:.95] −0,022 en Faster y −0,023 en YOLO. Test pendiente.
+**Versión corta:** en val, mAP@0.5 igual (0,809 → 0,808 y 0,764 → 0,764) y mAP@[.5:.95] −0,022 en Faster y −0,023 en YOLO. En test: Faster 0,6177 y YOLO 0,5243.
 
 **Qué se hizo exactamente:**
 - **Métricas** de validación por época (`training.csv` de cada ejecución, COCOeval con pycocotools). Baseline en `results/metrics/<modelo>/baseline/` y `aug_v1` en `results/metrics/<modelo>/aug_v1/`:
@@ -489,7 +489,7 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 - **Pérdidas de Faster R-CNN** en la última época: train 0,037 → 0,030 y validación 0,168 → 0,191.
 - **Iteraciones:** con 4628 imágenes, cada época tiene 4 veces más iteraciones que en el baseline; en YOLO la paciencia de 20 épocas equivale también a 4 veces más pasos.
 - **Ruido entre entrenamientos idénticos:** ≈ 0,006 de mAP en Faster (repetición del baseline), así que −0,022 es unas 3 veces el ruido. Es una sola ejecución por modelo.
-- **Test:** `aug_v1` aún no se ha evaluado en test (`evaluate_faster_rcnn.py` / `evaluate_yolo.py --run-name aug_v1`), así que tampoco se ha combinado con el ensemble.
+- **Test:** `aug_v1` ya está evaluado con `evaluate_faster_rcnn.py` y `evaluate_yolo.py`: Faster 0,6177 y YOLO 0,5243. Los ensembles fijo y por tipo obtienen 0,6261, con parámetros elegidos en val.
 
 **Preguntas posibles:**
 - *¿Por qué no mejora?* Es la diapositiva 15: tres hipótesis, la principal las cajas holgadas al rotar.
@@ -532,10 +532,10 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 | | val mAP@[.5:.95] | val mAP@0.5 | test mAP@[.5:.95] | test mAP@0.5 | test mAP@0.75 |
 |---|---|---|---|---|---|
 | Faster baseline | 0,663 | 0,809 | 0,623 | 0,784 | 0,745 |
-| Faster `aug_v1` | 0,641 | 0,808 | — | — | — |
+| Faster `aug_v1` | 0,641 | 0,808 | 0,618 | 0,793 | 0,728 |
 | Faster `aug_v2` | 0,623 | 0,809 | 0,584 | 0,782 | 0,696 |
 | YOLO baseline | 0,613 | 0,764 | 0,537 | 0,683 | 0,638 |
-| YOLO `aug_v1` | 0,590 | 0,764 | — | — | — |
+| YOLO `aug_v1` | 0,590 | 0,764 | 0,524 | 0,699 | 0,611 |
 | YOLO `aug_v2` | 0,571 | 0,737 | 0,508 | 0,679 | 0,592 |
 
 1. **El AP solo cae con IoU exigente.** En Faster (val), el AP es idéntico al del baseline entre IoU 0,50 y 0,60 y la diferencia crece con el umbral: −0,039 a 0,75, −0,142 a 0,85 y −0,132 a 0,90. En test, el mismo patrón (−0,103 a 0,85).
@@ -590,7 +590,7 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 - *¿+0,017 no es poco?* Es un +3 % relativo en Faster y un +5 % en YOLO, el triple del ruido entre entrenamientos idénticos (≈ 0,006), y el intervalo de confianza en test no incluye el cero. En detección, ganancias de 1 a 3 puntos de AP son habituales para una técnica nueva.
 - *¿Por qué mejora más YOLO?* YOLO partía más abajo y, entrenado sin aumentos, tiene más margen; además se queda con un error de localización incluso menor que el de su baseline (0,048 frente a 0,064).
 - *¿Es seguro que la mejora no es casualidad de una semilla?* Es un único entrenamiento por configuración. El intervalo de confianza recoge la variabilidad de las imágenes de test, no la del entrenamiento; por eso lo comparamos también con el ruido entre entrenamientos idénticos.
-- *¿Y aug_v1 en test?* Está pendiente de evaluar; en val ya quedaba por debajo del baseline.
+- *¿Y aug_v1 en test?* Faster da 0,6177 y YOLO 0,5243, por debajo del baseline. Los ensembles coinciden en 0,6261.
 
 ---
 
@@ -681,25 +681,24 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 
 ## Diapositiva 21 · Comparación final de todas las estrategias (0:45)
 
-**Mensaje:** comparar el estudio completo, distinguiendo los test medidos de las estimaciones provisionales de Aug v1.
+**Mensaje:** toda la tabla usa evaluaciones reales. Aug v1 y v2 no mejoran a los detectores; Aug v3 y Copy-Paste v1 sí.
 
 **Qué decir:**
-> Aquí comparamos los dos detectores y los ensembles para cada variante. Aug v3 y Copy-Paste v1 mejoran ambos detectores. El mejor mAP observado es 0,6577, con Aug v3 y el ensemble por tipo. Faster obtiene más mAP y YOLO es unas doce veces más rápido en la comparación de CPU. Aug v2 y Copy-Paste v2 quedan por debajo de esas dos variantes. La fila de Aug v1 marcada con asterisco es provisional: todavía no tenemos su test. Hemos trasladado la caída observada en validación al test del baseline y, para sus ensembles, añadido una ganancia orientativa de las otras variantes. Estas cifras no son resultados medidos.
+> Esta es la comparación final con todos los test ya medidos. Aug v1 obtiene 0,6177 en Faster y 0,5243 en YOLO: queda por debajo de los dos baselines. Sus ensembles dan 0,6261 y coinciden porque la validación eligió el mismo peso de YOLO para microscopía y resto. Aug v3 y Copy-Paste v1 mejoran ambos detectores. El mejor valor observado es 0,6577, con Aug v3 y el ensemble por tipo. Faster es más preciso y YOLO es unas doce veces más rápido en nuestra comparación de CPU.
 
-**Versión corta:** Aug v3 y Copy-Paste v1 mejoran los baselines; Aug v3 con ensemble por tipo llega a 0,6577. Aug v1 está estimado y falta medirlo.
+**Versión corta:** Aug v1 y v2 bajan; Aug v3 y Copy-Paste v1 mejoran. El mayor mAP es 0,6577 con Aug v3 y WBF por tipo.
 
 **Qué se hizo exactamente:**
-- Test medidos: `test_metrics.json` de ambos detectores y de los ensembles fijo y por tipo para baseline, Aug v2, Aug v3 y Copy-Paste v1/v2.
-- Estimación de Faster Aug v1: 0,623020 + (0,641211 − 0,663314) = 0,600918, mostrado como **0,6009**.
-- Estimación de YOLO Aug v1: 0,537137 + (0,589980 − 0,613100) = 0,514017, mostrado como **0,5140**. Se usan los mejores registros de validación de los historiales de cada modelo para mantener la misma fuente.
-- Ensembles Aug v1: se suma a la estimación de Faster la ganancia mediana de cada WBF frente a Faster solo en las cuatro variantes con test medido. Fijo: +0,008009; por tipo: +0,008550. Se muestran como **0,6089** (fijo) y **0,6095** (por tipo). El asterisco remite a la nota de estimación; los cuatro decimales unifican el formato de la tabla, sin cuantificar su incertidumbre.
-- Es una extrapolación sencilla: supone que el cambio observado en val se traslada a test y que las ganancias de WBF son parecidas. No hay intervalo de predicción ni un ensemble de Aug v1 ajustado o evaluado.
-- Las cifras y sus procedencias se guardan en `fuentes/comparacion_final_datos.json`, con `estimated: true` en las cuatro extrapolaciones. No se añaden métricas de test ficticias a `results/metrics/`.
+- Todos los valores proceden de los `test_metrics.json` de los dos detectores y de los ensembles fijo y por tipo, sobre las mismas 411 imágenes y 963 objetos.
+- Los pesos de Aug v1 se descargaron de Git LFS y se verificaron contra sus SHA-256. Se evaluaron los mejores checkpoints guardados, sin repetir entrenamientos.
+- Aug v1: Faster 0,6177, YOLO 0,5243 y ensembles fijo/por tipo 0,6261. Sus parámetros se eligen en val: peso de YOLO 0,5, IoU 0,6 y confianza mínima 0,05. El clasificador de tipo no cambia ese peso entre grupos.
+- La tabla sustituye las cuatro estimaciones provisionales anteriores por métricas reales. El generador solo lee archivos de test y no extrapola cifras.
+- Los resultados y procedencias de la tabla están en `fuentes/comparacion_final_datos.json`. Una ejecución por configuración; los intervalos del ensemble se calculan con 200 remuestreos pareados.
 
 **Preguntas posibles:**
-- *¿Habéis evaluado Aug v1 en test?* No: su evaluación sigue pendiente. Los mejores checkpoints ya están compartidos en Git LFS. Su fila se identifica como estimación y no se presenta como resultado experimental.
-- *¿El ensemble de Aug v1 también se deduce de validación?* No directamente: solo los detectores se extrapolan a partir de val. Para el ensemble usamos las ganancias de WBF observadas en otras variantes; es una estimación aún más indirecta.
-- *¿Podemos dar por seguro el orden final?* El orden descrito corresponde a las evaluaciones completadas. Las estimaciones de Aug v1 no permiten asegurar dónde quedará cuando se mida.
+- *¿Habéis evaluado ya Aug v1 en test?* Sí: ambos detectores y sus dos ensembles. Ya no hay estimaciones en la tabla.
+- *¿Por qué fijo y por tipo coinciden?* En val se elige peso 0,5 para YOLO en ambos grupos. Sus predicciones de test son idénticas.
+- *¿La fusión mejora de forma concluyente a Faster Aug v1?* El intervalo del fijo frente a Faster Aug v1 incluye cero. Hay una subida puntual, sin una ventaja clara demostrada en esa comparación.
 
 ---
 
@@ -724,7 +723,7 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 | Ensemble en test | mAP 0,635 (+0,012 sobre Faster, IC 95 % [0,000; 0,026]); 3507 ms (+8 %) |
 | Ensemble elegido en val | peso de YOLO 0,75, IoU 0,7, confianza ≥ 0,05; el mismo peso en los dos tipos |
 | Aumentación `aug_v1` | train ×4 (1157 → 4628), 7 de 17 transformaciones, semilla 42 |
-| `aug_v1` en val (mAP@[.5:.95] · mAP@0.5) | Faster 0,641 (−0,022) · 0,808 · YOLO 0,590 (−0,023) · 0,764; test pendiente |
+| `aug_v1` en val (mAP@[.5:.95] · mAP@0.5) | Faster 0,641 (−0,022) · 0,808 · YOLO 0,590 (−0,023) · 0,764; test: Faster 0,6177 / YOLO 0,5243 |
 | `aug_v2` (mAP@[.5:.95] val / test) | Faster 0,623 / 0,584 · YOLO 0,571 / 0,508; ensemble test 0,606 |
 | `aug_v3` (mAP@[.5:.95] val / test) | Faster 0,682 / 0,640 · YOLO 0,650 / 0,563; ensemble test 0,655 (fijo) / 0,658 (por tipo, mayor valor observado) |
 | `aug_v3` − baseline en test (IC 95 %) | Faster +0,017 [+0,001; +0,034] · YOLO +0,026 [+0,005; +0,049] |
@@ -774,6 +773,6 @@ El PDF debe exportarse después desde el PowerPoint actualizado o con LibreOffic
 
 ## Notas para la revisión final
 
-- **Sección 3:** están el ensemble de baselines (11–12), las aumentaciones de Rodrigo (13–16) y Copy-Paste con sus ensembles (17–20). El test de `aug_v1` sigue pendiente; sus mejores checkpoints ya están compartidos en Git LFS.
+- **Sección 3:** están el ensemble de baselines (11–12), las aumentaciones de Rodrigo (13–16) y Copy-Paste con sus ensembles (17–20). Aug v1 ya tiene test medido para ambos detectores y ensembles; sus mejores checkpoints están compartidos en Git LFS.
 - **Cambios manuales:** las 16 diapositivas del equipo se conservan desde `origin/main`; no deben regenerarse con el generador antiguo. Los bloques de Copy-Paste y comparación se actualizan aparte.
-- **Sección 4:** la diapositiva 21 compara todas las estrategias, incluidos los nuevos resultados de Aug v3. Aug v1 conserva sus estimaciones provisionales con nota al pie. Los ejemplos de Copy-Paste están en las diapositivas 17–18.
+- **Sección 4:** la diapositiva 21 compara todas las estrategias, incluidos los nuevos resultados de Aug v3. Todas las cifras son evaluaciones reales, incluidas las de Aug v1; se han retirado el asterisco y las estimaciones. Los ejemplos de Copy-Paste están en las diapositivas 17–18.

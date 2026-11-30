@@ -1,5 +1,5 @@
 {
-  "purpose": "Datos de la diapositiva, no resultados experimentales nuevos",
+  "purpose": "Datos de la diapositiva leídos de las evaluaciones reales de test",
   "metric": "COCO mAP@[.5:.95]",
   "rows": [
     {
@@ -30,101 +30,29 @@
       ]
     },
     {
-      "label": "Aug v1*",
+      "label": "Aug v1",
       "run": "aug_v1",
       "ensemble": "faster_yolo_aug_v1",
       "values": [
         {
-          "value": 0.6009178314404431,
-          "estimated": true,
-          "method": "Test del baseline + cambio del mejor mAP de validación respecto al baseline",
-          "validation": {
-            "baseline": {
-              "value": 0.6633137432636818,
-              "source": "results/metrics/fasterrcnn_v2/baseline/training.csv"
-            },
-            "aug_v1": {
-              "value": 0.6412111600980351,
-              "source": "results/metrics/fasterrcnn_v2/aug_v1/training.csv"
-            },
-            "delta": -0.022102583165646617
-          }
+          "value": 0.6176817804859255,
+          "estimated": false,
+          "source": "results/metrics/fasterrcnn_v2/aug_v1/test_metrics.json"
         },
         {
-          "value": 0.5140172971095731,
-          "estimated": true,
-          "method": "Test del baseline + cambio del mejor mAP de validación respecto al baseline",
-          "validation": {
-            "baseline": {
-              "value": 0.6131,
-              "source": "results/metrics/yolov10s/baseline/training.csv"
-            },
-            "aug_v1": {
-              "value": 0.58998,
-              "source": "results/metrics/yolov10s/aug_v1/training.csv"
-            },
-            "delta": -0.02312000000000003
-          }
+          "value": 0.5243096077356666,
+          "estimated": false,
+          "source": "results/metrics/yolov10s/aug_v1/test_metrics.json"
         },
         {
-          "value": 0.6089264036710216,
-          "estimated": true,
-          "method": "Estimación de Faster Aug v1 + ganancia mediana del ensemble en las otras variantes",
-          "typical_gain": {
-            "median": 0.008008572230578548,
-            "observations": [
-              {
-                "run": "baseline",
-                "gain": 0.01155236657802905,
-                "source": "results/metrics/ensemble/faster_yolo_baseline/ensemble_fijo/test_metrics.json"
-              },
-              {
-                "run": "aug_v2",
-                "gain": 0.022233059558616097,
-                "source": "results/metrics/ensemble/faster_yolo_aug_v2/ensemble_fijo/test_metrics.json"
-              },
-              {
-                "run": "copy_paste_augmentation",
-                "gain": 0.004464777883128046,
-                "source": "results/metrics/ensemble/faster_yolo_copy_paste_v1/ensemble_fijo/test_metrics.json"
-              },
-              {
-                "run": "copy_paste_augmentation_v2",
-                "gain": 0.0017370599285415622,
-                "source": "results/metrics/ensemble/faster_yolo_copy_paste_v2/ensemble_fijo/test_metrics.json"
-              }
-            ]
-          }
+          "value": 0.6260576862930746,
+          "estimated": false,
+          "source": "results/metrics/ensemble/faster_yolo_aug_v1/ensemble_fijo/test_metrics.json"
         },
         {
-          "value": 0.609467954201683,
-          "estimated": true,
-          "method": "Estimación de Faster Aug v1 + ganancia mediana del ensemble en las otras variantes",
-          "typical_gain": {
-            "median": 0.008550122761239953,
-            "observations": [
-              {
-                "run": "baseline",
-                "gain": 0.01155236657802905,
-                "source": "results/metrics/ensemble/faster_yolo_baseline/ensemble_tipo/test_metrics.json"
-              },
-              {
-                "run": "aug_v2",
-                "gain": 0.022264011684067442,
-                "source": "results/metrics/ensemble/faster_yolo_aug_v2/ensemble_tipo/test_metrics.json"
-              },
-              {
-                "run": "copy_paste_augmentation",
-                "gain": 0.005547878944450857,
-                "source": "results/metrics/ensemble/faster_yolo_copy_paste_v1/ensemble_tipo/test_metrics.json"
-              },
-              {
-                "run": "copy_paste_augmentation_v2",
-                "gain": 0.0017370599285415622,
-                "source": "results/metrics/ensemble/faster_yolo_copy_paste_v2/ensemble_tipo/test_metrics.json"
-              }
-            ]
-          }
+          "value": 0.6260576862930746,
+          "estimated": false,
+          "source": "results/metrics/ensemble/faster_yolo_aug_v1/ensemble_tipo/test_metrics.json"
         }
       ]
     },
@@ -237,57 +165,5 @@
       ]
     }
   ],
-  "typical_ensemble_gains": {
-    "ensemble_fijo": {
-      "median": 0.008008572230578548,
-      "observations": [
-        {
-          "run": "baseline",
-          "gain": 0.01155236657802905,
-          "source": "results/metrics/ensemble/faster_yolo_baseline/ensemble_fijo/test_metrics.json"
-        },
-        {
-          "run": "aug_v2",
-          "gain": 0.022233059558616097,
-          "source": "results/metrics/ensemble/faster_yolo_aug_v2/ensemble_fijo/test_metrics.json"
-        },
-        {
-          "run": "copy_paste_augmentation",
-          "gain": 0.004464777883128046,
-          "source": "results/metrics/ensemble/faster_yolo_copy_paste_v1/ensemble_fijo/test_metrics.json"
-        },
-        {
-          "run": "copy_paste_augmentation_v2",
-          "gain": 0.0017370599285415622,
-          "source": "results/metrics/ensemble/faster_yolo_copy_paste_v2/ensemble_fijo/test_metrics.json"
-        }
-      ]
-    },
-    "ensemble_tipo": {
-      "median": 0.008550122761239953,
-      "observations": [
-        {
-          "run": "baseline",
-          "gain": 0.01155236657802905,
-          "source": "results/metrics/ensemble/faster_yolo_baseline/ensemble_tipo/test_metrics.json"
-        },
-        {
-          "run": "aug_v2",
-          "gain": 0.022264011684067442,
-          "source": "results/metrics/ensemble/faster_yolo_aug_v2/ensemble_tipo/test_metrics.json"
-        },
-        {
-          "run": "copy_paste_augmentation",
-          "gain": 0.005547878944450857,
-          "source": "results/metrics/ensemble/faster_yolo_copy_paste_v1/ensemble_tipo/test_metrics.json"
-        },
-        {
-          "run": "copy_paste_augmentation_v2",
-          "gain": 0.0017370599285415622,
-          "source": "results/metrics/ensemble/faster_yolo_copy_paste_v2/ensemble_tipo/test_metrics.json"
-        }
-      ]
-    }
-  },
-  "note": "Las celdas estimated=true son extrapolaciones provisionales, sin intervalo de predicción"
+  "note": "Todos los valores están medidos; no se usan estimaciones"
 }
