@@ -52,7 +52,7 @@ Los detalles de la deduplicación y de los datasets Copy-Paste están en [data/p
 | Copy-Paste v1 | Composiciones que conservan los objetos originales del destino | **[0,6401](results/metrics/fasterrcnn_v2/copy_paste_augmentation/test_metrics.json)** | **[0,5615](results/metrics/yolov10s/copy_paste_augmentation/test_metrics.json)** |
 | Copy-Paste v2 | Más composiciones, sobre fondos limpios y con escala ajustada | [0,6257](results/metrics/fasterrcnn_v2/copy_paste_augmentation_v2/test_metrics.json) | [0,5068](results/metrics/yolov10s/copy_paste_augmentation_v2/test_metrics.json) |
 
-Aug v1 está entrenado y tiene resultados de validación, pero faltan sus checkpoints en la copia local para completar test. [El índice de métricas](results/metrics/README.md) reúne validación, test, AP por clase, curvas PR y los protocolos de evaluación.
+Aug v1 está entrenado y tiene resultados de validación; su test sigue pendiente. Los mejores checkpoints ya están compartidos mediante Git LFS. [El índice de métricas](results/metrics/README.md) reúne validación, test, AP por clase, curvas PR y los protocolos de evaluación.
 
 El **ensemble de los baselines**, con Weighted Boxes Fusion, obtiene **[0,6346](results/metrics/ensemble/faster_yolo_baseline/ensemble_fijo/test_metrics.json)** en test. Sus parámetros se eligieron en validación. Ponderar los modelos según el tipo de imagen terminó eligiendo los mismos pesos que el ensemble fijo y dio el mismo resultado. El [análisis del ensemble](notebooks/07_ensemble_analysis.ipynb) recoge la comparación y sus intervalos de confianza.
 
@@ -95,7 +95,7 @@ Selecciona el kernel **VISION P5**. Para un entorno con GPU NVIDIA, sustituye `c
 
 Consultar las salidas guardadas no requiere descargar datos ni cargar modelos. Para reproducir los experimentos, consulta los [scripts de preparación, entrenamiento y evaluación](scripts/README.md), las [instrucciones de descarga del dataset](data/README.md) y los [lanzadores de Colab/Kaggle](notebooks/soporte/README.md).
 
-Los checkpoints de los baselines se comparten mediante Git LFS (`git lfs pull`). Los de otras ejecuciones son locales; su disponibilidad está en el [inventario de modelos](models/README.md). Los datasets y los pesos preentrenados se descargan por separado.
+Los checkpoints de los baselines y los mejores de Aug v1 se comparten mediante Git LFS (`git lfs pull`). Los de las demás ejecuciones son locales; su disponibilidad está en el [inventario de modelos](models/README.md). Los datasets y los pesos preentrenados se descargan por separado.
 
 ## Estructura
 

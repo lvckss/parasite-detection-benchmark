@@ -19,7 +19,7 @@ Las carpetas siguen `results/metrics/<modelo>/<ejecución>/`. Los nombres de las
 
 ## Detectores: resultados disponibles
 
-Los valores son mAP COCO@50:95, en escala 0–1. Cada cifra enlaza con su archivo de origen. «Sin archivo» indica que faltan las métricas de test; en `aug_v1` no se pueden completar porque sus checkpoints no están en la copia local.
+Los valores son mAP COCO@50:95, en escala 0–1. Cada cifra enlaza con su archivo de origen. «Sin archivo» indica que faltan las métricas de test; en `aug_v1` la evaluación sigue pendiente, aunque sus mejores checkpoints ya están compartidos mediante Git LFS.
 
 En val se enlaza la evaluación independiente cuando existe, la validación final del checkpoint guardado o la reevaluación con el protocolo de entrenamiento. Estas fuentes se distinguen en la sección de protocolos.
 

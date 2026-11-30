@@ -30,13 +30,15 @@ La mejor época corresponde al máximo de `map` en el `training.csv` de la ejecu
 | Modelo | Ejecución | Mejor época | Checkpoints | Disponibilidad |
 |---|---|---:|---|---|
 | Faster R-CNN v2 | [baseline](../results/metrics/fasterrcnn_v2/baseline/) | 16 | `trained/fasterrcnn_v2/baseline/{best_model,last_checkpoint}.pth` | Compartidos mediante Git LFS |
+| Faster R-CNN v2 | [aug_v1](../results/metrics/fasterrcnn_v2/aug_v1/) | 16 | `trained/fasterrcnn_v2/aug_v1/best_model.pth` | Mejor checkpoint compartido mediante Git LFS |
 | Faster R-CNN v2 | [copy_paste_augmentation](../results/metrics/fasterrcnn_v2/copy_paste_augmentation/) | 19 | `trained/fasterrcnn_v2/copy_paste_augmentation/{best_model,last_checkpoint}.pth` | Solo local |
 | Faster R-CNN v2 | [copy_paste_augmentation_v2](../results/metrics/fasterrcnn_v2/copy_paste_augmentation_v2/) | 20 | `trained/fasterrcnn_v2/copy_paste_augmentation_v2/{best_model,last_checkpoint}.pth` | Solo local |
 | YOLOv10-S | [baseline](../results/metrics/yolov10s/baseline/) | 40 | `trained/yolov10s/baseline/weights/{best,last}.pt` | Compartidos mediante Git LFS |
+| YOLOv10-S | [aug_v1](../results/metrics/yolov10s/aug_v1/) | 30 | `trained/yolov10s/aug_v1/weights/best.pt` | Mejor checkpoint compartido mediante Git LFS |
 | YOLOv10-S | [copy_paste_augmentation](../results/metrics/yolov10s/copy_paste_augmentation/) | 44 | `trained/yolov10s/copy_paste_augmentation/weights/{best,last}.pt` | Solo local |
 | YOLOv10-S | [copy_paste_augmentation_v2](../results/metrics/yolov10s/copy_paste_augmentation_v2/) | 37 | `trained/yolov10s/copy_paste_augmentation_v2/weights/{best,last}.pt` | Solo local |
 
-Los resultados de `aug_v1`, `aug_v2` y `aug_v3` están guardados en el [índice de métricas](../results/metrics/README.md). Sus checkpoints no están compartidos ni presentes en este inventario local. Tampoco están los pesos de la repetición `baseline_rerun_lucas`.
+Los resultados de `aug_v1`, `aug_v2` y `aug_v3` están guardados en el [índice de métricas](../results/metrics/README.md). Los mejores checkpoints de `aug_v1` están compartidos en Git LFS; los de `aug_v2` y `aug_v3` no están compartidos ni presentes en este inventario local. Tampoco están los pesos de la repetición `baseline_rerun_lucas`.
 
 ## Selección y procedencia
 
@@ -57,6 +59,6 @@ Las carpetas nativas de YOLO pueden contener `args.yaml`, `dataset.yaml` y `resu
 | `pretrained/sam2/sam2.1_hiera_large.pt` | Segmentación de los recortes donantes de Copy-Paste |
 | `pretrained/lama/big-lama.pt` | Eliminación de parásitos en los fondos de Copy-Paste v2 |
 
-Estos pesos descargados y los checkpoints de pruebas locales permanecen excluidos de Git. Los cuatro checkpoints de los baselines ya compartidos se descargan con Git LFS cuando se necesitan; no hace falta descargarlos para consultar los resultados.
+Estos pesos descargados y los checkpoints de pruebas locales permanecen excluidos de Git. Los checkpoints compartidos de los baselines y los mejores de `aug_v1` se descargan con Git LFS cuando se necesitan; no hace falta descargarlos para consultar los resultados.
 
 Este inventario no mueve, modifica, elimina ni añade pesos al repositorio.

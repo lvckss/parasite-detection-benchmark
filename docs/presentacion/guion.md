@@ -697,7 +697,7 @@ Faltan las diapositivas de copy-paste (B, Lucas). Las del ensemble son la 11 y l
 - Las cifras y sus procedencias se guardan en `fuentes/comparacion_final_datos.json`, con `estimated: true` en las cuatro extrapolaciones. No se añaden métricas de test ficticias a `results/metrics/`.
 
 **Preguntas posibles:**
-- *¿Habéis evaluado Aug v1 en test?* No: faltan los checkpoints. Su fila se identifica como estimación y no se presenta como resultado experimental.
+- *¿Habéis evaluado Aug v1 en test?* No: su evaluación sigue pendiente. Los mejores checkpoints ya están compartidos en Git LFS. Su fila se identifica como estimación y no se presenta como resultado experimental.
 - *¿El ensemble de Aug v1 también se deduce de validación?* No directamente: solo los detectores se extrapolan a partir de val. Para el ensemble usamos las ganancias de WBF observadas en otras variantes; es una estimación aún más indirecta.
 - *¿Podemos dar por seguro el orden final?* El orden descrito corresponde a las evaluaciones completadas. Las estimaciones de Aug v1 no permiten asegurar dónde quedará cuando se mida.
 
@@ -774,6 +774,6 @@ El PDF debe exportarse después desde el PowerPoint actualizado o con LibreOffic
 
 ## Notas para la revisión final
 
-- **Sección 3:** están el ensemble de baselines (11–12), las aumentaciones de Rodrigo (13–16) y Copy-Paste con sus ensembles (17–20). El test de `aug_v1` sigue pendiente porque faltan los checkpoints.
+- **Sección 3:** están el ensemble de baselines (11–12), las aumentaciones de Rodrigo (13–16) y Copy-Paste con sus ensembles (17–20). El test de `aug_v1` sigue pendiente; sus mejores checkpoints ya están compartidos en Git LFS.
 - **Cambios manuales:** las 16 diapositivas del equipo se conservan desde `origin/main`; no deben regenerarse con el generador antiguo. Los bloques de Copy-Paste y comparación se actualizan aparte.
 - **Sección 4:** la diapositiva 21 compara todas las estrategias, incluidos los nuevos resultados de Aug v3. Aug v1 conserva sus estimaciones provisionales con nota al pie. Los ejemplos de Copy-Paste están en las diapositivas 17–18.
